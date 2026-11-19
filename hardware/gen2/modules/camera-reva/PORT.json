@@ -1,0 +1,37 @@
+{
+  "status": "core-schematic-verified-adapter-pcb-routed",
+  "coreRef": "J8",
+  "coreConnector": "S07B-PASK-2(LF)(SN)",
+  "harnessHousing": "PAP-07V-S",
+  "adapterHostRef": "J1",
+  "adapterCameraConnector": {
+    "ref": "J2",
+    "part": "B6B-XH-A(LF)(SN)",
+    "housing": "XHP-6",
+    "pins": ["GND", "CAM_3V3", "CAM_SCK", "CAM_MOSI", "CAM_MISO", "CAM_CS_N"]
+  },
+  "exampleCamera": "Arducam Mega 3MP B0400",
+  "cameraBranchBudgetMA": 250,
+  "coreInputBudgetMA": 2000,
+  "otherPortBudgetMA": 1100,
+  "coreAndMarginMA": 650,
+  "pins": [
+    {"pin": 1, "net": "GND", "corePad": "J7.1", "cameraSide": "GND"},
+    {"pin": 2, "net": "CAM_5V", "cameraSide": "Local AP2112K-3.3 input"},
+    {"pin": 3, "net": "SPI_SCK", "gpio": 2, "corePad": "J7.5", "cameraSide": "SCK"},
+    {"pin": 4, "net": "SPI_MOSI", "gpio": 41, "corePad": "J7.7", "cameraSide": "MOSI"},
+    {"pin": 5, "net": "SPI_MISO", "gpio": 42, "corePad": "J7.6", "cameraSide": "MISO"},
+    {"pin": 6, "net": "SPI_CS_N", "gpio": 39, "corePad": "J7.9", "cameraSide": "CS"},
+    {"pin": 7, "net": "CAM_EN", "gpio": 47, "corePad": "J7.17", "cameraSide": "TXU0304 OE"}
+  ],
+  "buffer": {
+    "part": "TXU0304PWR",
+    "pins": {
+      "1": "CAM_3V3", "2": "SPI_SCK", "3": "SPI_MOSI", "4": "SPI_CS_N",
+      "5": "SPI_MISO", "6": null, "7": "GND", "8": "CAM_EN", "9": null,
+      "10": "CAM_MISO", "11": "CAM_CS_N", "12": "CAM_MOSI", "13": "CAM_SCK",
+      "14": "CAM_3V3"
+    }
+  },
+  "hardwareTested": false
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二代娃娃模块 · 装配与演示</title>
+<style>
+:root{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#22263d;background:#f3f2fa;--muted:#565971;--line:#dfdeec;--accent:#4441a8;--soft:#eceafb;--dark:#20213e;--mint:#a1f5dc}
+*{box-sizing:border-box}body{margin:0}a{color:#37338e;text-underline-offset:.22em}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ffbf45;outline-offset:3px}header{background:#222342;color:white;padding:46px max(24px,calc((100vw - 1192px)/2));border-bottom:5px solid #8781de}h1{font-size:clamp(30px,4.3vw,52px);margin:0 0 10px;line-height:1.15;letter-spacing:-.035em}header p{color:#e0def4;margin:0;line-height:1.75;max-width:49rem}header a{color:#bff6e6}main{max-width:1240px;margin:auto;padding:24px}.prereq{background:white;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:20px;font-size:.92rem;line-height:1.75}.prereq strong{color:var(--accent)}.workspace{display:grid;grid-template-columns:212px 1fr;gap:20px;align-items:start}nav{display:grid;gap:6px;position:sticky;top:16px}nav button{background:transparent;border:1px solid transparent;border-radius:12px;text-align:left;padding:11px 13px;color:inherit;font-weight:650}nav button:hover{background:white}nav button[aria-current]{background:var(--accent);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0}h2{margin:0;font-size:clamp(23px,3vw,33px);line-height:1.2}h3{font-size:1.02rem;margin:0 0 12px}.desc{color:var(--muted);margin:8px 0 20px;line-height:1.65}.split{display:grid;grid-template-columns:1.08fr 1fr;gap:14px}.demo,.board{border-radius:15px;overflow:hidden;margin:0;border:1px solid var(--line)}.demo{background:var(--dark);color:white;padding:15px}.demo h3{margin-bottom:3px}.demo small{color:#d9d7f0}.demo canvas{width:100%;height:auto;aspect-ratio:2/1;display:block}.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:36px}.actions button{border:1px solid #77779f;background:#393a60;color:white;border-radius:8px;padding:6px 8px;font-size:.82rem}.actions button:hover,.actions button[aria-pressed=true]{background:#b7adee;color:#242140}.status{color:var(--mint);font-size:.86rem;min-height:2.4em;margin:8px 0 0;line-height:1.5}.board{background:#eeedf8;display:flex;flex-direction:column;justify-content:center}.board a{display:flex;align-items:center;justify-content:center;padding:8px;min-height:160px;height:100%;text-align:center}.board img{max-height:265px;width:100%;object-fit:contain;border-radius:8px}.board figcaption{padding:7px 11px;background:#f7f6fc;font-size:.78rem;color:var(--muted)}
+.section{margin-top:23px}.wire{border:1px solid var(--line);border-radius:12px;overflow:hidden}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.55}th,td{padding:9px 11px;text-align:left;vertical-align:top}th{background:var(--soft);font-size:.8rem}td:first-child{font-weight:700;width:26%}tbody tr+tr td{border-top:1px solid var(--line)}ol{padding-left:1.6em;margin:8px 0 0;line-height:1.7}li+li{margin-top:6px}.check{background:#eef8f4;border-radius:12px;padding:12px 14px;line-height:1.65;font-size:.9rem}.check strong{color:#215d4d}.links{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 0;font-size:.88rem}.buy{margin-top:24px}.buy h2{font-size:1.6rem}.buy p{line-height:1.65;margin-bottom:0;color:var(--muted)}footer{padding:19px 0;color:var(--muted);font-size:.84rem}
+@media(max-width:880px){.workspace{grid-template-columns:1fr}nav{position:static;grid-template-columns:repeat(3,1fr)}nav button{text-align:center}}
+@media(max-width:620px){header{padding:35px 17px}main{padding:12px}.panel{padding:16px}.split{grid-template-columns:1fr}.board a{height:170px}.board img{max-height:170px}nav button{padding:8px 5px;font-size:.85rem}td,th{padding:7px 8px}}
+</style>
+<script src="assembly-data.js" defer></script>
+<script src="assembly-demo.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>二代模块装配与演示</h1>
+  <p>选择一块板，查看接线、装配步骤和实物验收，再试交互演示。</p>
+  <p><a href="#buy">动画眼睛成品怎么选</a> · <a href="enclosures/外壳预览.html">九模块外壳装配预览</a></p>
+</header>
+<main>
+  <aside class="prereq"><strong>装配前先核对工程版本。</strong> 本页以九板归档为准。断电插拔，按板上 1 脚查线，数字信号为 3.3V。核心 J1 接稳压 5V（1 地、2 空、3 正极），装上核心 JP1 才向模块供电。用 USB 单独维护核心时，断开外部 5V 并取下 JP1。舵机、加温和双眼各有独立负载电源，控制线与对应支路共地。 <a href="../二代RevA_打样修改与供电方案.md">整机供电图</a> · <a href="二代模块工程_RevA_九板含动画眼睛_20261119.epro2">九板工程</a></aside>
+  <div class="workspace">
+    <nav id="nav" aria-label="选择模块"></nav>
+    <article class="panel">
+      <h2 id="title"></h2><p class="desc" id="desc"></p>
+      <div class="split">
+        <section class="demo" aria-label="交互演示">
+          <h3>动手演示</h3><small>模拟信号 · 离线运行</small>
+          <canvas id="screen" width="720" height="360" role="img" aria-label="模块状态画面"></canvas>
+          <div class="actions" id="actions"></div>
+          <p class="status" id="status" role="status"></p>
+        </section>
+        <figure class="board" id="board"></figure>
+      </div>
+      <section class="section"><h3>接线和供电</h3><div class="wire"><table><thead><tr><th scope="col">板端</th><th scope="col">连接方式</th></tr></thead><tbody id="wires"></tbody></table></div></section>
+      <section class="section"><h3>装配与首次上电</h3><ol id="steps"></ol></section>
+      <section class="section check"><strong>实物验收现象</strong> <span id="observe"></span></section>
+      <p class="links" id="refs"></p>
+    </article>
+  </div>
+  <section class="panel buy" id="buy">
+    <h2>动画眼睛成品</h2>
+    <p><strong>国产双目套装。</strong> 斑梨有 ESP32-S3 双 1.28 英寸圆屏套装，四博提供双目动画固件。选主控与双屏整套，向商家确认是否预烧本地动画。可先独立装机看效果。由二代核心控制时，需要适配线和相应固件。 <a href="https://spotpear.cn/shop/ESP32-S3-DualEye-Touch-LCD-1.28inch-deepseek-xiaozhi-doubao.html">斑梨双目套装</a> · <a href="https://xiaozhi.doit.am/">四博固件</a></p>
+    <p><strong>Adafruit MONSTER M4SK。</strong> 一块板带两块 240 × 240 屏、现成动画及可更换素材，原装瞳距约 63 mm。 <a href="https://www.adafruit.com/product/4343">产品和视频</a> · <a href="https://learn.adafruit.com/adafruit-monster-m4sk-eyes">动画指南</a></p>
+    <p><strong>现有 Pico 双眼板。</strong> 两只屏可分别安装，沿用二代 PA 6P 控制和 PA 3P 供电。可参考 Adafruit 已在 RP2040 和 GC9A01A 上验证的动画库，按本板片选与背光使能移植。 <a href="https://learn.adafruit.com/adafruit-monster-eyes">动画库和示例</a></p>
+  </section>
+  <footer>二代 RevB 装配入口 · <a href="README.md">模块设计资料</a></footer>
+</main>
+<noscript>请启用 JavaScript 查看模块装配和演示。</noscript>
+</body>
+</html>

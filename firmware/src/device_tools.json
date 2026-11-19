@@ -1,0 +1,531 @@
+[
+  {
+    "name": "get_body_map",
+    "description": "Read user-defined sensor body names from device.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_body_map",
+    "description": "Save names for all configured channels on device; historical events keep original names.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "properties": {
+              "channel": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "channel",
+              "name"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "parts"
+      ]
+    }
+  },
+  {
+    "name": "get_touch_events",
+    "description": "Read bounded device RAM queue. Use companion MCP for persistent history and interaction sessions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "include_persistent": {
+          "type": "boolean"
+        },
+        "after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "boot_id": {
+          "type": "string"
+        },
+        "archive_lease_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "doll_get_status",
+    "description": "Read device Wi-Fi, uptime, LED and simulated pressure state.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "doll_simulate_press",
+    "description": "Inject a simulated FSR press; does not read a physical sensor. Auto releases after five seconds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "channel",
+        "value"
+      ]
+    }
+  },
+  {
+    "name": "doll_set_led",
+    "description": "Set the SuperMini active-low GPIO8 LED for a visible hardware test.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on"
+      ]
+    }
+  },
+  {
+    "name": "get_channel_capabilities",
+    "description": "Read pressure, NTC temperature, wet-pad and dry-contact input drivers, port modes and GPIO limits. No motion or actuator drivers.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_channel_config",
+    "description": "Read persistent logical channel types, body labels, drivers, bindings and calibration. IDs independent of MUX ports.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_channel_state",
+    "description": "Persist one input port as off, simulation or connected; optional body name. Preserve other ports, calibration and wiring. Connected is installed configuration, not electrical detection.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "simulation",
+            "connected"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "channel"
+      ]
+    }
+  },
+  {
+    "name": "read_channel_values",
+    "description": "Read typed values with units, source, quality and age. Output readings report commanded state, not motor feedback.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_input_enabled",
+    "description": "Legacy temporary physical-input override. Prefer set_channel_state for persistent per-port modes; preserves thresholds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ]
+    }
+  },
+  {
+    "name": "capture_pressure_calibration",
+    "description": "Capture real pressure only: stage 0 idle, 1 light, 2 strong. Suppress selected channel touch events during calibration; capture nonblocking, expires after 60s inactivity. No automatic save.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "stage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 10000
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "channel",
+        "stage"
+      ]
+    }
+  },
+  {
+    "name": "get_pressure_calibration",
+    "description": "Read capture progress/statistics and recommended hysteresis thresholds. Missing sensors, insufficient separation or ADC saturation prevent saving.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "apply_pressure_calibration",
+    "description": "Explicitly persist recommended thresholds for the calibrated pressure channel only; other configuration and output state are preserved.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "cancel_pressure_calibration",
+    "description": "Cancel capture without changing saved thresholds; resume ordinary event generation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_channel_config",
+    "description": "Persist full input configuration; preserve all existing rows and pressure calibration. NTC defaults 10k/B3435 with existing 4.7k/10k divider. Wetness shares an ADC port and references an existing pressure channel. Discover capabilities first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "channels": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "channel": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "pressure",
+                  "switch",
+                  "temperature",
+                  "wetness"
+                ]
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "simulation",
+                  "connected"
+                ]
+              },
+              "driver": {
+                "type": "string",
+                "enum": [
+                  "simulation",
+                  "mux_adc",
+                  "gpio_adc",
+                  "gpio_switch"
+                ]
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "input"
+                ]
+              },
+              "mux_port": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "gpio": {
+                "type": "integer"
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "channel",
+              "name",
+              "type",
+              "driver"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "channels"
+      ]
+    }
+  },
+  {
+    "name": "simulate_channel_input",
+    "description": "Simulate an explicitly simulated input: pressure adc_raw 0..4095, NTC degC -20..80, wetness/switch boolean 0/1. Wetness tests only emit wipe with simulated associated pressure.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "adc_raw",
+            "boolean"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "channel",
+        "value"
+      ]
+    }
+  },
+  {
+    "name": "get_event_storage_status",
+    "description": "Read bounded flash backlog, loss counters and clock quality; no event contents.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "acquire_archive_lease",
+    "description": "Internal collector operation: acquire or recover a 90-second archive lease. Does not change sensor settings.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "collector_id": {
+          "type": "string"
+        },
+        "collector_kind": {
+          "type": "string",
+          "enum": [
+            "phone",
+            "computer",
+            "server"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "collector_id",
+        "collector_kind"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "renew_archive_lease",
+    "description": "Internal collector operation: renew or release the matching archive lease.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lease_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "lease_id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "release_archive_lease",
+    "description": "Internal collector operation: renew or release the matching archive lease.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lease_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "lease_id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  },
+  {
+    "name": "acknowledge_events",
+    "description": "Internal collector operation: acknowledge only AFTER durable database commit. Never replay output commands.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "storage_cursor": {
+          "type": "integer"
+        },
+        "storage_epoch": {
+          "type": "string"
+        },
+        "boot_id": {
+          "type": "string"
+        },
+        "archive_lease_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "storage_cursor",
+        "storage_epoch",
+        "boot_id",
+        "archive_lease_id"
+      ]
+    }
+  },
+  {
+    "name": "set_device_time",
+    "description": "Internal collector operation: synchronize device clock from authenticated computer UTC time. Old events remain unchanged.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "unix_time_ms": {
+          "type": "integer"
+        },
+        "boot_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "unix_time_ms",
+        "boot_id"
+      ]
+    }
+  },
+  {
+    "name": "set_gen2_pressure_banks",
+    "description": "Explicitly bind the two four-channel ADS1115 pressure banks on a Gen2 core. Keeps existing channel names and calibration.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "banks"
+      ],
+      "properties": {
+        "banks": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "address"
+            ],
+            "properties": {
+              "address": {
+                "type": "integer",
+                "enum": [
+                  72,
+                  73
+                ]
+              },
+              "mux_address": {
+                "type": "integer",
+                "enum": [
+                  112,
+                  113
+                ]
+              },
+              "channel": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]

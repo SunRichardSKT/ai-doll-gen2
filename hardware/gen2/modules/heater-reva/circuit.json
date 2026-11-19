@@ -1,0 +1,657 @@
+{
+  "status": "routed-saved-reloaded",
+  "project": "AI_Doll_Gen2_Modules_RevA",
+  "module": "heater",
+  "prefix": "H_",
+  "pcbSizeMM": [
+    65,
+    60
+  ],
+  "parts": [
+    {
+      "ref": "U1",
+      "kind": "MCU",
+      "lcsc": "C5452432",
+      "deviceUuid": "d86107fa90514cbb9baba50e9cd21cd7",
+      "nets": {
+        "1": "H_FAULT",
+        "2": null,
+        "3": null,
+        "4": "H_3V3",
+        "5": "GND",
+        "6": "H_NRST",
+        "7": "H_TEMP_ADC",
+        "8": "H_HW_OK",
+        "9": null,
+        "10": null,
+        "11": "H_EN",
+        "12": null,
+        "13": null,
+        "14": null,
+        "15": "H_PWM",
+        "16": "H_TX",
+        "17": "H_RX",
+        "18": "H_SWDIO",
+        "19": "H_SWCLK",
+        "20": "H_ARM"
+      },
+      "role": "STM32C011; PA11/12 remap to PA9/10 USART1",
+      "group": "controller"
+    },
+    {
+      "ref": "C1",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "H_3V3",
+        "2": "GND"
+      },
+      "role": "MCU local bypass",
+      "group": "controller",
+      "attach": {
+        "ref": "U1",
+        "pin": "4"
+      }
+    },
+    {
+      "ref": "C2",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "H_3V3",
+        "2": "GND"
+      },
+      "role": "MCU local bulk",
+      "group": "controller"
+    },
+    {
+      "ref": "J1",
+      "kind": "PA6",
+      "lcsc": "C495643",
+      "deviceUuid": "849399a975ed4a23bedff3f0dfb0f829",
+      "nets": {
+        "1": "GND",
+        "2": "H_BUS5",
+        "3": "H_RX_X",
+        "4": "H_TX_X",
+        "5": "H_EN_X",
+        "6": "H_FAULT"
+      },
+      "role": "v1 smart module control",
+      "group": "power"
+    },
+    {
+      "ref": "D1",
+      "kind": "SS14",
+      "lcsc": "C2480",
+      "deviceUuid": "aec4ac79b04d4e29a06e43e39bfe1172",
+      "nets": {
+        "1": "H_VIN",
+        "2": "H_BUS5"
+      },
+      "role": "control supply reverse blocking",
+      "group": "power"
+    },
+    {
+      "ref": "U2",
+      "kind": "LDO",
+      "lcsc": "C51118",
+      "deviceUuid": "96423716b14e4b449901f431653f1108",
+      "nets": {
+        "1": "H_VIN",
+        "2": "GND",
+        "3": "H_VIN",
+        "4": null,
+        "5": "H_3V3"
+      },
+      "role": "AP2112K 3.3 V control supply",
+      "group": "power"
+    },
+    {
+      "ref": "C3",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "H_VIN",
+        "2": "GND"
+      },
+      "role": "LDO input bypass",
+      "group": "power",
+      "attach": {
+        "ref": "U2",
+        "pin": "1"
+      }
+    },
+    {
+      "ref": "C4",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "H_3V3",
+        "2": "GND"
+      },
+      "role": "LDO output bypass",
+      "group": "power",
+      "attach": {
+        "ref": "U2",
+        "pin": "5"
+      }
+    },
+    {
+      "ref": "U3",
+      "kind": "BUF3",
+      "lcsc": "C130024",
+      "deviceUuid": "4835f9c27edc4e4ea58b067fd3d63875",
+      "nets": {
+        "1": "H_RX_X",
+        "7": "H_RX",
+        "3": "H_EN_X",
+        "5": "H_EN",
+        "6": "H_TX",
+        "2": "H_TX_X",
+        "4": "GND",
+        "8": "H_3V3"
+      },
+      "role": "Ioff buffers for RX, EN and TX",
+      "group": "interface"
+    },
+    {
+      "ref": "C5",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "H_3V3",
+        "2": "GND"
+      },
+      "role": "UART/EN buffer bypass",
+      "group": "interface",
+      "attach": {
+        "ref": "U3",
+        "pin": "8"
+      }
+    },
+    {
+      "ref": "R1",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "H_EN_X",
+        "2": "GND"
+      },
+      "role": "disconnected EN defaults off",
+      "group": "interface"
+    },
+    {
+      "ref": "R2",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "H_RX_X",
+        "2": "GND"
+      },
+      "role": "disconnected RX defaults low; invalid UART is rejected",
+      "group": "interface"
+    },
+    {
+      "ref": "R3",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "H_FAULT",
+        "2": "H_3V3"
+      },
+      "role": "FAULT_N module-owned pull-up",
+      "group": "interface"
+    },
+    {
+      "ref": "J2",
+      "kind": "SWD5",
+      "lcsc": "C492404",
+      "deviceUuid": "a39f9c9126e24625a6e7edb3fdff00c6",
+      "nets": {
+        "1": "GND",
+        "2": "H_3V3",
+        "3": "H_SWDIO",
+        "4": "H_SWCLK",
+        "5": "H_NRST"
+      },
+      "role": "SWD Vref only, not a power input",
+      "group": "controller"
+    },
+    {
+      "ref": "R4",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "H_NRST",
+        "2": "H_3V3"
+      },
+      "role": "NRST release",
+      "group": "controller"
+    },
+    {
+      "ref": "C6",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "H_NRST",
+        "2": "GND"
+      },
+      "role": "reset RC",
+      "group": "controller"
+    },
+    {
+      "ref": "R5",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "H_SWCLK",
+        "2": "GND"
+      },
+      "role": "BOOT0 default low; SWCLK shared pin",
+      "group": "controller"
+    },
+    {
+      "ref": "U4",
+      "kind": "CMP",
+      "lcsc": "C2870937",
+      "deviceUuid": "cd006e79608a444f9aca67dc747c3cff",
+      "nets": {
+        "1": "H_HW_OK",
+        "2": "H_LOW",
+        "3": "H_NTC2",
+        "4": "GND",
+        "5": "H_HIGH",
+        "6": "H_NTC2",
+        "7": "H_HW_OK",
+        "8": "H_3V3"
+      },
+      "role": "independent NTC window; wired open-drain outputs",
+      "group": "safety"
+    },
+    {
+      "ref": "C7",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "H_3V3",
+        "2": "GND"
+      },
+      "role": "comparator bypass",
+      "group": "safety",
+      "attach": {
+        "ref": "U4",
+        "pin": "8"
+      }
+    },
+    {
+      "ref": "U5",
+      "kind": "LATCH",
+      "lcsc": "C70285",
+      "deviceUuid": "f5830f01da8a42d0855628e533598eb8",
+      "nets": {
+        "1": "H_ARM",
+        "2": "H_3V3",
+        "3": null,
+        "4": "GND",
+        "5": "H_ARMED",
+        "6": "H_HW_OK",
+        "7": "H_3V3",
+        "8": "H_3V3"
+      },
+      "role": "hardware fault latch; fault clears Q until next explicit ARM edge",
+      "group": "safety"
+    },
+    {
+      "ref": "C8",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "H_3V3",
+        "2": "GND"
+      },
+      "role": "latch bypass",
+      "group": "safety",
+      "attach": {
+        "ref": "U5",
+        "pin": "8"
+      }
+    },
+    {
+      "ref": "U6",
+      "kind": "AND3",
+      "lcsc": "C529281",
+      "deviceUuid": "27376aeb8ef24d0493ee69f282c2787f",
+      "nets": {
+        "1": "H_PWM",
+        "3": "H_EN",
+        "6": "H_ARMED",
+        "2": "GND",
+        "5": "H_3V3",
+        "4": "H_DRIVE"
+      },
+      "role": "PWM AND host EN AND hardware-armed latch",
+      "group": "safety"
+    },
+    {
+      "ref": "C9",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "H_3V3",
+        "2": "GND"
+      },
+      "role": "interlock gate bypass",
+      "group": "safety",
+      "attach": {
+        "ref": "U6",
+        "pin": "5"
+      }
+    },
+    {
+      "ref": "R6",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "H_HW_OK",
+        "2": "H_3V3"
+      },
+      "role": "window comparator pull-up",
+      "group": "safety"
+    },
+    {
+      "ref": "C10",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "H_HW_OK",
+        "2": "GND"
+      },
+      "role": "hardware clear RC",
+      "group": "safety"
+    },
+    {
+      "ref": "R7",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "H_ARM",
+        "2": "GND"
+      },
+      "role": "ARM remains low on reset",
+      "group": "safety"
+    },
+    {
+      "ref": "R8",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "H_PWM",
+        "2": "GND"
+      },
+      "role": "PWM remains low on reset",
+      "group": "safety"
+    },
+    {
+      "ref": "R9",
+      "kind": "R18K",
+      "lcsc": "C25810",
+      "deviceUuid": "d8dec8e40ded4251883ea949a4b1563f",
+      "nets": {
+        "1": "H_3V3",
+        "2": "H_LOW"
+      },
+      "role": "lower threshold top resistor",
+      "group": "probes"
+    },
+    {
+      "ref": "R10",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "H_LOW",
+        "2": "GND"
+      },
+      "role": "lower threshold bottom resistor",
+      "group": "probes"
+    },
+    {
+      "ref": "R11",
+      "kind": "R4K7",
+      "lcsc": "C23162",
+      "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
+      "nets": {
+        "1": "H_3V3",
+        "2": "H_HIGH"
+      },
+      "role": "open-probe threshold top resistor",
+      "group": "probes"
+    },
+    {
+      "ref": "R12",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "H_HIGH",
+        "2": "GND"
+      },
+      "role": "open-probe threshold bottom resistor",
+      "group": "probes"
+    },
+    {
+      "ref": "J3",
+      "kind": "XH2",
+      "lcsc": "C161869",
+      "deviceUuid": "15727b8aa67c4adb877f79806ab0731c",
+      "nets": {
+        "1": "H_TEMP_RAW",
+        "2": "GND"
+      },
+      "role": "software 10k B3950 NTC, independently mounted",
+      "group": "probes"
+    },
+    {
+      "ref": "R13",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "H_TEMP_RAW",
+        "2": "H_3V3"
+      },
+      "role": "software NTC divider",
+      "group": "probes"
+    },
+    {
+      "ref": "R14",
+      "kind": "R1K",
+      "lcsc": "C21190",
+      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "nets": {
+        "1": "H_TEMP_RAW",
+        "2": "H_TEMP_ADC"
+      },
+      "role": "software ADC filter",
+      "group": "probes"
+    },
+    {
+      "ref": "C11",
+      "kind": "C10N",
+      "lcsc": "C1589",
+      "deviceUuid": "03a827702a5d447dbe9d3571f0aad427",
+      "nets": {
+        "1": "H_TEMP_ADC",
+        "2": "GND"
+      },
+      "role": "software ADC filter",
+      "group": "probes"
+    },
+    {
+      "ref": "J4",
+      "kind": "XH2",
+      "lcsc": "C161869",
+      "deviceUuid": "15727b8aa67c4adb877f79806ab0731c",
+      "nets": {
+        "1": "H_NTC2",
+        "2": "GND"
+      },
+      "role": "independent hardware 10k B3950 NTC",
+      "group": "probes"
+    },
+    {
+      "ref": "R15",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "H_NTC2",
+        "2": "H_3V3"
+      },
+      "role": "hardware NTC divider",
+      "group": "probes"
+    },
+    {
+      "ref": "C12",
+      "kind": "C10N",
+      "lcsc": "C1589",
+      "deviceUuid": "03a827702a5d447dbe9d3571f0aad427",
+      "nets": {
+        "1": "H_NTC2",
+        "2": "GND"
+      },
+      "role": "hardware NTC filter",
+      "group": "probes"
+    },
+    {
+      "ref": "J5",
+      "kind": "VH2_TOP",
+      "lcsc": "C160315",
+      "deviceUuid": "a5df1d2054fe49eb9b0750ba3ced69c8",
+      "nets": {
+        "1": "H_12VIN",
+        "2": "GND"
+      },
+      "role": "keyed top-entry 12V input, VHR-2N housing, prototype 0.5A budget",
+      "group": "load"
+    },
+    {
+      "ref": "F1",
+      "kind": "FUSE1",
+      "lcsc": "C187604",
+      "deviceUuid": "30556e715dc84a2499457fbd03da39b9",
+      "nets": {
+        "1": "H_12VIN",
+        "2": "H_FUSED"
+      },
+      "role": "1A 32V fuse; not a precise current limiter",
+      "group": "load"
+    },
+    {
+      "ref": "D2",
+      "kind": "SS34",
+      "lcsc": "C8678",
+      "deviceUuid": "009407eaaa604eb9b6f73cc3868f316d",
+      "nets": {
+        "1": "H_12PROT",
+        "2": "H_FUSED"
+      },
+      "role": "heater reverse-polarity blocking",
+      "group": "load"
+    },
+    {
+      "ref": "J6",
+      "kind": "TERM2",
+      "lcsc": "C474881",
+      "deviceUuid": "41ddecaaf01b4c1aa92ec4bfe22149b7",
+      "nets": {
+        "1": "H_12PROT",
+        "2": "H_CUTOUT"
+      },
+      "role": "mandatory external thermal cutoff loop; no PCB bypass",
+      "group": "load"
+    },
+    {
+      "ref": "J7",
+      "kind": "TERM2",
+      "lcsc": "C474881",
+      "deviceUuid": "41ddecaaf01b4c1aa92ec4bfe22149b7",
+      "nets": {
+        "1": "H_CUTOUT",
+        "2": "H_RETURN"
+      },
+      "role": "resistive heater only",
+      "group": "load"
+    },
+    {
+      "ref": "Q1",
+      "kind": "NMOS",
+      "lcsc": "C20917",
+      "deviceUuid": "2b6cc05daeb34c16b9e00706a375fc9f",
+      "nets": {
+        "1": "H_GATE",
+        "2": "GND",
+        "3": "H_RETURN"
+      },
+      "role": "AOS AO3400A low-side heater switch",
+      "group": "load"
+    },
+    {
+      "ref": "R16",
+      "kind": "R1K",
+      "lcsc": "C21190",
+      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "nets": {
+        "1": "H_DRIVE",
+        "2": "H_GATE"
+      },
+      "role": "gate current limiting",
+      "group": "load"
+    },
+    {
+      "ref": "R17",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "H_GATE",
+        "2": "GND"
+      },
+      "role": "power-off gate pull-down",
+      "group": "load"
+    },
+    {
+      "ref": "C13",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "H_12PROT",
+        "2": "GND"
+      },
+      "role": "12V power bypass",
+      "group": "load"
+    }
+  ],
+  "hardwareTested": false,
+  "manufacturingAccepted": false
+}

@@ -1,0 +1,153 @@
+{
+  "heart": {
+    "pcb": "a115345ca9ecce9a",
+    "sha256": "c9687410d90d0b200eda2dd262aacec4c72417c9f7d464d34d326cf253ab45df",
+    "silkscreen": [
+      "MOTOR +-"
+    ],
+    "nativeDrc": {
+      "passed": true,
+      "counts": {},
+      "total": 0
+    },
+    "connectorJ3": {
+      "part": "S02B-PASK-2(LF)(SN)",
+      "nets": {
+        "1": "HB_OUT_P",
+        "2": "HB_OUT_N"
+      }
+    }
+  },
+  "motion": {
+    "pcb": "b5b2cbeff2696255",
+    "sha256": "5f28307cbecf3fbe19021579969492a2a26c70a0147cf88312240db6ade24d54",
+    "silkscreen": [
+      "5V SERVO",
+      "SERVO0",
+      "SERVO1",
+      "SERVO2",
+      "SERVO3"
+    ],
+    "nativeDrc": {
+      "passed": true,
+      "counts": {},
+      "total": 0
+    },
+    "connectorJ3": {
+      "part": "S03B-PASK-2(LF)(SN)",
+      "nets": {
+        "1": "GND",
+        "2": "",
+        "3": "M_EXT5"
+      }
+    }
+  },
+  "heater": {
+    "pcb": "e0226f4e1367e8de",
+    "sha256": "53b50e37ce5bc5d1b97ea2d3a0fafee5e4550ada0a25b63226c11d543a6c13d6",
+    "silkscreen": [
+      "12V IN +-",
+      "HEATER",
+      "LIMIT",
+      "TEMP",
+      "THERM CUT"
+    ],
+    "nativeDrc": {
+      "passed": false,
+      "counts": {
+        "Netlist Error": 1
+      },
+      "total": 1
+    },
+    "nativeRecordChanges": {
+      "STRING": 5
+    },
+    "checkedSchematicDesignators": 47,
+    "netMappingMatched": true
+  },
+  "body": {
+    "pcb": "1b0871900f574560",
+    "sha256": "fd7390a0ef300b405014de66e763852444568d8a63effca7f1b8f628d18e7c13",
+    "silkscreen": [
+      "FSR0",
+      "FSR1",
+      "FSR2",
+      "FSR3"
+    ],
+    "nativeDrc": {
+      "passed": true,
+      "counts": {},
+      "total": 0
+    }
+  },
+  "audio": {
+    "pcb": "4b36acafadcb0eb1",
+    "sha256": "0f0018f81a0da7e599e24fecce8c2bc55ef4d5de633b12f46a561a60cc92d268",
+    "silkscreen": [
+      "SPK +-"
+    ],
+    "nativeDrc": {
+      "passed": true,
+      "counts": {},
+      "total": 0
+    }
+  },
+  "eyes": {
+    "pcb": "edebae8fbec41cc9",
+    "sha256": "f419474d4c47b85e18063473cf310c4b8d6f8d23934bfba29f60a90c51a0aa2a",
+    "silkscreen": [
+      "LCD_L",
+      "LCD_R"
+    ],
+    "nativeDrc": {
+      "passed": true,
+      "counts": {},
+      "total": 0
+    }
+  },
+  "camera": {
+    "pcb": "800b4c5418ff4cf4",
+    "sha256": "e673d5bd096b40b4570a972baffa25ede667700550fe0edf761c3e90128bbc38",
+    "silkscreen": [
+      "CAM"
+    ],
+    "nativeDrc": {
+      "passed": true,
+      "counts": {},
+      "total": 0
+    }
+  },
+  "hub": {
+    "pcb": "87d6b791490dcbf9",
+    "sha256": "b70650a60bf33cc9523cc2e06e8561864ecfee3df119f3264e73c33530f118e3",
+    "silkscreen": [
+      "CH0",
+      "CH1",
+      "CH2",
+      "CH3",
+      "CH4",
+      "CH5",
+      "CH6",
+      "CH7"
+    ],
+    "nativeDrc": {
+      "passed": true,
+      "counts": {},
+      "total": 0
+    }
+  },
+  "uart": {
+    "pcb": "54abba11793db5d6",
+    "sha256": "74efd4d1968ee0bfff0338613939d106cb7ef7785186f09037c0a90f7e0a5fd4",
+    "silkscreen": [
+      "I2C IN",
+      "UART A",
+      "UART B"
+    ],
+    "nativeDrc": {
+      "passed": true,
+      "counts": {},
+      "total": 0
+    }
+  }
+}

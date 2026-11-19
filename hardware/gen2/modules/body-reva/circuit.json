@@ -1,0 +1,389 @@
+{
+  "status": "routed-saved-reloaded",
+  "project": "AI_Doll_Gen2_Modules_RevA",
+  "module": "body",
+  "prefix": "B_",
+  "pcbSizeMM": [
+    50,
+    50
+  ],
+  "parts": [
+    {
+      "ref": "U1",
+      "kind": "ADC",
+      "lcsc": "C37593",
+      "deviceUuid": "a22949b2acfa4098bd5b427b382a118c",
+      "nets": {
+        "1": "B_ADDR",
+        "2": null,
+        "3": "GND",
+        "4": "B_A0",
+        "5": "B_A1",
+        "6": "B_A2",
+        "7": "B_A3",
+        "8": "B_3V3",
+        "9": "B_SDA",
+        "10": "B_SCL"
+      },
+      "role": "four-channel ADS1115",
+      "group": "adc"
+    },
+    {
+      "ref": "C1",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "B_3V3",
+        "2": "GND"
+      },
+      "role": "ADC bypass",
+      "group": "adc",
+      "attach": {
+        "ref": "U1",
+        "pin": "8"
+      }
+    },
+    {
+      "ref": "J1",
+      "kind": "PA5",
+      "lcsc": "C489718",
+      "deviceUuid": "9d9be70839874f68b12ce0565cddde31",
+      "nets": {
+        "1": "GND",
+        "2": "B_BUS5",
+        "3": "B_SDA_X",
+        "4": "B_SCL_X",
+        "5": null
+      },
+      "role": "v1 low-speed upstream",
+      "group": "power"
+    },
+    {
+      "ref": "D1",
+      "kind": "SS14",
+      "lcsc": "C2480",
+      "deviceUuid": "aec4ac79b04d4e29a06e43e39bfe1172",
+      "nets": {
+        "1": "B_VIN",
+        "2": "B_BUS5"
+      },
+      "role": "control supply reverse blocking",
+      "group": "power"
+    },
+    {
+      "ref": "U2",
+      "kind": "LDO",
+      "lcsc": "C51118",
+      "deviceUuid": "96423716b14e4b449901f431653f1108",
+      "nets": {
+        "1": "B_VIN",
+        "2": "GND",
+        "3": "B_VIN",
+        "4": null,
+        "5": "B_3V3"
+      },
+      "role": "AP2112K 3.3 V control supply",
+      "group": "power"
+    },
+    {
+      "ref": "C2",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "B_VIN",
+        "2": "GND"
+      },
+      "role": "LDO input bypass",
+      "group": "power",
+      "attach": {
+        "ref": "U2",
+        "pin": "1"
+      }
+    },
+    {
+      "ref": "C3",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "B_3V3",
+        "2": "GND"
+      },
+      "role": "LDO output bypass",
+      "group": "power",
+      "attach": {
+        "ref": "U2",
+        "pin": "5"
+      }
+    },
+    {
+      "ref": "U3",
+      "kind": "SW",
+      "lcsc": "C2870320",
+      "deviceUuid": "ce8416083551407d9b006d5cee4b0910",
+      "nets": {
+        "1": "GND",
+        "2": "B_SDA",
+        "3": null,
+        "4": "B_SDA_X",
+        "5": "GND",
+        "6": "B_SCL_X",
+        "7": null,
+        "8": "B_SCL",
+        "9": "GND",
+        "10": "B_3V3"
+      },
+      "role": "TMUX154E unbuffered power-off isolation",
+      "group": "interface"
+    },
+    {
+      "ref": "C4",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "B_3V3",
+        "2": "GND"
+      },
+      "role": "TMUX bypass",
+      "group": "interface",
+      "attach": {
+        "ref": "U3",
+        "pin": "10"
+      }
+    },
+    {
+      "ref": "R1",
+      "kind": "R4K7",
+      "lcsc": "C23162",
+      "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
+      "nets": {
+        "1": "B_SDA",
+        "2": "B_3V3"
+      },
+      "role": "module-owned SDA pull-up",
+      "group": "interface"
+    },
+    {
+      "ref": "R2",
+      "kind": "R4K7",
+      "lcsc": "C23162",
+      "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
+      "nets": {
+        "1": "B_SCL",
+        "2": "B_3V3"
+      },
+      "role": "module-owned SCL pull-up",
+      "group": "interface"
+    },
+    {
+      "ref": "JP1",
+      "kind": "HDR3",
+      "lcsc": "C492402",
+      "deviceUuid": "4b45ded2f14e4ffeb959d88a20f315ed",
+      "nets": {
+        "1": "GND",
+        "2": "B_ADDR",
+        "3": "B_3V3"
+      },
+      "role": "address shunt: 1-2=0x48;2-3=0x49",
+      "group": "adc"
+    },
+    {
+      "ref": "J2",
+      "kind": "XH2",
+      "lcsc": "C161869",
+      "deviceUuid": "15727b8aa67c4adb877f79806ab0731c",
+      "nets": {
+        "1": "B_IN0",
+        "2": "GND"
+      },
+      "role": "passive FSR/contact 0",
+      "group": "input0"
+    },
+    {
+      "ref": "R3",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "B_IN0",
+        "2": "B_3V3"
+      },
+      "role": "10k sensor divider",
+      "group": "input0"
+    },
+    {
+      "ref": "R4",
+      "kind": "R1K",
+      "lcsc": "C21190",
+      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "nets": {
+        "1": "B_IN0",
+        "2": "B_A0"
+      },
+      "role": "1k ADC input filter",
+      "group": "input0"
+    },
+    {
+      "ref": "C5",
+      "kind": "C10N",
+      "lcsc": "C1589",
+      "deviceUuid": "03a827702a5d447dbe9d3571f0aad427",
+      "nets": {
+        "1": "B_A0",
+        "2": "GND"
+      },
+      "role": "10nF ADC filter",
+      "group": "input0"
+    },
+    {
+      "ref": "J3",
+      "kind": "XH2",
+      "lcsc": "C161869",
+      "deviceUuid": "15727b8aa67c4adb877f79806ab0731c",
+      "nets": {
+        "1": "B_IN1",
+        "2": "GND"
+      },
+      "role": "passive FSR/contact 1",
+      "group": "input0"
+    },
+    {
+      "ref": "R5",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "B_IN1",
+        "2": "B_3V3"
+      },
+      "role": "10k sensor divider",
+      "group": "input0"
+    },
+    {
+      "ref": "R6",
+      "kind": "R1K",
+      "lcsc": "C21190",
+      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "nets": {
+        "1": "B_IN1",
+        "2": "B_A1"
+      },
+      "role": "1k ADC input filter",
+      "group": "input0"
+    },
+    {
+      "ref": "C6",
+      "kind": "C10N",
+      "lcsc": "C1589",
+      "deviceUuid": "03a827702a5d447dbe9d3571f0aad427",
+      "nets": {
+        "1": "B_A1",
+        "2": "GND"
+      },
+      "role": "10nF ADC filter",
+      "group": "input0"
+    },
+    {
+      "ref": "J4",
+      "kind": "XH2",
+      "lcsc": "C161869",
+      "deviceUuid": "15727b8aa67c4adb877f79806ab0731c",
+      "nets": {
+        "1": "B_IN2",
+        "2": "GND"
+      },
+      "role": "passive FSR/contact 2",
+      "group": "input1"
+    },
+    {
+      "ref": "R7",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "B_IN2",
+        "2": "B_3V3"
+      },
+      "role": "10k sensor divider",
+      "group": "input1"
+    },
+    {
+      "ref": "R8",
+      "kind": "R1K",
+      "lcsc": "C21190",
+      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "nets": {
+        "1": "B_IN2",
+        "2": "B_A2"
+      },
+      "role": "1k ADC input filter",
+      "group": "input1"
+    },
+    {
+      "ref": "C7",
+      "kind": "C10N",
+      "lcsc": "C1589",
+      "deviceUuid": "03a827702a5d447dbe9d3571f0aad427",
+      "nets": {
+        "1": "B_A2",
+        "2": "GND"
+      },
+      "role": "10nF ADC filter",
+      "group": "input1"
+    },
+    {
+      "ref": "J5",
+      "kind": "XH2",
+      "lcsc": "C161869",
+      "deviceUuid": "15727b8aa67c4adb877f79806ab0731c",
+      "nets": {
+        "1": "B_IN3",
+        "2": "GND"
+      },
+      "role": "passive FSR/contact 3",
+      "group": "input1"
+    },
+    {
+      "ref": "R9",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "B_IN3",
+        "2": "B_3V3"
+      },
+      "role": "10k sensor divider",
+      "group": "input1"
+    },
+    {
+      "ref": "R10",
+      "kind": "R1K",
+      "lcsc": "C21190",
+      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "nets": {
+        "1": "B_IN3",
+        "2": "B_A3"
+      },
+      "role": "1k ADC input filter",
+      "group": "input1"
+    },
+    {
+      "ref": "C8",
+      "kind": "C10N",
+      "lcsc": "C1589",
+      "deviceUuid": "03a827702a5d447dbe9d3571f0aad427",
+      "nets": {
+        "1": "B_A3",
+        "2": "GND"
+      },
+      "role": "10nF ADC filter",
+      "group": "input1"
+    }
+  ],
+  "hardwareTested": false,
+  "manufacturingAccepted": false
+}

@@ -1,0 +1,556 @@
+{
+  "status": "routed-saved-reloaded",
+  "project": "AI_Doll_Gen2_Modules_RevA",
+  "module": "motion",
+  "prefix": "M_",
+  "pcbSizeMM": [
+    65,
+    57
+  ],
+  "parts": [
+    {
+      "ref": "U1",
+      "kind": "MCU",
+      "lcsc": "C5452432",
+      "deviceUuid": "d86107fa90514cbb9baba50e9cd21cd7",
+      "nets": {
+        "1": "M_FAULT",
+        "2": null,
+        "3": null,
+        "4": "M_3V3",
+        "5": "GND",
+        "6": "M_NRST",
+        "7": "M_PWM0",
+        "8": "M_PWM1",
+        "9": "M_PWM2",
+        "10": "M_PWM3",
+        "11": "M_EN",
+        "12": null,
+        "13": null,
+        "14": null,
+        "15": null,
+        "16": "M_TX",
+        "17": "M_RX",
+        "18": "M_SWDIO",
+        "19": "M_SWCLK",
+        "20": "M_ARM"
+      },
+      "role": "STM32C011; PA11/12 remap to PA9/10 USART1",
+      "group": "controller"
+    },
+    {
+      "ref": "C1",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "M_3V3",
+        "2": "GND"
+      },
+      "role": "MCU local bypass",
+      "group": "controller",
+      "attach": {
+        "ref": "U1",
+        "pin": "4"
+      }
+    },
+    {
+      "ref": "C2",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "M_3V3",
+        "2": "GND"
+      },
+      "role": "MCU local bulk",
+      "group": "controller"
+    },
+    {
+      "ref": "J1",
+      "kind": "PA6",
+      "lcsc": "C495643",
+      "deviceUuid": "849399a975ed4a23bedff3f0dfb0f829",
+      "nets": {
+        "1": "GND",
+        "2": "M_BUS5",
+        "3": "M_RX_X",
+        "4": "M_TX_X",
+        "5": "M_EN_X",
+        "6": "M_FAULT"
+      },
+      "role": "v1 smart module control",
+      "group": "power"
+    },
+    {
+      "ref": "D1",
+      "kind": "SS14",
+      "lcsc": "C2480",
+      "deviceUuid": "aec4ac79b04d4e29a06e43e39bfe1172",
+      "nets": {
+        "1": "M_VIN",
+        "2": "M_BUS5"
+      },
+      "role": "control supply reverse blocking",
+      "group": "power"
+    },
+    {
+      "ref": "U2",
+      "kind": "LDO",
+      "lcsc": "C51118",
+      "deviceUuid": "96423716b14e4b449901f431653f1108",
+      "nets": {
+        "1": "M_VIN",
+        "2": "GND",
+        "3": "M_VIN",
+        "4": null,
+        "5": "M_3V3"
+      },
+      "role": "AP2112K 3.3 V control supply",
+      "group": "power"
+    },
+    {
+      "ref": "C3",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "M_VIN",
+        "2": "GND"
+      },
+      "role": "LDO input bypass",
+      "group": "power",
+      "attach": {
+        "ref": "U2",
+        "pin": "1"
+      }
+    },
+    {
+      "ref": "C4",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "M_3V3",
+        "2": "GND"
+      },
+      "role": "LDO output bypass",
+      "group": "power",
+      "attach": {
+        "ref": "U2",
+        "pin": "5"
+      }
+    },
+    {
+      "ref": "U3",
+      "kind": "BUF3",
+      "lcsc": "C130024",
+      "deviceUuid": "4835f9c27edc4e4ea58b067fd3d63875",
+      "nets": {
+        "1": "M_RX_X",
+        "7": "M_RX",
+        "3": "M_EN_X",
+        "5": "M_EN",
+        "6": "M_TX",
+        "2": "M_TX_X",
+        "4": "GND",
+        "8": "M_3V3"
+      },
+      "role": "Ioff buffers for RX, EN and TX",
+      "group": "interface"
+    },
+    {
+      "ref": "C5",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "M_3V3",
+        "2": "GND"
+      },
+      "role": "UART/EN buffer bypass",
+      "group": "interface",
+      "attach": {
+        "ref": "U3",
+        "pin": "8"
+      }
+    },
+    {
+      "ref": "R1",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "M_EN_X",
+        "2": "GND"
+      },
+      "role": "disconnected EN defaults off",
+      "group": "interface"
+    },
+    {
+      "ref": "R2",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "M_RX_X",
+        "2": "GND"
+      },
+      "role": "disconnected RX defaults low; invalid UART is rejected",
+      "group": "interface"
+    },
+    {
+      "ref": "R3",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "M_FAULT",
+        "2": "M_3V3"
+      },
+      "role": "FAULT_N module-owned pull-up",
+      "group": "interface"
+    },
+    {
+      "ref": "J2",
+      "kind": "SWD5",
+      "lcsc": "C492404",
+      "deviceUuid": "a39f9c9126e24625a6e7edb3fdff00c6",
+      "nets": {
+        "1": "GND",
+        "2": "M_3V3",
+        "3": "M_SWDIO",
+        "4": "M_SWCLK",
+        "5": "M_NRST"
+      },
+      "role": "SWD Vref only, not a power input",
+      "group": "controller"
+    },
+    {
+      "ref": "R4",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "M_NRST",
+        "2": "M_3V3"
+      },
+      "role": "NRST release",
+      "group": "controller"
+    },
+    {
+      "ref": "C6",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "M_NRST",
+        "2": "GND"
+      },
+      "role": "reset RC",
+      "group": "controller"
+    },
+    {
+      "ref": "R5",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "M_SWCLK",
+        "2": "GND"
+      },
+      "role": "BOOT0 default low; SWCLK shared pin",
+      "group": "controller"
+    },
+    {
+      "ref": "U4",
+      "kind": "AND3",
+      "lcsc": "C529281",
+      "deviceUuid": "27376aeb8ef24d0493ee69f282c2787f",
+      "nets": {
+        "1": "M_EN",
+        "3": "M_ARM",
+        "6": "M_3V3",
+        "2": "GND",
+        "5": "M_3V3",
+        "4": "M_RUN"
+      },
+      "role": "host enable AND local watchdog-controlled arm",
+      "group": "actuator"
+    },
+    {
+      "ref": "C7",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "M_3V3",
+        "2": "GND"
+      },
+      "role": "interlock bypass",
+      "group": "actuator",
+      "attach": {
+        "ref": "U4",
+        "pin": "5"
+      }
+    },
+    {
+      "ref": "R6",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "M_ARM",
+        "2": "GND"
+      },
+      "role": "unconfigured controller does not power servos",
+      "group": "actuator"
+    },
+    {
+      "ref": "U5",
+      "kind": "XLAT4",
+      "lcsc": "C2938871",
+      "deviceUuid": "66aeddf0973e42af81b69eb394cf3633",
+      "nets": {
+        "1": "M_3V3",
+        "2": "M_PWM0",
+        "3": "M_PWM1",
+        "4": "M_PWM2",
+        "5": "M_PWM3",
+        "6": null,
+        "7": "GND",
+        "8": "M_RUN",
+        "9": null,
+        "10": "M_S3",
+        "11": "M_S2",
+        "12": "M_S1",
+        "13": "M_S0",
+        "14": "M_SERVO5"
+      },
+      "role": "TXU0104 dual-rail 3.3V to switched 5V with power-off isolation",
+      "group": "actuator"
+    },
+    {
+      "ref": "C8",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "M_3V3",
+        "2": "GND"
+      },
+      "role": "translator A bypass",
+      "group": "actuator",
+      "attach": {
+        "ref": "U5",
+        "pin": "1"
+      }
+    },
+    {
+      "ref": "C9",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "M_SERVO5",
+        "2": "GND"
+      },
+      "role": "translator B bypass",
+      "group": "actuator",
+      "attach": {
+        "ref": "U5",
+        "pin": "14"
+      }
+    },
+    {
+      "ref": "J3",
+      "kind": "PA3",
+      "lcsc": "C265095",
+      "deviceUuid": "cc1a03e5e70e467fb7383d151e499c2d",
+      "nets": {
+        "1": "GND",
+        "2": null,
+        "3": "M_EXT5"
+      },
+      "role": "regulated independent 5V servo supply; 1A shared prototype budget",
+      "group": "power-servo"
+    },
+    {
+      "ref": "Q1",
+      "kind": "PMOS",
+      "lcsc": "C15127",
+      "deviceUuid": "be56508f80684877b262e15e4d50e175",
+      "nets": {
+        "1": "M_PGATE",
+        "2": "M_EXT5",
+        "3": "M_SERVO5"
+      },
+      "role": "high-side servo power switch",
+      "group": "power-servo"
+    },
+    {
+      "ref": "Q2",
+      "kind": "N7002",
+      "lcsc": "C8545",
+      "deviceUuid": "f8007837564a4f1fa0e6b57b81dccb0d",
+      "nets": {
+        "1": "M_NGATE",
+        "2": "GND",
+        "3": "M_PGATE"
+      },
+      "role": "gate level shift without injecting control power into 5V rail",
+      "group": "power-servo"
+    },
+    {
+      "ref": "R7",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "M_PGATE",
+        "2": "M_EXT5"
+      },
+      "role": "servo power default off",
+      "group": "power-servo"
+    },
+    {
+      "ref": "R8",
+      "kind": "R1K",
+      "lcsc": "C21190",
+      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+      "nets": {
+        "1": "M_RUN",
+        "2": "M_NGATE"
+      },
+      "role": "gate input limiting",
+      "group": "power-servo"
+    },
+    {
+      "ref": "R9",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "M_NGATE",
+        "2": "GND"
+      },
+      "role": "power-off gate pull-down",
+      "group": "power-servo"
+    },
+    {
+      "ref": "C10",
+      "kind": "C10U",
+      "lcsc": "C19702",
+      "deviceUuid": "80646d555bcf4558bdde69f7f0e5dc8d",
+      "nets": {
+        "1": "M_SERVO5",
+        "2": "GND"
+      },
+      "role": "servo local bulk; add external bulk at harness",
+      "group": "power-servo"
+    },
+    {
+      "ref": "R10",
+      "kind": "R33",
+      "lcsc": "C23140",
+      "deviceUuid": "c1b17fa23f304726bc91c5924d9b7c0f",
+      "nets": {
+        "1": "M_S0",
+        "2": "M_SIG0"
+      },
+      "role": "PWM source termination",
+      "group": "ports"
+    },
+    {
+      "ref": "J4",
+      "kind": "SERVO",
+      "lcsc": "C161870",
+      "deviceUuid": "baca02343c144ee3bd7a98ba36fbdd96",
+      "nets": {
+        "1": "GND",
+        "2": "M_SERVO5",
+        "3": "M_SIG0"
+      },
+      "role": "servo 0; XH 2.5mm GND/5V/PWM",
+      "group": "ports"
+    },
+    {
+      "ref": "R11",
+      "kind": "R33",
+      "lcsc": "C23140",
+      "deviceUuid": "c1b17fa23f304726bc91c5924d9b7c0f",
+      "nets": {
+        "1": "M_S1",
+        "2": "M_SIG1"
+      },
+      "role": "PWM source termination",
+      "group": "ports"
+    },
+    {
+      "ref": "J5",
+      "kind": "SERVO",
+      "lcsc": "C161870",
+      "deviceUuid": "baca02343c144ee3bd7a98ba36fbdd96",
+      "nets": {
+        "1": "GND",
+        "2": "M_SERVO5",
+        "3": "M_SIG1"
+      },
+      "role": "servo 1; XH 2.5mm GND/5V/PWM",
+      "group": "ports"
+    },
+    {
+      "ref": "R12",
+      "kind": "R33",
+      "lcsc": "C23140",
+      "deviceUuid": "c1b17fa23f304726bc91c5924d9b7c0f",
+      "nets": {
+        "1": "M_S2",
+        "2": "M_SIG2"
+      },
+      "role": "PWM source termination",
+      "group": "ports"
+    },
+    {
+      "ref": "J6",
+      "kind": "SERVO",
+      "lcsc": "C161870",
+      "deviceUuid": "baca02343c144ee3bd7a98ba36fbdd96",
+      "nets": {
+        "1": "GND",
+        "2": "M_SERVO5",
+        "3": "M_SIG2"
+      },
+      "role": "servo 2; XH 2.5mm GND/5V/PWM",
+      "group": "ports"
+    },
+    {
+      "ref": "R13",
+      "kind": "R33",
+      "lcsc": "C23140",
+      "deviceUuid": "c1b17fa23f304726bc91c5924d9b7c0f",
+      "nets": {
+        "1": "M_S3",
+        "2": "M_SIG3"
+      },
+      "role": "PWM source termination",
+      "group": "ports"
+    },
+    {
+      "ref": "J7",
+      "kind": "SERVO",
+      "lcsc": "C161870",
+      "deviceUuid": "baca02343c144ee3bd7a98ba36fbdd96",
+      "nets": {
+        "1": "GND",
+        "2": "M_SERVO5",
+        "3": "M_SIG3"
+      },
+      "role": "servo 3; XH 2.5mm GND/5V/PWM",
+      "group": "ports"
+    }
+  ],
+  "hardwareTested": false,
+  "manufacturingAccepted": false,
+  "revision": "RevB"
+}

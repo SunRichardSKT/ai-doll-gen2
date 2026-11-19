@@ -1,0 +1,416 @@
+{
+  "status": "routed-saved-reloaded",
+  "project": "AI_Doll_Gen2_Modules_RevA",
+  "module": "uart",
+  "prefix": "U_",
+  "pcbSizeMM": [
+    60,
+    55
+  ],
+  "parts": [
+    {
+      "ref": "U1",
+      "kind": "UART2",
+      "lcsc": "C57156",
+      "deviceUuid": "fc7de2f52c254a80934f617f7fc58ca3",
+      "nets": {
+        "1": null,
+        "2": "GND",
+        "3": "U_TXA",
+        "4": "U_RXA",
+        "5": "U_RST",
+        "6": "U_CLK",
+        "7": null,
+        "8": "U_3V3",
+        "9": "U_3V3",
+        "10": "GND",
+        "11": "GND",
+        "12": null,
+        "13": "U_SCL",
+        "14": "U_SDA",
+        "15": null,
+        "16": "GND",
+        "17": null,
+        "18": "U_ENA",
+        "19": "U_FA",
+        "20": "U_ENB",
+        "21": "U_FB",
+        "22": "GND",
+        "23": "U_TXB",
+        "24": "U_RXB",
+        "25": null,
+        "26": null,
+        "27": null,
+        "28": null
+      },
+      "role": "SC16IS752; A1=A0=GND => 7-bit 0x4D; independent 64-byte FIFOs",
+      "group": "uart"
+    },
+    {
+      "ref": "C1",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "U_3V3",
+        "2": "GND"
+      },
+      "role": "UART bridge bypass",
+      "group": "uart",
+      "attach": {
+        "ref": "U1",
+        "pin": "8"
+      }
+    },
+    {
+      "ref": "J1",
+      "kind": "PA5",
+      "lcsc": "C489718",
+      "deviceUuid": "9d9be70839874f68b12ce0565cddde31",
+      "nets": {
+        "1": "GND",
+        "2": "U_BUS5",
+        "3": "U_SDA_X",
+        "4": "U_SCL_X",
+        "5": "U_RST"
+      },
+      "role": "v1 low-speed upstream",
+      "group": "power"
+    },
+    {
+      "ref": "D1",
+      "kind": "SS14",
+      "lcsc": "C2480",
+      "deviceUuid": "aec4ac79b04d4e29a06e43e39bfe1172",
+      "nets": {
+        "1": "U_VIN",
+        "2": "U_BUS5"
+      },
+      "role": "control supply reverse blocking",
+      "group": "power"
+    },
+    {
+      "ref": "U2",
+      "kind": "LDO",
+      "lcsc": "C51118",
+      "deviceUuid": "96423716b14e4b449901f431653f1108",
+      "nets": {
+        "1": "U_VIN",
+        "2": "GND",
+        "3": "U_VIN",
+        "4": null,
+        "5": "U_3V3"
+      },
+      "role": "AP2112K 3.3 V control supply",
+      "group": "power"
+    },
+    {
+      "ref": "C2",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "U_VIN",
+        "2": "GND"
+      },
+      "role": "LDO input bypass",
+      "group": "power",
+      "attach": {
+        "ref": "U2",
+        "pin": "1"
+      }
+    },
+    {
+      "ref": "C3",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "U_3V3",
+        "2": "GND"
+      },
+      "role": "LDO output bypass",
+      "group": "power",
+      "attach": {
+        "ref": "U2",
+        "pin": "5"
+      }
+    },
+    {
+      "ref": "U3",
+      "kind": "SW",
+      "lcsc": "C2870320",
+      "deviceUuid": "ce8416083551407d9b006d5cee4b0910",
+      "nets": {
+        "1": "GND",
+        "2": "U_SDA",
+        "3": null,
+        "4": "U_SDA_X",
+        "5": "GND",
+        "6": "U_SCL_X",
+        "7": null,
+        "8": "U_SCL",
+        "9": "GND",
+        "10": "U_3V3"
+      },
+      "role": "TMUX154E unbuffered power-off isolation",
+      "group": "interface"
+    },
+    {
+      "ref": "C4",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "U_3V3",
+        "2": "GND"
+      },
+      "role": "TMUX bypass",
+      "group": "interface",
+      "attach": {
+        "ref": "U3",
+        "pin": "10"
+      }
+    },
+    {
+      "ref": "R1",
+      "kind": "R4K7",
+      "lcsc": "C23162",
+      "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
+      "nets": {
+        "1": "U_SDA",
+        "2": "U_3V3"
+      },
+      "role": "module-owned SDA pull-up",
+      "group": "interface"
+    },
+    {
+      "ref": "R2",
+      "kind": "R4K7",
+      "lcsc": "C23162",
+      "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
+      "nets": {
+        "1": "U_SCL",
+        "2": "U_3V3"
+      },
+      "role": "module-owned SCL pull-up",
+      "group": "interface"
+    },
+    {
+      "ref": "R3",
+      "kind": "R10K",
+      "lcsc": "C25804",
+      "deviceUuid": "b948db94476e4027ac8953235755ec96",
+      "nets": {
+        "1": "U_RST",
+        "2": "U_3V3"
+      },
+      "role": "open-drain reset release",
+      "group": "interface"
+    },
+    {
+      "ref": "U6",
+      "kind": "OSC",
+      "lcsc": "C1851718",
+      "deviceUuid": "6fcd60a9e1204e0bbf631c8356adf4d5",
+      "nets": {
+        "1": "U_3V3",
+        "2": "GND",
+        "3": "U_CLK",
+        "4": "U_3V3"
+      },
+      "role": "CTS CB3LV 1.8432MHz oscillator; no load capacitors",
+      "group": "uart"
+    },
+    {
+      "ref": "C5",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "U_3V3",
+        "2": "GND"
+      },
+      "role": "oscillator bypass",
+      "group": "uart",
+      "attach": {
+        "ref": "U6",
+        "pin": "4"
+      }
+    },
+    {
+      "ref": "U4",
+      "kind": "BUF3",
+      "lcsc": "C130024",
+      "deviceUuid": "4835f9c27edc4e4ea58b067fd3d63875",
+      "nets": {
+        "1": "U_RXA_X",
+        "7": "U_RXA",
+        "3": "U_FA_X",
+        "5": "U_FA",
+        "6": "GND",
+        "2": null,
+        "4": "GND",
+        "8": "U_3V3"
+      },
+      "role": "Ioff UART RX and fault return buffer",
+      "group": "ports"
+    },
+    {
+      "ref": "C6",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "U_3V3",
+        "2": "GND"
+      },
+      "role": "UART return buffer bypass",
+      "group": "ports",
+      "attach": {
+        "ref": "U4",
+        "pin": "8"
+      }
+    },
+    {
+      "ref": "R4",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "U_RXA_X",
+        "2": "GND"
+      },
+      "role": "unconnected input deterministic",
+      "group": "ports"
+    },
+    {
+      "ref": "R5",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "U_ENA",
+        "2": "GND"
+      },
+      "role": "downstream EN low at reset",
+      "group": "ports"
+    },
+    {
+      "ref": "J2",
+      "kind": "PA6",
+      "lcsc": "C495643",
+      "deviceUuid": "849399a975ed4a23bedff3f0dfb0f829",
+      "nets": {
+        "1": "GND",
+        "2": "U_BUS5",
+        "3": "U_TXA",
+        "4": "U_RXA_X",
+        "5": "U_ENA",
+        "6": "U_FA_X"
+      },
+      "role": "v1 smart port A; shared upstream supply",
+      "group": "ports"
+    },
+    {
+      "ref": "U5",
+      "kind": "BUF3",
+      "lcsc": "C130024",
+      "deviceUuid": "4835f9c27edc4e4ea58b067fd3d63875",
+      "nets": {
+        "1": "U_RXB_X",
+        "7": "U_RXB",
+        "3": "U_FB_X",
+        "5": "U_FB",
+        "6": "GND",
+        "2": null,
+        "4": "GND",
+        "8": "U_3V3"
+      },
+      "role": "Ioff UART RX and fault return buffer",
+      "group": "ports"
+    },
+    {
+      "ref": "C7",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "U_3V3",
+        "2": "GND"
+      },
+      "role": "UART return buffer bypass",
+      "group": "ports",
+      "attach": {
+        "ref": "U5",
+        "pin": "8"
+      }
+    },
+    {
+      "ref": "R6",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "U_RXB_X",
+        "2": "GND"
+      },
+      "role": "unconnected input deterministic",
+      "group": "ports"
+    },
+    {
+      "ref": "R7",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "U_ENB",
+        "2": "GND"
+      },
+      "role": "downstream EN low at reset",
+      "group": "ports"
+    },
+    {
+      "ref": "J3",
+      "kind": "PA6",
+      "lcsc": "C495643",
+      "deviceUuid": "849399a975ed4a23bedff3f0dfb0f829",
+      "nets": {
+        "1": "GND",
+        "2": "U_BUS5",
+        "3": "U_TXB",
+        "4": "U_RXB_X",
+        "5": "U_ENB",
+        "6": "U_FB_X"
+      },
+      "role": "v1 smart port B; shared upstream supply",
+      "group": "ports"
+    },
+    {
+      "ref": "R8",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "U_FA_X",
+        "2": "GND"
+      },
+      "role": "disconnected FAULT reads asserted through cable-side pull-down",
+      "group": "ports"
+    },
+    {
+      "ref": "R9",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "U_FB_X",
+        "2": "GND"
+      },
+      "role": "disconnected FAULT reads asserted through cable-side pull-down",
+      "group": "ports"
+    }
+  ],
+  "hardwareTested": false,
+  "manufacturingAccepted": false
+}

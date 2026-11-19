@@ -1,0 +1,29 @@
+﻿位号,数量,型号,LCSC,封装,作用
+U1,1,BMI270,C2836813,LGA-14_L3.0-W2.5-P0.50-BR,"BMI270 primary I2C, auxiliary/OIS unused, address 0x68"
+"R1,R2,R10,R11",4,0603WAF4701T5E,C23162,R0603,IMU SDA pull-up / IMU SCL pull-up / One shared host-side SDA pull-up / One shared host-side SCL pull-up
+"C1,C2,C5,C14,C15,C16,C18,C19,C17",9,CC0603KRX7R9BB104,C14663,C0603,100nF at BMI270 VDDIO pin 5 / 100nF at BMI270 VDD pin 8 / 5V input bypass / Bus buffer local bypass / Clock buffer local bypass / Data buffer local bypass / Enable buffer local bypass / RX buffer local bypass
+"C3,C6,C8,C10,C12",5,CL10A105KB8NNNC,C15849,C0603,IMU local bulk / Power switch input bypass
+J1,1,S03B-PASK-2(LF)(SN),C265095,CONN-TH_S03B-PASK-2-LF-SN,External regulated 5V input; never connect a raw cell
+JP1,1,PZ254V-11-02P,C492401,HDR-TH_2P-P2.54-V-M,Module power service shunt: remove during USB-only maintenance
+"C4,C7,C9,C11,C13",5,CL10A106KP8NNNC,C19702,C0603,5V input bulk / Power switch output bulk
+"U2,U3,U4,U5",4,TPS2553DBVR,C55266,SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR,EXP_A_5V current limit and reverse-voltage protection / EXP_B_5V current limit and reverse-voltage protection / AUDIO_5V current limit and reverse-voltage protection / UART_5V current limit and reverse-voltage protection
+"R3,R4",2,0603WAF9102T5E,C23265,R0603,Current-limit setting
+R5,1,0603WAF4422T5E,C23056,R0603,Current-limit setting
+R6,1,0603WAF2103T5E,C22952,R0603,Current-limit setting
+R7,1,0603WAF1002T5E,C25804,R0603,Shared open-drain fault pull-up
+"U6,U7",2,TCA4307DGKR,C880333,VSSOP-8_L3.0-W3.0-P0.65-LS4.9-BL,Powered-off bus isolation and stuck-bus recovery; READY explicitly NC
+"J2,J3",2,S05B-PASK-2(LF)(SN),C489718,CONN-TH_S05B-PASK-2-LF-SN,Expansion A; remote module owns cable-side 3.3V pull-ups / Expansion B; remote module owns cable-side 3.3V pull-ups
+"Q1,Q2",2,2N7002,C8545,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,Open-drain reset: CPU high asserts external RESET low
+"R8,R9,R19,R20,R21,R22,R23,R24",8,0603WAF1003T5E,C25803,R0603,Reset gate default off / Audio disabled during boot / Actuator module disabled during boot / UART transmitter idle bias / Disconnected input deterministic; no pull-up into an unpowered rail
+"U8,U10,U11,U9",4,SN74LVC3G34DCUR,C130024,VSSOP-8_L2.1-W2.4-P0.50-LS3.2-BR,Outgoing signals with specified Ioff behavior / Three returning signals with Ioff
+"R12,R13,R14,R15,R16,R17,R18",7,0603WAF330JT5E,C23140,R0603,33 ohm source termination
+J4,1,S08B-PASK-2(LF)(SN),C495701,CONN-TH_S08B-PASK-2,Audio port; directions are from core perspective
+J5,1,S06B-PASK-2(LF)(SN),C495643,CONN-TH_6P-P2.00_S06B-PASK-2-LF-SN,UART port; module-side pull-up on active-low FAULT
+DEVKIT,1,ESP32-S3-DevKitC-1 v1.1 N16R8,待按实购核对,独立开发板，两排原装针脚直接焊到载板通孔,16MB Flash / 8MB PSRAM；不装 J6/J7 排母；买前核对开发板版本和排针
+JP1短路帽,1,2.54mm 2P shorting cap,采购时核对,配套JP1,正常安装，USB维护时移除
+J8,1,S07B-PASK-2(LF)(SN),C265397,CONN-TH_S07B-PASK-2-LF-SN,Camera connector; PA 7P SPI and switched 5V
+U12,1,TPS2553DBVR,C55266,SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR,250 mA camera load budget; active-high enable
+R25,1,0603WAF9102T5E,C23265,R0603,91 kOhm camera current-limit programming
+R26,1,0603WAF1003T5E,C25803,R0603,CAM_EN pulldown
+C20,1,CL10A105KB8NNNC,C15849,C0603,Camera switch input bypass
+C21,1,CL10A106KP8NNNC,C19702,C0603,Camera switch output bulk bypass

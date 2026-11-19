@@ -1,0 +1,47 @@
+{
+  "nativeDrc": {
+    "passed": true,
+    "total": 0
+  },
+  "boardDimensionsMM": [
+    50.0,
+    79.0
+  ],
+  "boardSHA256": "378c37deb8d85c82d3efa9fb686ca57e88c0ff5a25a2030eb77d70eaf6897638",
+  "archiveSHA256": "7d5a004eab79f7dcb1b738313517e125ae5a896a7f26b5b546e2a2d2b7104372",
+  "connectorNets": {
+    "1": "GND",
+    "2": "CAM_5V",
+    "3": "SPI_SCK",
+    "4": "SPI_MOSI",
+    "5": "SPI_MISO",
+    "6": "SPI_CS_N",
+    "7": "CAM_EN"
+  },
+  "verifiedPaths": {
+    "SPI_SCK": {
+      "connected": true
+    },
+    "SPI_MOSI": {
+      "connected": true
+    },
+    "SPI_MISO": {
+      "connected": true
+    },
+    "SPI_CS_N": {
+      "connected": true
+    },
+    "CAM_EN": {
+      "connected": true
+    },
+    "CAM_5V": {
+      "connected": true
+    },
+    "V5V_MODULE": {
+      "connected": true
+    },
+    "POWER_FAULT_N": {
+      "connected": true
+    }
+  }
+}

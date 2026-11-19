@@ -1,0 +1,306 @@
+{
+  "status": "routed-saved-reloaded",
+  "project": "AI_Doll_Gen2_Modules_RevA",
+  "module": "audio",
+  "prefix": "A_",
+  "pcbSizeMM": [
+    55,
+    40
+  ],
+  "parts": [
+    {
+      "ref": "U1",
+      "kind": "AMP",
+      "lcsc": "C910544",
+      "deviceUuid": "cd7363eaedd94bee8c1772e3f4515a6e",
+      "nets": {
+        "1": "A_DAC",
+        "2": "A_GAIN",
+        "3": "GND",
+        "4": "A_EN",
+        "5": null,
+        "6": null,
+        "7": "A_VIN",
+        "8": "A_VIN",
+        "9": "A_OUTP",
+        "10": "A_OUTN",
+        "11": "GND",
+        "12": null,
+        "13": null,
+        "14": "A_WS",
+        "15": "GND",
+        "16": "A_BCLK",
+        "17": "GND"
+      },
+      "role": "MAX98357A I2S speaker amplifier",
+      "group": "audio"
+    },
+    {
+      "ref": "C1",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "A_VIN",
+        "2": "GND"
+      },
+      "role": "amplifier high-frequency bypass",
+      "group": "audio",
+      "attach": {
+        "ref": "U1",
+        "pin": "7"
+      }
+    },
+    {
+      "ref": "C2",
+      "kind": "C10U",
+      "lcsc": "C19702",
+      "deviceUuid": "80646d555bcf4558bdde69f7f0e5dc8d",
+      "nets": {
+        "1": "A_VIN",
+        "2": "GND"
+      },
+      "role": "amplifier local bulk",
+      "group": "audio"
+    },
+    {
+      "ref": "J1",
+      "kind": "PA8",
+      "lcsc": "C495701",
+      "deviceUuid": "92c89d3a2314496b9d94501e2795b39c",
+      "nets": {
+        "1": "GND",
+        "2": "A_BUS5",
+        "3": null,
+        "4": "A_BCLK_X",
+        "5": "A_WS_X",
+        "6": "A_DAC_X",
+        "7": "A_MIC_X",
+        "8": "A_EN_X"
+      },
+      "role": "v1 audio; MCLK explicitly NC",
+      "group": "power"
+    },
+    {
+      "ref": "D1",
+      "kind": "SS14",
+      "lcsc": "C2480",
+      "deviceUuid": "aec4ac79b04d4e29a06e43e39bfe1172",
+      "nets": {
+        "1": "A_VIN",
+        "2": "A_BUS5"
+      },
+      "role": "control supply reverse blocking",
+      "group": "power"
+    },
+    {
+      "ref": "U2",
+      "kind": "LDO",
+      "lcsc": "C51118",
+      "deviceUuid": "96423716b14e4b449901f431653f1108",
+      "nets": {
+        "1": "A_VIN",
+        "2": "GND",
+        "3": "A_VIN",
+        "4": null,
+        "5": "A_3V3"
+      },
+      "role": "AP2112K 3.3 V control supply",
+      "group": "power"
+    },
+    {
+      "ref": "C3",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "A_VIN",
+        "2": "GND"
+      },
+      "role": "LDO input bypass",
+      "group": "power",
+      "attach": {
+        "ref": "U2",
+        "pin": "1"
+      }
+    },
+    {
+      "ref": "C4",
+      "kind": "C1U",
+      "lcsc": "C15849",
+      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+      "nets": {
+        "1": "A_3V3",
+        "2": "GND"
+      },
+      "role": "LDO output bypass",
+      "group": "power",
+      "attach": {
+        "ref": "U2",
+        "pin": "5"
+      }
+    },
+    {
+      "ref": "U3",
+      "kind": "MIC",
+      "lcsc": "C5656610",
+      "deviceUuid": "690ced618d6440b481eddb3b2a7dea1e",
+      "nets": {
+        "1": "A_WS",
+        "2": "GND",
+        "3": "GND",
+        "4": "A_BCLK",
+        "5": "A_3V3",
+        "6": "A_MIC"
+      },
+      "role": "ICS-43434; left-channel microphone",
+      "group": "microphone"
+    },
+    {
+      "ref": "C5",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "A_3V3",
+        "2": "GND"
+      },
+      "role": "microphone bypass",
+      "group": "microphone",
+      "attach": {
+        "ref": "U3",
+        "pin": "5"
+      }
+    },
+    {
+      "ref": "R1",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "A_MIC",
+        "2": "GND"
+      },
+      "role": "I2S mic SD tristate pull-down",
+      "group": "microphone"
+    },
+    {
+      "ref": "U4",
+      "kind": "BUF3",
+      "lcsc": "C130024",
+      "deviceUuid": "4835f9c27edc4e4ea58b067fd3d63875",
+      "nets": {
+        "1": "A_BCLK_X",
+        "7": "A_BCLK",
+        "3": "A_WS_X",
+        "5": "A_WS",
+        "6": "A_DAC_X",
+        "2": "A_DAC",
+        "4": "GND",
+        "8": "A_3V3"
+      },
+      "role": "Ioff clock and DAC input buffers",
+      "group": "interface"
+    },
+    {
+      "ref": "U5",
+      "kind": "BUF3",
+      "lcsc": "C130024",
+      "deviceUuid": "4835f9c27edc4e4ea58b067fd3d63875",
+      "nets": {
+        "1": "A_EN_X",
+        "7": "A_EN",
+        "3": "A_MIC",
+        "5": "A_MIC_SRC",
+        "6": "GND",
+        "2": null,
+        "4": "GND",
+        "8": "A_3V3"
+      },
+      "role": "Ioff EN input and microphone return",
+      "group": "interface"
+    },
+    {
+      "ref": "C6",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "A_3V3",
+        "2": "GND"
+      },
+      "role": "Ioff buffer bypass",
+      "group": "interface",
+      "attach": {
+        "ref": "U4",
+        "pin": "8"
+      }
+    },
+    {
+      "ref": "C7",
+      "kind": "C100N",
+      "lcsc": "C14663",
+      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+      "nets": {
+        "1": "A_3V3",
+        "2": "GND"
+      },
+      "role": "Ioff buffer bypass",
+      "group": "interface",
+      "attach": {
+        "ref": "U5",
+        "pin": "8"
+      }
+    },
+    {
+      "ref": "R2",
+      "kind": "R33",
+      "lcsc": "C23140",
+      "deviceUuid": "c1b17fa23f304726bc91c5924d9b7c0f",
+      "nets": {
+        "1": "A_MIC_SRC",
+        "2": "A_MIC_X"
+      },
+      "role": "source termination on microphone return",
+      "group": "interface"
+    },
+    {
+      "ref": "R3",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "A_EN_X",
+        "2": "GND"
+      },
+      "role": "disconnected core keeps amplifier off",
+      "group": "interface"
+    },
+    {
+      "ref": "R4",
+      "kind": "R100K",
+      "lcsc": "C25803",
+      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+      "nets": {
+        "1": "A_GAIN",
+        "2": "A_VIN"
+      },
+      "role": "3dB gain setting",
+      "group": "audio"
+    },
+    {
+      "ref": "J2",
+      "kind": "PA2",
+      "lcsc": "C265094",
+      "deviceUuid": "e966abb140834cd38eccf8a5c7c73ec8",
+      "nets": {
+        "1": "A_OUTP",
+        "2": "A_OUTN"
+      },
+      "role": "8 ohm speaker, floating output",
+      "group": "audio"
+    }
+  ],
+  "hardwareTested": false,
+  "manufacturingAccepted": false
+}

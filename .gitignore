@@ -1,0 +1,13 @@
+**/.pio/
+**/__pycache__/
+**/*_asset.h
+*.pyc
+build/
+.tools/
+.venv/
+*.log
+*.sqlite*
+*.db
+.env
+.env.*
+

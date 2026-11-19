@@ -1,0 +1,771 @@
+{
+  "status": "routed-saved-reloaded",
+  "project": "AI_Doll_Gen2_Modules_RevA",
+  "parts": [
+    {
+      "ref": "J1",
+      "lcsc": "C489718",
+      "nets": {
+        "1": "GND",
+        "2": "H_BUS5V",
+        "3": "H_SD_IN",
+        "4": "H_SC_IN",
+        "5": "H_RESET_N"
+      },
+      "role": "v1 upstream input",
+      "page": 0
+    },
+    {
+      "ref": "J2",
+      "lcsc": "C265095",
+      "nets": {
+        "1": "GND",
+        "2": null,
+        "3": "H_EXT5V"
+      },
+      "role": "external regulated 5 V / 2 A input",
+      "page": 0
+    },
+    {
+      "ref": "D1",
+      "lcsc": "C2480",
+      "nets": {
+        "1": "H_BUS_D",
+        "2": "H_BUS5V"
+      },
+      "role": "BUS reverse-current blocking",
+      "page": 0
+    },
+    {
+      "ref": "D2",
+      "lcsc": "C8678",
+      "nets": {
+        "1": "H_EXT_D",
+        "2": "H_EXT5V"
+      },
+      "role": "EXT reverse-current blocking",
+      "page": 0
+    },
+    {
+      "ref": "JP1",
+      "lcsc": "C492401",
+      "nets": {
+        "1": "H_BUS_D",
+        "2": "H_VIN"
+      },
+      "role": "BUS only shunt",
+      "page": 0
+    },
+    {
+      "ref": "JP2",
+      "lcsc": "C492401",
+      "nets": {
+        "1": "H_EXT_D",
+        "2": "H_VIN"
+      },
+      "role": "EXT only shunt",
+      "page": 0
+    },
+    {
+      "ref": "U2",
+      "lcsc": "C51118",
+      "nets": {
+        "1": "H_VIN",
+        "2": "GND",
+        "3": "H_VIN",
+        "4": null,
+        "5": "H_3V3"
+      },
+      "role": "local 3.3 V logic regulator",
+      "page": 0
+    },
+    {
+      "ref": "C1",
+      "lcsc": "C15849",
+      "nets": {
+        "1": "H_VIN",
+        "2": "GND"
+      },
+      "role": "1 uF regulator input",
+      "page": 0
+    },
+    {
+      "ref": "C2",
+      "lcsc": "C15849",
+      "nets": {
+        "1": "H_3V3",
+        "2": "GND"
+      },
+      "role": "1 uF regulator output",
+      "page": 0
+    },
+    {
+      "ref": "U4",
+      "lcsc": "C55266",
+      "nets": {
+        "1": "H_VIN",
+        "2": "GND",
+        "3": "H_3V3",
+        "4": "H_FAULT_N",
+        "5": "H_ILIM_T",
+        "6": "H_OUT5V"
+      },
+      "role": "total output current limiter",
+      "page": 0
+    },
+    {
+      "ref": "R4",
+      "lcsc": "C22804",
+      "nets": {
+        "1": "H_ILIM_T",
+        "2": "GND"
+      },
+      "role": "15.4k total current-limit setting",
+      "page": 0
+    },
+    {
+      "ref": "C3",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "H_VIN",
+        "2": "GND"
+      },
+      "role": "100 nF total switch input bypass",
+      "page": 0
+    },
+    {
+      "ref": "C4",
+      "lcsc": "C19702",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND"
+      },
+      "role": "10 uF total switch output",
+      "page": 0
+    },
+    {
+      "ref": "R5",
+      "lcsc": "C25804",
+      "nets": {
+        "1": "H_FAULT_N",
+        "2": "H_3V3"
+      },
+      "role": "10k shared open-drain fault pull-up",
+      "page": 0
+    },
+    {
+      "ref": "TP12",
+      "lcsc": "C265094",
+      "nets": {
+        "1": "H_FAULT_N",
+        "2": "GND"
+      },
+      "role": "FAULT_N and GND bare test pads; connector footprint retained but not fitted",
+      "addIntoBom": false,
+      "page": 0
+    },
+    {
+      "ref": "U1",
+      "lcsc": "C130026",
+      "nets": {
+        "1": "H_A0",
+        "2": "GND",
+        "3": "H_RESET_N",
+        "12": "GND",
+        "21": "GND",
+        "22": "H_SC",
+        "23": "H_SD",
+        "24": "H_3V3",
+        "4": "H_SD0",
+        "5": "H_SC0",
+        "6": "H_SD1",
+        "7": "H_SC1",
+        "8": "H_SD2",
+        "9": "H_SC2",
+        "10": "H_SD3",
+        "11": "H_SC3",
+        "13": "H_SD4",
+        "14": "H_SC4",
+        "15": "H_SD5",
+        "16": "H_SC5",
+        "17": "H_SD6",
+        "18": "H_SC6",
+        "19": "H_SD7",
+        "20": "H_SC7"
+      },
+      "role": "TCA9548A eight independently selected I2C channels",
+      "page": 1
+    },
+    {
+      "ref": "U3",
+      "lcsc": "C880333",
+      "nets": {
+        "1": "H_3V3",
+        "2": "H_SC",
+        "3": "H_SC_IN",
+        "4": "GND",
+        "5": null,
+        "6": "H_SD_IN",
+        "7": "H_SD",
+        "8": "H_3V3"
+      },
+      "role": "upstream powered-off bus isolation",
+      "page": 1
+    },
+    {
+      "ref": "JP3",
+      "lcsc": "C492402",
+      "nets": {
+        "1": "GND",
+        "2": "H_A0",
+        "3": "H_3V3"
+      },
+      "role": "fit 1-2 for 0x70 or 2-3 for 0x71",
+      "page": 1
+    },
+    {
+      "ref": "R1",
+      "lcsc": "C25804",
+      "nets": {
+        "1": "H_SD_IN",
+        "2": "H_3V3"
+      },
+      "role": "10k module-side cable pull-up",
+      "page": 1
+    },
+    {
+      "ref": "R2",
+      "lcsc": "C25804",
+      "nets": {
+        "1": "H_SC_IN",
+        "2": "H_3V3"
+      },
+      "role": "10k module-side cable pull-up",
+      "page": 1
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C25804",
+      "nets": {
+        "1": "H_RESET_N",
+        "2": "H_3V3"
+      },
+      "role": "10k module-side cable pull-up",
+      "page": 1
+    },
+    {
+      "ref": "R6",
+      "lcsc": "C23162",
+      "nets": {
+        "1": "H_SD",
+        "2": "H_3V3"
+      },
+      "role": "4.7k isolated local bus pull-up",
+      "page": 1
+    },
+    {
+      "ref": "R7",
+      "lcsc": "C23162",
+      "nets": {
+        "1": "H_SC",
+        "2": "H_3V3"
+      },
+      "role": "4.7k isolated local bus pull-up",
+      "page": 1
+    },
+    {
+      "ref": "C5",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "H_3V3",
+        "2": "GND"
+      },
+      "role": "100 nF IC bypass",
+      "page": 1
+    },
+    {
+      "ref": "C6",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "H_3V3",
+        "2": "GND"
+      },
+      "role": "100 nF IC bypass",
+      "page": 1
+    },
+    {
+      "ref": "U5",
+      "lcsc": "C55266",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND",
+        "3": "H_3V3",
+        "4": "H_FAULT_N",
+        "5": "H_IL0",
+        "6": "H_5V0"
+      },
+      "role": "CH0 power limiter",
+      "page": 2
+    },
+    {
+      "ref": "J3",
+      "lcsc": "C489718",
+      "nets": {
+        "1": "GND",
+        "2": "H_5V0",
+        "3": "H_SD0",
+        "4": "H_SC0",
+        "5": null
+      },
+      "role": "CH0 v1 downstream; reset reserved NC",
+      "page": 2
+    },
+    {
+      "ref": "R8",
+      "lcsc": "C23265",
+      "nets": {
+        "1": "H_IL0",
+        "2": "GND"
+      },
+      "role": "CH0 91k / 250 mA load budget",
+      "page": 2
+    },
+    {
+      "ref": "C7",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND"
+      },
+      "role": "CH0 100 nF input bypass",
+      "page": 2
+    },
+    {
+      "ref": "C8",
+      "lcsc": "C19702",
+      "nets": {
+        "1": "H_5V0",
+        "2": "GND"
+      },
+      "role": "CH0 10 uF output bulk",
+      "page": 2
+    },
+    {
+      "ref": "U6",
+      "lcsc": "C55266",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND",
+        "3": "H_3V3",
+        "4": "H_FAULT_N",
+        "5": "H_IL1",
+        "6": "H_5V1"
+      },
+      "role": "CH1 power limiter",
+      "page": 2
+    },
+    {
+      "ref": "J4",
+      "lcsc": "C489718",
+      "nets": {
+        "1": "GND",
+        "2": "H_5V1",
+        "3": "H_SD1",
+        "4": "H_SC1",
+        "5": null
+      },
+      "role": "CH1 v1 downstream; reset reserved NC",
+      "page": 2
+    },
+    {
+      "ref": "R9",
+      "lcsc": "C23265",
+      "nets": {
+        "1": "H_IL1",
+        "2": "GND"
+      },
+      "role": "CH1 91k / 250 mA load budget",
+      "page": 2
+    },
+    {
+      "ref": "C9",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND"
+      },
+      "role": "CH1 100 nF input bypass",
+      "page": 2
+    },
+    {
+      "ref": "C10",
+      "lcsc": "C19702",
+      "nets": {
+        "1": "H_5V1",
+        "2": "GND"
+      },
+      "role": "CH1 10 uF output bulk",
+      "page": 2
+    },
+    {
+      "ref": "U7",
+      "lcsc": "C55266",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND",
+        "3": "H_3V3",
+        "4": "H_FAULT_N",
+        "5": "H_IL2",
+        "6": "H_5V2"
+      },
+      "role": "CH2 power limiter",
+      "page": 3
+    },
+    {
+      "ref": "J5",
+      "lcsc": "C489718",
+      "nets": {
+        "1": "GND",
+        "2": "H_5V2",
+        "3": "H_SD2",
+        "4": "H_SC2",
+        "5": null
+      },
+      "role": "CH2 v1 downstream; reset reserved NC",
+      "page": 3
+    },
+    {
+      "ref": "R10",
+      "lcsc": "C23265",
+      "nets": {
+        "1": "H_IL2",
+        "2": "GND"
+      },
+      "role": "CH2 91k / 250 mA load budget",
+      "page": 3
+    },
+    {
+      "ref": "C11",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND"
+      },
+      "role": "CH2 100 nF input bypass",
+      "page": 3
+    },
+    {
+      "ref": "C12",
+      "lcsc": "C19702",
+      "nets": {
+        "1": "H_5V2",
+        "2": "GND"
+      },
+      "role": "CH2 10 uF output bulk",
+      "page": 3
+    },
+    {
+      "ref": "U8",
+      "lcsc": "C55266",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND",
+        "3": "H_3V3",
+        "4": "H_FAULT_N",
+        "5": "H_IL3",
+        "6": "H_5V3"
+      },
+      "role": "CH3 power limiter",
+      "page": 3
+    },
+    {
+      "ref": "J6",
+      "lcsc": "C489718",
+      "nets": {
+        "1": "GND",
+        "2": "H_5V3",
+        "3": "H_SD3",
+        "4": "H_SC3",
+        "5": null
+      },
+      "role": "CH3 v1 downstream; reset reserved NC",
+      "page": 3
+    },
+    {
+      "ref": "R11",
+      "lcsc": "C23265",
+      "nets": {
+        "1": "H_IL3",
+        "2": "GND"
+      },
+      "role": "CH3 91k / 250 mA load budget",
+      "page": 3
+    },
+    {
+      "ref": "C13",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND"
+      },
+      "role": "CH3 100 nF input bypass",
+      "page": 3
+    },
+    {
+      "ref": "C14",
+      "lcsc": "C19702",
+      "nets": {
+        "1": "H_5V3",
+        "2": "GND"
+      },
+      "role": "CH3 10 uF output bulk",
+      "page": 3
+    },
+    {
+      "ref": "U9",
+      "lcsc": "C55266",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND",
+        "3": "H_3V3",
+        "4": "H_FAULT_N",
+        "5": "H_IL4",
+        "6": "H_5V4"
+      },
+      "role": "CH4 power limiter",
+      "page": 4
+    },
+    {
+      "ref": "J7",
+      "lcsc": "C489718",
+      "nets": {
+        "1": "GND",
+        "2": "H_5V4",
+        "3": "H_SD4",
+        "4": "H_SC4",
+        "5": null
+      },
+      "role": "CH4 v1 downstream; reset reserved NC",
+      "page": 4
+    },
+    {
+      "ref": "R12",
+      "lcsc": "C23265",
+      "nets": {
+        "1": "H_IL4",
+        "2": "GND"
+      },
+      "role": "CH4 91k / 250 mA load budget",
+      "page": 4
+    },
+    {
+      "ref": "C15",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND"
+      },
+      "role": "CH4 100 nF input bypass",
+      "page": 4
+    },
+    {
+      "ref": "C16",
+      "lcsc": "C19702",
+      "nets": {
+        "1": "H_5V4",
+        "2": "GND"
+      },
+      "role": "CH4 10 uF output bulk",
+      "page": 4
+    },
+    {
+      "ref": "U10",
+      "lcsc": "C55266",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND",
+        "3": "H_3V3",
+        "4": "H_FAULT_N",
+        "5": "H_IL5",
+        "6": "H_5V5"
+      },
+      "role": "CH5 power limiter",
+      "page": 4
+    },
+    {
+      "ref": "J8",
+      "lcsc": "C489718",
+      "nets": {
+        "1": "GND",
+        "2": "H_5V5",
+        "3": "H_SD5",
+        "4": "H_SC5",
+        "5": null
+      },
+      "role": "CH5 v1 downstream; reset reserved NC",
+      "page": 4
+    },
+    {
+      "ref": "R13",
+      "lcsc": "C23265",
+      "nets": {
+        "1": "H_IL5",
+        "2": "GND"
+      },
+      "role": "CH5 91k / 250 mA load budget",
+      "page": 4
+    },
+    {
+      "ref": "C17",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND"
+      },
+      "role": "CH5 100 nF input bypass",
+      "page": 4
+    },
+    {
+      "ref": "C18",
+      "lcsc": "C19702",
+      "nets": {
+        "1": "H_5V5",
+        "2": "GND"
+      },
+      "role": "CH5 10 uF output bulk",
+      "page": 4
+    },
+    {
+      "ref": "U11",
+      "lcsc": "C55266",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND",
+        "3": "H_3V3",
+        "4": "H_FAULT_N",
+        "5": "H_IL6",
+        "6": "H_5V6"
+      },
+      "role": "CH6 power limiter",
+      "page": 5
+    },
+    {
+      "ref": "J9",
+      "lcsc": "C489718",
+      "nets": {
+        "1": "GND",
+        "2": "H_5V6",
+        "3": "H_SD6",
+        "4": "H_SC6",
+        "5": null
+      },
+      "role": "CH6 v1 downstream; reset reserved NC",
+      "page": 5
+    },
+    {
+      "ref": "R14",
+      "lcsc": "C23265",
+      "nets": {
+        "1": "H_IL6",
+        "2": "GND"
+      },
+      "role": "CH6 91k / 250 mA load budget",
+      "page": 5
+    },
+    {
+      "ref": "C19",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND"
+      },
+      "role": "CH6 100 nF input bypass",
+      "page": 5
+    },
+    {
+      "ref": "C20",
+      "lcsc": "C19702",
+      "nets": {
+        "1": "H_5V6",
+        "2": "GND"
+      },
+      "role": "CH6 10 uF output bulk",
+      "page": 5
+    },
+    {
+      "ref": "U12",
+      "lcsc": "C55266",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND",
+        "3": "H_3V3",
+        "4": "H_FAULT_N",
+        "5": "H_IL7",
+        "6": "H_5V7"
+      },
+      "role": "CH7 power limiter",
+      "page": 5
+    },
+    {
+      "ref": "J10",
+      "lcsc": "C489718",
+      "nets": {
+        "1": "GND",
+        "2": "H_5V7",
+        "3": "H_SD7",
+        "4": "H_SC7",
+        "5": null
+      },
+      "role": "CH7 v1 downstream; reset reserved NC",
+      "page": 5
+    },
+    {
+      "ref": "R15",
+      "lcsc": "C23265",
+      "nets": {
+        "1": "H_IL7",
+        "2": "GND"
+      },
+      "role": "CH7 91k / 250 mA load budget",
+      "page": 5
+    },
+    {
+      "ref": "C21",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "H_OUT5V",
+        "2": "GND"
+      },
+      "role": "CH7 100 nF input bypass",
+      "page": 5
+    },
+    {
+      "ref": "C22",
+      "lcsc": "C19702",
+      "nets": {
+        "1": "H_5V7",
+        "2": "GND"
+      },
+      "role": "CH7 10 uF output bulk",
+      "page": 5
+    }
+  ],
+  "addresses7bit": [
+    "0x70",
+    "0x71"
+  ],
+  "input": {
+    "extV": 5,
+    "extA": 2
+  },
+  "outputBudget": {
+    "busMA": 250,
+    "extMA": 1500,
+    "perPortMA": 250
+  },
+  "downstreamReset": "NC v1",
+  "pcbSizeMM": [
+    80,
+    70
+  ]
+}
