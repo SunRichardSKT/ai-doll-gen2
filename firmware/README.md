@@ -13,6 +13,20 @@ python -m platformio run -e gen2-reva
 
 Windows 上若工具链无法读取含中文的路径，可把工作目录映射到空闲盘符再从该盘符构建。构建输出包含 bootloader、双 OTA 分区表和应用，默认生成在 `.pio/build/gen2-reva/`。S3 应用标识为 `ai-doll-gen2-reva`、芯片为 `esp32s3`，烧录及 OTA 均须选择此目标。
 
+## 首件 USB 烧录
+
+使用 DevKitC-1 标记 **USB** 的原生 ESP32-S3 口，断开载板外部 5V 并取下 JP1。确认 Windows 枚举出的 USB 串口，再运行独立的二代烧录入口。将命令中的 `COMx` 替换为本次识别的端口。
+
+```powershell
+python -m pip install -r tools/requirements-flash.txt
+python tools/flash_gen2.py check AI_Doll_Gen2_v0.1.0_USB.zip
+python tools/flash_gen2.py write AI_Doll_Gen2_v0.1.0_USB.zip --port COMx
+```
+
+`check` 不访问设备。`write` 确认芯片和 Flash 容量后写入四个镜像，保留 NVS 和事件存储。成功后工具打印新 `device_id`、`flash_id` 和热点名，重新配对时使用本次输出。若工具已报告写入校验通过，随后提示未读到启动状态，先检查板子是否仍在原生 USB 口并点按 RST，再读状态。
+
+重打包时，给 `pack` 依次传入编译输出目录、同一 Arduino ESP32 框架的 `tools/partitions/boot_app0.bin`、新 ZIP 路径。`test_flash_gen2.py <bundle.zip>` 使用模拟 USB 校验拒绝错板和新身份回读流程。对应固件源码和许可见[二代仓库](https://github.com/SunRichardSKT/ai-doll-gen2)。
+
 ## 与一代客户端连接
 
 配对网页、设备身份、局域网发现、设备事件、归档租约和 HTTP MCP 沿用一代线协议。一代客户端使用配对获得的地址与授权，向 `/mcp` 发送 JSON-RPC；`initialize` 握手版本为 `2025-11-25`。二代沿用 `get_channel_config`、`set_channel_state`、`read_channel_values` 和原有触摸事件字段。设备状态新增 `hardware`，包含 BMI270 采样、外部 I²C 错误和模块故障输入。广播版本保留 `doll-lab-0.1.0` 格式供一代客户端识别，硬件代际读取 `hardware.generation`。
