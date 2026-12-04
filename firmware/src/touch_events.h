@@ -57,10 +57,12 @@ static TouchRecord &newRecord(int ch,const String &phase){
  r.seq=seq;r.at=touchNow();r.wall=deviceWallTime();r.channel=ch;r.body=channels[ch].name;r.kind=channels[ch].kind;
  r.phase=phase;r.driver=driverName(channels[ch].driver);r.quality="ok";return r;
 }
-static void touchEmit(int ch,bool ended){
+static void touchEmit(int ch,bool ended,int millivolts=-1,const char* fault=nullptr){
  TouchState &s=touches[ch];TouchRecord &r=newRecord(ch,ended?"end":"start");
  r.kind=DeviceKind::PRESSURE;r.touch=s.id;r.duration=r.at-s.started;r.body=s.body;r.driver=s.driver;
  r.raw=ended?0:s.raw;r.peak=s.peak;r.value=r.raw;r.source=s.simulated?"simulation":"sensor";
+ r.mv=millivolts;
+ if(fault){r.valid=false;r.quality=fault;}
  persistTouchRecord(r);
 }
 static void touchInject(int ch,int value,bool simulated=true){
@@ -68,7 +70,7 @@ static void touchInject(int ch,int value,bool simulated=true){
  if(value==0){if(s.active){touchEmit(ch,true);s.active=false;}return;}
  if(s.active){touchEmit(ch,true);s.active=false;}
  s.active=true;s.started=touchNow();s.deadline=s.started+5000;s.raw=value;s.peak=value;
- s.body=channels[ch].name;s.driver=driverName(channels[ch].driver);s.simulated=simulated;s.id=touchSeq+1;touchEmit(ch,false);
+ s.body=channels[ch].name;s.driver=driverName(channels[ch].driver);s.simulated=simulated;s.id=touchSeq+1;touchEmit(ch,false,simulated?-1:v.mv);
 }
 // Compatibility status reads the same simulated press state as event consumers.
 static int activeSimulatedPressure(){
@@ -110,19 +112,11 @@ static __attribute__((noinline)) bool setChannelState(JsonVariantConst a,String 
  if(!a["channel"].is<int>()){error="channel integer required";return false;}
  int ch=a["channel"];if(ch<0||ch>=MAX_CHANNELS||!channels[ch].configured||outputKind(channels[ch].kind)){error="Choose a configured input channel";return false;}
  if(calibration.engaged){error="Finish or cancel calibration before changing ports";return false;}
- ChannelConfig next[MAX_CHANNELS];for(int i=0;i<MAX_CHANNELS;i++)next[i]=channels[i];
- if(!a["name"].isNull()){
-  if(!a["name"].is<String>()||a["name"].as<String>().isEmpty()||a["name"].as<String>().length()>96){error="name must contain 1..96 UTF-8 bytes";return false;}
-  next[ch].name=a["name"].as<String>();
- }
- if(!a["mode"].isNull()){
-  String mode=a["mode"].as<String>();if(mode!="off"&&mode!="simulation"&&mode!="connected"){error="mode must be off, simulation or connected";return false;}
-  if(mode=="connected"&&next[ch].driver==ChannelDriver::SIMULATION){error="Physical binding required; configure the driver first";return false;}
-  next[ch].enabled=mode!="off";next[ch].simulate=mode=="simulation";
- }
- if(a["name"].isNull()&&a["mode"].isNull()){error="Provide name or mode";return false;}
+ ChannelConfig next[MAX_CHANNELS];
+ if(!parseChannelUpdate(a,ch,next,error))return false;
  bool modeRequested=!a["mode"].isNull();
- bool changed=strcmp(channelMode(channels[ch]),channelMode(next[ch]))!=0;
+ bool changed=channels[ch].kind!=next[ch].kind||!a["options"].isNull()||
+              strcmp(channelMode(channels[ch]),channelMode(next[ch]))!=0;
  bool resume=resumeInputs;if(modeRequested){resume=false;for(const auto &c:next)if(physicalChannel(c))resume=true;}
  if(!persistChannels(next,error,resume))return false;
  // End only this port's old event before changing its label/source. Other
@@ -216,7 +210,8 @@ static bool simulateInput(JsonVariantConst a,String &error){
  return true;
 }
 static void sensorConfig(JsonObject out){
- out["enabled"]=sensorEnabled;out["press_threshold"]=sensorOn;out["release_threshold"]=sensorOff;out["adc_gpio"]=0;out["mux_select_gpio"]="3,4,5";
+ out["enabled"]=sensorEnabled;out["press_threshold"]=sensorOn;out["release_threshold"]=sensorOff;
+ out["adc_gpio"]=nullptr;out["mux_select_gpio"]=nullptr;out["adc_model"]="ADS1115";
  JsonArray a=out["raw"].to<JsonArray>();for(int i=0;i<MAX_CHANNELS;i++)if(channels[i].configured)a.add(sensorRaw[i]);
 }
 static bool setSensors(JsonVariantConst a,String &error){
@@ -298,8 +293,17 @@ static void touchTick(){
   if(!sample.sequence||sample.sequence==consumed[ch])continue;
   consumed[ch]=sample.sequence;
   if(sample.fault){
-   if(touches[ch].active&&!touches[ch].simulated)touchInject(ch,0,false);
+   if(touches[ch].active&&!touches[ch].simulated){
+    touchEmit(ch,true,-1,sample.fault);
+    touches[ch].active=false;
+   }
+   if(calibration.engaged&&calibration.channel==ch){
+    calibration.capturing=false;
+    calibration.stages[calibration.stage].reset();
+    calibration.error=sample.fault;
+   }
    sensorDebounce[ch]=0;
+   sensorRaw[ch]=0;v.raw=0;v.mv=-1;
    v.sampled=true;v.valid=false;v.source="sensor";v.fault=sample.fault;v.at=now;
    continue;
   }
@@ -308,7 +312,11 @@ static void touchTick(){
   v.sampled=true;v.valid=true;v.value=raw;v.at=now;v.source="sensor";v.fault="";
   if(calibration.engaged&&calibration.channel==ch){if(calibration.capturing)calibration.stages[calibration.stage].add(raw);sensorDebounce[ch]=0;continue;}
   TouchState &s=touches[ch];bool transition=s.active?raw<=c.off:raw>=c.on;if(s.active){s.raw=raw;s.peak=max(s.peak,raw);}
-  if(!transition){sensorDebounce[ch]=0;continue;}if(++sensorDebounce[ch]>=3){sensorDebounce[ch]=0;touchInject(ch,s.active?0:raw,false);}
+  if(!transition){sensorDebounce[ch]=0;continue;}
+  if(++sensorDebounce[ch]<3)continue;
+  sensorDebounce[ch]=0;
+  if(s.active){touchEmit(ch,true,sample.millivolts);s.active=false;}
+  else touchInject(ch,raw,false);
  }
 }
 static void touchRead(JsonObject out,uint32_t after,const String &boot,bool includePersistent=false,const String &archiveLeaseId=""){

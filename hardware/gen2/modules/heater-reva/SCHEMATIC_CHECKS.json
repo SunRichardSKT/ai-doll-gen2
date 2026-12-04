@@ -1,0 +1,222 @@
+{
+  "project": "AI_Doll_Gen2_Modules_RevA",
+  "schematic": "92eb38561cae89f1",
+  "parts": 47,
+  "pins": 145,
+  "pages": [
+    {
+      "sheet": "本地控制器",
+      "uuid": "a271aae5605e590f",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 8,
+        "info": 0,
+        "unknown": 0,
+        "total": 8
+      },
+      "nativeRules": {
+        "SHOWDANDLING": 8
+      },
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 1,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 1
+      }
+    },
+    {
+      "sheet": "控制供电",
+      "uuid": "453bf87dfc7e5a75",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 10,
+        "info": 0,
+        "unknown": 0,
+        "total": 10
+      },
+      "nativeRules": {
+        "SHOWDANDLING": 10
+      },
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 0,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 0
+      }
+    },
+    {
+      "sheet": "UART控制接口",
+      "uuid": "06672a4ab560dc22",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 4,
+        "info": 0,
+        "unknown": 0,
+        "total": 4
+      },
+      "nativeRules": {
+        "SHOWDANDLING": 4
+      },
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 0,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 0
+      }
+    },
+    {
+      "sheet": "硬件温控与锁存",
+      "uuid": "acaf8e82bbae0577",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 4,
+        "info": 0,
+        "unknown": 0,
+        "total": 4
+      },
+      "nativeRules": {
+        "SHOWDANDLING": 4
+      },
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 1,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 1
+      }
+    },
+    {
+      "sheet": "双探头与阈值",
+      "uuid": "7fc2be3a5586fb8a",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 1,
+        "info": 0,
+        "unknown": 0,
+        "total": 1
+      },
+      "nativeRules": {
+        "SHOWDANDLING": 1
+      },
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 1,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 1
+      }
+    },
+    {
+      "sheet": "独立功率支路",
+      "uuid": "a7b17b6dd4c8a575",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0,
+        "unknown": 0,
+        "total": 0
+      },
+      "nativeRules": {},
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 1,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 1
+      }
+    }
+  ]
+}

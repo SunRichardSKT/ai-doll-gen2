@@ -3,6 +3,7 @@
 #include <math.h>
 #include "gen2_board.h"
 #include "bmi270.h"
+#include "imu_readings.h"
 
 namespace Gen2 {
 namespace {
@@ -32,11 +33,10 @@ bmi2_dev imu{};
 bool externalBusReady = false;
 bool imuBusReady = false;
 bool imuReady = false;
-bool sampleValid = false;
 int8_t imuError = BMI2_OK;
-uint32_t imuSampleAt = 0;
+uint32_t imuPolledAt = 0;
 uint32_t imuRetryAt = 0;
-bmi2_sens_data imuSample{};
+ImuReadings imuSample{};
 
 PressureRoute routes[2] = {{0x48, 0, 0}, {0x49, 0, 0}};
 PressureSample values[8];
@@ -198,11 +198,14 @@ void tickImu(uint32_t now) {
         imuRetryAt = millis() + 5000;
         return;
     }
-    if (now - imuSampleAt < 20) return;
-    imuError = bmi2_get_sensor_data(&imuSample, &imu);
-    sampleValid = imuError == BMI2_OK;
-    imuSampleAt = now;
-    if (!sampleValid) {
+    if (now - imuPolledAt < 20) return;
+    imuPolledAt = now;
+    bmi2_sens_data sample{};
+    imuError = bmi2_get_sensor_data(&sample, &imu);
+    if (imuError == BMI2_OK) {
+        imuSample.update(sample, now);
+    } else {
+        imuSample = {};
         imuReady = false;
         imuRetryAt = now + 5000;
     }
@@ -313,6 +316,9 @@ void status(JsonObject out) {
     out["generation"] = 2;
     out["target"] = Target;
     out["chip"] = Chip;
+    static const uint32_t flashBytes = ESP.getFlashChipSize();
+    out["flash_bytes"] = flashBytes;
+    out["psram_heap_bytes"] = ESP.getPsramSize();
     out["power_fault"] = digitalRead(PowerFault) == LOW;
     out["uart_fault"] = digitalRead(SmartFault) == LOW;
     out["external_i2c_ready"] = externalBusReady;
@@ -322,10 +328,16 @@ void status(JsonObject out) {
     encodeRoutes(out["pressure_banks"].to<JsonArray>(), routes);
     auto sensor = out["imu"].to<JsonObject>();
     sensor["model"] = "BMI270";
+    const uint32_t now = millis();
+    const bool sampleValid = imuReady && imuSample.valid(now);
     sensor["valid"] = sampleValid;
     sensor["error"] = imuError;
     if (!sampleValid) return;
-    sensor["sample_ms"] = imuSampleAt;
+    sensor["age_ms"] = imuSample.age(now);
+    sensor["sample_ms"] = now - imuSample.age(now);
+    const float inclination = imuSample.inclination();
+    if (isfinite(inclination)) sensor["inclination_deg"] = inclination;
+    else sensor["inclination_deg"] = nullptr;
     const float accScale = 4.0f / 32768.0f;
     const float gyroScale = 500.0f / 32768.0f;
     auto acc = sensor["accel_g"].to<JsonArray>();

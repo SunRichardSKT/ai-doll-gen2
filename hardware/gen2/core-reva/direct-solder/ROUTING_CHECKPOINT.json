@@ -1,0 +1,13 @@
+{
+  "status": "routed-native-drc-passed",
+  "savedReadbackAt": "2026-11-16T21:49:06.265291Z",
+  "tracks": 941,
+  "vias": 128,
+  "nativeDRC": {},
+  "groundErrors": 0,
+  "verification": "saved/reloaded/read back",
+  "secondSavedReadbackAt": "2026-11-16T22:29:12.4940512Z",
+  "independentSavedReadbackRounds": 2,
+  "secondRoundNativeDRCTotal": 0,
+  "geometryUnchangedFromNativeArchive": true
+}

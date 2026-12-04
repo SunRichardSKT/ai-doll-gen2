@@ -135,7 +135,7 @@
   },
   {
     "name": "set_channel_state",
-    "description": "Persist one input port as off, simulation or connected; optional body name. Preserve other ports, calibration and wiring. Connected is installed configuration, not electrical detection.",
+    "description": "Persist one input port's name, mode, compatible sensor type and options. Options replace that port's parameters; omitted options preserve same-type calibration. Physical Gen2 pressure uses an ADS1115 bank.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -154,6 +154,18 @@
         },
         "name": {
           "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "pressure",
+            "temperature",
+            "wetness",
+            "switch"
+          ]
+        },
+        "options": {
+          "type": "object"
         }
       },
       "additionalProperties": false,

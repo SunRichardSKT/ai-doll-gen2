@@ -1,7 +1,7 @@
 // Shared by the ESP32 portal and the computer page; labels are always rendered as text.
 let channelDraft=[],channelCapabilities={};
 const channelTypeLabels={pressure:'压力输入',wetness:'擦眼泪感应片',temperature:'温度输入',vibration:'振动输出',motion:'姿态与摇晃',light:'单色灯输出',switch:'开关输入'};
-const channelDriverLabels={simulation:'仅模拟',mux_adc:'4051 模拟输入',gpio_adc:'独立 ADC',gpio_pwm:'独立 GPIO PWM',ds18b20:'DS18B20 数字温度',lis3dh:'LIS3DH 加速度',gpio_switch:'干接点开关'};
+const channelDriverLabels={simulation:'仅模拟',mux_adc:'ADS1115 压力输入',gpio_adc:'独立 ADC',gpio_pwm:'独立 GPIO PWM',ds18b20:'DS18B20 数字温度',lis3dh:'LIS3DH 加速度',gpio_switch:'干接点开关'};
 
 function resistiveDefaults(type){
  return type==='temperature'?{model:'ntc',r25_ohm:10000,beta:3435,pull_down_ohm:10000,series_ohm:4700,supply_mv:3300,offset_c:0,change_c:1,sample_ms:1000,report_ms:30000}:
@@ -67,7 +67,7 @@ function renderChannelEditor(){
   const scan=document.createElement('button'),found=document.createElement('select'),scanNote=document.createElement('small');scan.type='button';scan.textContent='扫描数字温度探头';found.setAttribute('aria-label','CH'+c.channel+' 扫描到的探头');found.add(new Option('扫描后选择地址',''));romBox.append(scan,found,scanNote);hardware.append(romBox);
   found.onchange=()=>{if(found.value)rom.value=found.value};
   scan.onclick=async()=>{scan.disabled=true;try{const result=await tool('scan_input_devices',{driver:'ds18b20',gpio:Number(binding.value)});found.replaceChildren(new Option('选择探头地址',''));for(const probe of result.devices)found.add(new Option(probe.rom,probe.rom));scanNote.textContent=result.devices.length?'找到 '+result.devices.length+' 个探头；选择地址并保存。':'未发现探头，请检查外部 3.3V 供电、上拉和接线。';if(result.truncated)scanNote.textContent+=' 扫描达到上限。'}catch(e){scanNote.textContent=e.message}finally{scan.disabled=false}};
-  const updateBinding=()=>{caption.textContent=driver.value==='mux_adc'?'4051 端口（0～7）':driver.value==='lis3dh'?'I²C 地址（24 或 25，SDA6 / SCL7）':'GPIO 编号';bindingLabel.hidden=driver.value==='simulation';romBox.hidden=driver.value!=='ds18b20';};updateBinding();
+  const updateBinding=()=>{caption.textContent=driver.value==='mux_adc'?'ADS1115 逻辑端口（0～7）':driver.value==='lis3dh'?'I²C 地址（24 或 25，SDA6 / SCL7）':'GPIO 编号';bindingLabel.hidden=driver.value==='simulation';romBox.hidden=driver.value!=='ds18b20';};updateBinding();
   const enabled=document.createElement('input');enabled.type='checkbox';enabled.id='channelEnabled'+c.channel;enabled.checked=c.enabled;enabled.hidden=true;hardware.append(enabled);
   const advanced=document.createElement('details'),summary=document.createElement('summary'),options=document.createElement('textarea');summary.textContent='阈值 / 温度参数';options.id='options'+c.channel;options.value=JSON.stringify(c.options||{},null,2);options.rows=5;advanced.append(summary,options);hardware.append(advanced);
   const remove=document.createElement('button');remove.type='button';remove.textContent='移除此通道';remove.disabled=channelDraft.length<=1;
@@ -89,7 +89,7 @@ function renderChannelEditor(){
   $('parts').append(box);
  }
  fillChannelSelects();
- installExpansionControls();
+
  if(channelCapabilities.physical_outputs_supported===false){const section=$('vibrationChannel')?.closest('section');if(section)section.hidden=true;}
  if($('calibrationChannel'))fillCalibrationChannels();
 }
@@ -101,7 +101,7 @@ async function loadChannels(){
   if(!caps.types||!cfg.channels){$('addChannel').disabled=true;$('saveParts').disabled=true;throw original;}
   channelCapabilities=caps;channelDraft=cfg.channels;renderChannelEditor();
   installDeveloperOptions();
-  for(const section of [$('parts').closest('section'),$('expansionControls')])for(const input of section.querySelectorAll('input,select,textarea,button'))input.disabled=true;
+  for(const section of [$('parts').closest('section')])for(const input of section.querySelectorAll('input,select,textarea,button'))input.disabled=true;
   $('saved').textContent='设备离线，显示电脑保存的只读配置。重新连接后重新打开此页即可编辑。';
   return;
  }
@@ -120,25 +120,6 @@ async function simulateSelected(){
  return tool('simulate_channel_input',{channel:c.channel,value:Number($('pressure').value),unit:c.type==='temperature'?'degC':c.type==='motion'?'g':['switch','wetness'].includes(c.type)?'boolean':'adc_raw'});
 }
 
-function installExpansionControls(){
- if(!$('expansionControls')){
-  const section=document.createElement('section');section.id='expansionControls';
-  section.innerHTML='<h2>现板扩展</h2><p>新通道先关闭，接线核对后再设为已接入。LIS3DH 使用 GPIO6/7，不能与这两脚的 PWM 共用；灯和开关占用 UART20/21。温度探头需扫描并选择地址。</p><select id="expansionType" aria-label="扩展类型"></select><button id="addExpansion" type="button">添加关闭的扩展通道</button><p>添加到草稿后，检查并保存全部硬件配置；不会改动已有压力阈值。</p><details id="lightTest"><summary>单色灯测试</summary><select id="lightChannel" aria-label="灯通道"></select><select id="lightPattern" aria-label="灯效"><option value="steady">常亮</option><option value="breathe">呼吸</option><option value="blink">闪烁</option></select><button id="tryLight" type="button">亮度 20% · 2秒</button><button id="stopLight" type="button">关闭灯</button><p>物理灯需先在开发者输出测试中确认限流电阻并开启输出。</p></details>';
-  $('parts').closest('section').after(section);
-  const presets={wetness:{driver:'mux_adc',options:resistiveDefaults('wetness')},temperature:{driver:'ds18b20',gpio:1,rom:'',options:{model:'ds18b20',sample_ms:1000,report_ms:30000}},motion:{driver:'lis3dh',address:24,options:{sample_ms:40,shake_threshold_g:.6,cooldown_ms:2000}},vibration:{driver:'gpio_pwm',gpio:10,options:{}},light:{driver:'gpio_pwm',gpio:20,options:{}},switch:{driver:'gpio_switch',gpio:21,options:{active_low:true,debounce_ms:40}}};
-  if(channelCapabilities.types.find(t=>t.type==='temperature')?.drivers.includes('mux_adc'))presets.temperature={driver:'mux_adc',options:resistiveDefaults('temperature')};
-  for(const kind of Object.keys(presets))if(channelCapabilities.types.some(t=>t.type===kind))$('expansionType').add(new Option(channelTypeLabels[kind],kind));
-  $('addExpansion').disabled=!$('expansionType').options.length;
-  $('addExpansion').onclick=()=>{try{
-   const draft=readChannelDraft(),id=Array.from({length:channelCapabilities.max_channels},(_,i)=>i).find(i=>!draft.some(c=>c.channel===i));if(id===undefined)throw Error('逻辑通道已满，请先核对未使用的通道。');
-   const type=$('expansionType').value;if(presets[type].driver==='mux_adc'){const port=Array.from({length:8},(_,i)=>i).find(i=>!draft.some(c=>c.driver==='mux_adc'&&c.mux_port===i));if(port===undefined)throw Error('八个实体端口已分配，请在现有空闲端口的硬件高级设置中切换类型，不要新增逻辑通道。');presets[type].mux_port=port;}draft.push({channel:id,name:channelTypeLabels[type],type,...structuredClone(presets[type]),enabled:false,mode:'off'});channelDraft=draft.sort((a,b)=>a.channel-b.channel);renderChannelEditor();
-  }catch(e){$('error').textContent=e.message}};
-  for(const [id,brightness] of [['tryLight',20],['stopLight',0]])$(id).onclick=async()=>{try{await tool('set_light',{channel:Number($('lightChannel').value),brightness,pattern:$('lightPattern').value,duration_ms:2000});}catch(e){$('error').textContent=e.message}};
- }
- if(channelCapabilities.physical_outputs_supported===false){$('lightTest').hidden=true;$('expansionControls').querySelector('p').textContent='当前设备按能力提供输入类型。温度与擦眼泪感应片各占一个现有传感器口；请先在对应端口的硬件高级设置中切换类型，核对接线后再设为已接入。';}
- const select=$('lightChannel');select.replaceChildren();for(const c of channelDraft.filter(c=>c.type==='light'&&c.enabled))select.add(new Option('CH'+c.channel+' · '+c.name,c.channel));
- for(const id of ['tryLight','stopLight'])$(id).disabled=!select.options.length;
-}
 async function runVibration(intensity=null){
  if(!$('vibrationChannel').options.length)throw Error('请先添加震动输出通道并保存');
  return tool('set_vibration',{channel:Number($('vibrationChannel').value),intensity:intensity??Number($('intensity').value),duration_ms:intensity===0?1:Number($('duration').value)});
@@ -152,6 +133,72 @@ async function updateChannelReadings(){
  renderDiagnostics(d);
  if($('calibrationReadings')&&latestCalibration?.capturing){const value=d.values.find(v=>v.channel===Number($('calibrationChannel').value));$('calibrationReadings').textContent=value?'本阶段实时读数：'+(value.value??'无有效值')+' '+value.unit+' · '+value.source+' / '+value.quality:'';}
  return d;
+}
+
+let pressureBanksEdited = false;
+function renderGen2Hardware(hardware) {
+ const imu = hardware?.imu;
+ const valid = !!imu?.valid;
+ const tilted = valid && Number.isFinite(imu.inclination_deg);
+ $('tiltValue').textContent = tilted ? imu.inclination_deg.toFixed(1) : '—';
+ $('gen2Imu').textContent = valid ? (tilted ? '板面倾角' : '当前加速度不适合估算倾角') : '暂无有效姿态读数' + (imu?.error ? ' · 错误码 ' + imu.error : '');
+ const axes = values => valid && Array.isArray(values) ? values.map(value => value.toFixed(2)).join(' / ') : '—';
+ $('accelValue').textContent = axes(imu?.accel_g);
+ $('gyroValue').textContent = axes(imu?.gyro_deg_s);
+ const dial = $('tiltDial');
+ dial.dataset.valid = String(tilted);
+ if (tilted) dial.style.setProperty('--tilt',imu.inclination_deg+'deg');
+ if (!hardware) {
+  $('gen2Bus').textContent='暂无扩展总线状态';
+  return;
+ }
+ $('gen2Bus').textContent = 'I²C ' + (hardware.external_i2c_ready ? '已初始化' : '未初始化') +
+  ' · 异常 ' + hardware.external_i2c_errors + ' 次 · 恢复复位 ' + hardware.hub_resets + ' 次';
+ if (!pressureBanksEdited && hardware.pressure_banks?.length === 2) {
+  for (const [index, bank] of hardware.pressure_banks.entries()) {
+   $('gen2Address' + index).value = bank.address;
+   $('gen2Hub' + index).value = bank.mux_address ?? 0;
+   $('gen2HubPort' + index).value = bank.channel ?? 0;
+   $('gen2HubPort' + index).disabled = !bank.mux_address;
+  }
+  $('gen2BankFields').disabled = false;
+ }
+}
+
+function installGen2Hardware() {
+ const fields = $('gen2BankFields');
+ const result = $('gen2BankResult');
+ for (const index of [0, 1]) {
+  const channel = $('gen2HubPort' + index);
+  for (let port = 0; port < 8; port++) channel.add(new Option('CH' + port, port));
+ }
+ $('gen2BankForm').onchange = () => {
+  pressureBanksEdited = true;
+  for (const index of [0, 1]) $('gen2HubPort' + index).disabled = $('gen2Hub' + index).value === '0';
+  result.textContent = '接线配置待保存。';
+ };
+ $('gen2BankForm').onsubmit = async event => {
+  event.preventDefault();
+  const banks = [0, 1].map(index => {
+   const address = Number($('gen2Address' + index).value);
+   const mux_address = Number($('gen2Hub' + index).value);
+   return mux_address ? {address, mux_address, channel: Number($('gen2HubPort' + index).value)} : {address};
+  });
+  fields.disabled = true;
+  try {
+   const hardware = await tool('set_gen2_pressure_banks', {banks});
+   for (const channel of channelDraft) {
+    if (channel.driver === 'mux_adc') diagnosticHistory.delete(channel.channel);
+   }
+   pressureBanksEdited = false;
+   renderGen2Hardware(hardware);
+   result.textContent = '接线配置已保存，部位和校准值已保留。';
+  } catch (error) {
+   result.textContent = error.message;
+  } finally {
+   fields.disabled = false;
+  }
+ };
 }
 
 const diagnosticHistory=new Map();let diagnosticValues=[],sensorExperienceReady=false,diagnosticPolling=false;
@@ -170,21 +217,41 @@ function renderDiagnostics(d){
  for(const option of select.options){const value=d.values.find(v=>String(v.channel)===option.value);if(value)option.textContent='CH'+value.channel+' · '+value.name;}
  drawDiagnostic();
 }
+const diagnosticQuality = {
+ ok: '正常', not_sampled: '等待读数', disabled: '通道已关闭', inputs_disabled: '体感采样已停用',
+ stale: '读数已过期', ads1115_start_failed: '体感板未响应', ads1115_read_failed: '体感板读取失败'
+};
 function drawDiagnostic(){
  const v=diagnosticValues.find(v=>v.channel===Number($('diagnosticChannel').value));if(!v)return;
- $('diagnosticSummary').textContent='CH'+v.channel+' '+v.name+' · '+(v.value==null?'暂无有效值':v.value+' '+v.unit)+' · '+v.source+' / '+v.quality+(v.type==='pressure'?' · '+(v.calibrating?'校准中':v.active?'按压中':'已释放')+' · 阈值 '+v.release_threshold+' / '+v.press_threshold:'');
+ const source = {sensor: '传感器', simulation: '模拟'}[v.source];
+ const summary = [v.value == null ? null : v.value+' '+v.unit, source, diagnosticQuality[v.quality] || v.quality];
+ if (v.type === 'pressure' && v.quality === 'ok') {
+  summary.push(v.calibrating ? '校准中' : v.active ? '按压中' : '已释放');
+  summary.push('阈值 '+v.release_threshold+' / '+v.press_threshold);
+ }
+ $('diagnosticSummary').textContent = summary.filter(Boolean).join(' · ');
  const canvas=$('diagnosticCanvas'),width=canvas.clientWidth,height=canvas.clientHeight,scale=window.devicePixelRatio||1;if(!width||!height)return;
  canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
  const ctx=canvas.getContext('2d');ctx.setTransform(scale,0,0,scale,0,0);
  ctx.clearRect(0,0,width,height);const points=diagnosticHistory.get(v.channel)||[];
  let low=v.type==='pressure'?0:Math.min(0,...points.map(p=>p.value)),high=v.type==='pressure'?4095:Math.max(1,...points.map(p=>p.value));
- ctx.fillStyle='#63736a';ctx.font='14px sans-serif';ctx.fillText('最近 120 次有效读数 · '+v.unit,12,18);
- if(points.length<2){ctx.fillText('等待更多有效读数…',12,48);return;}
- const y=n=>height-20-(n-low)/(high-low)*(height-55);
- ctx.strokeStyle='#dce3db';ctx.beginPath();ctx.moveTo(12,height-20);ctx.lineTo(width-12,height-20);ctx.stroke();
+ const style=getComputedStyle(canvas);
+ const color=key=>style.getPropertyValue(key).trim();
+ const left=43,right=width-12,top=12,bottom=height-12;
+ const y=n=>bottom-(n-low)/(high-low)*(bottom-top);
+ ctx.font='11px system-ui';ctx.textBaseline='middle';
+ for(let row=0;row<=3;row++){
+  const value=low+(high-low)*row/3,lineY=y(value);
+  ctx.fillStyle=color('--axis');ctx.fillText(String(Math.round(value)),2,lineY);
+  ctx.strokeStyle=color('--rule');ctx.beginPath();ctx.moveTo(left,lineY);ctx.lineTo(right,lineY);ctx.stroke();
+ }
+ if(points.length<2){ctx.fillText('等待更多采样…',left+10,top+18);return;}
+ const x=i=>left+i*(right-left)/Math.max(1,points.length-1);
+ ctx.lineWidth=2.5;ctx.lineJoin='round';
  for(let i=1;i<points.length;i++){
   if(points[i].source!==points[i-1].source||points[i].at<points[i-1].at)continue;
-  ctx.strokeStyle=points[i].source==='sensor'?'#2b6249':'#996817';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(12+(i-1)*(width-24)/(points.length-1),y(points[i-1].value));ctx.lineTo(12+i*(width-24)/(points.length-1),y(points[i].value));ctx.stroke();
+  ctx.strokeStyle=color(points[i].source==='sensor'?'--line':'--sim');
+  ctx.beginPath();ctx.moveTo(x(i-1),y(points[i-1].value));ctx.lineTo(x(i),y(points[i].value));ctx.stroke();
  }
 }
 function fillCalibrationChannels(){
@@ -210,9 +277,8 @@ function installDeveloperOptions(){
  if($('developerOptions'))return;
  const holder=document.createElement('section');holder.id='developerSection';
  holder.innerHTML='<details id="developerOptions"><summary>开发者选项 · 模拟与调试</summary><p>展开哪个窗口才刷新对应数据，收起后停止。诊断只读；模拟和输出按钮会发送明确标记的测试事件，不用于证明硬件可用。</p><details id="debugReadings"><summary>传感器读数与模拟测试</summary></details><details id="debugEvents"><summary>事件记录（最多 40 条）</summary><pre id="debugEventsData"></pre></details><details id="debugConfig"><summary>当前配置与校准</summary><pre id="debugConfigData"></pre></details><details id="debugDevice"><summary>设备连接诊断</summary><pre id="debugDeviceData"></pre></details><p id="debugError" role="status"></p></details>';
- document.body.append(holder);
+ $('systemPanel').append(holder);
  for(const id of ['values','vibrationChannel']){const section=$(id)?.closest('section');if(section&&section!==holder)$('debugReadings').append(section);}
- const diagnostic=$('diagnosticCanvas')?.closest('details');if(diagnostic)$('debugReadings').append(diagnostic);
  const refresh=async()=>{if(!developerVisible()||diagnosticPolling)return;diagnosticPolling=true;
   try{
    $('debugError').textContent='';
@@ -229,7 +295,7 @@ function installDeveloperOptions(){
 async function installSensorExperience(){
  if(sensorExperienceReady){fillCalibrationChannels();return;}
  const section=document.createElement('section');section.id='sensorExperience';
- section.innerHTML='<h2>压力校准</h2><p id="operatingStatus"></p><div id="realInputControls" hidden></div><p>先将此端口设为“已接入”，再逐路校准。校准期间本通道暂停触摸事件，每阶段约3秒；无效数据不会保存。</p><select id="calibrationChannel" aria-label="校准压力通道"></select><button id="calibrateIdle">1. 静置采集</button><button id="calibrateLight">2. 轻按采集</button><button id="calibrateStrong">3. 用力按采集</button><pre id="calibrationStatus"></pre><p id="calibrationReadings"></p><button id="applyCalibration" disabled>保存推荐阈值</button><button id="cancelCalibration">取消校准</button><details open><summary>实时通道诊断</summary><select id="diagnosticChannel" aria-label="诊断通道"></select><p id="diagnosticSummary"></p><canvas id="diagnosticCanvas" width="720" height="190" style="width:100%;height:190px" aria-label="通道数值曲线"></canvas><p id="diagnosticConnection">绿色为真实输入，棕色为模拟；原始读数不是牛顿。</p></details>';
+ section.innerHTML='<h2>压力校准</h2><p id="operatingStatus"></p><div id="realInputControls" hidden></div><p>先将此端口设为“已接入”，再逐路校准。校准期间本通道暂停触摸事件，每阶段约3秒；无效数据不会保存。</p><select id="calibrationChannel" aria-label="校准压力通道"></select><button id="calibrateIdle">1. 静置采集</button><button id="calibrateLight">2. 轻按采集</button><button id="calibrateStrong">3. 用力按采集</button><pre id="calibrationStatus"></pre><p id="calibrationReadings"></p><button id="applyCalibration" disabled>保存推荐阈值</button><button id="cancelCalibration">取消校准</button>';
  $('parts').closest('section').after(section);fillCalibrationChannels();
  $('realInputControls').append($('physical').closest('label'),$('sensors'));
  const action=(id,fn)=>{$(id).onclick=async()=>{if(sensorActions.has(id))return;sensorActions.add(id);try{$(id).disabled=true;$('error').textContent='';await fn();await refreshSensorExperience()}catch(e){$('error').textContent=e.message}finally{sensorActions.delete(id);if(latestCalibration)showCalibration(latestCalibration);if(!id.startsWith('calibrate')&&id!=='applyCalibration')$(id).disabled=false}}};
@@ -237,6 +303,20 @@ async function installSensorExperience(){
  action('applyCalibration',async()=>{await tool('apply_pressure_calibration');channelDraft=(await tool('get_channel_config')).channels;renderChannelEditor()});
  action('cancelCalibration',()=>tool('cancel_pressure_calibration'));
  $('diagnosticChannel').onchange=drawDiagnostic;installDeveloperOptions();
- try{await refreshSensorExperience();sensorExperienceReady=true;}catch(e){$('operatingStatus').textContent='当前设备暂不可用于校准，请检查连接与端口状态。';return;}
- setInterval(async()=>{if(diagnosticPolling||document.hidden||!$('sensorExperience').getClientRects().length)return;diagnosticPolling=true;try{if(latestCalibration?.capturing)await updateChannelReadings();await refreshSensorExperience();$('diagnosticConnection').textContent='诊断连接正常 · 绿色：真实采样；棕色：模拟。';}catch(e){$('diagnosticConnection').textContent='诊断连接中断，曲线保留之前的读数。';}finally{diagnosticPolling=false}},750);
+ sensorExperienceReady=true;
+ try{await refreshSensorExperience();}catch(e){$('calibrationStatus').textContent='暂时无法读取校准状态，请检查设备连接。';}
+ setInterval(async()=>{
+  if(diagnosticPolling||document.hidden)return;
+  const overview=!$('overviewPanel').hidden,calibrating=!$('inputsPanel').hidden;
+  if(!overview&&!calibrating)return;
+  diagnosticPolling=true;
+  try{
+   if(overview||latestCalibration?.capturing)await updateChannelReadings();
+   if(calibrating)await refreshSensorExperience();
+   $('diagnosticConnection').textContent='最近 120 次有效采样 · 绿色为传感器，琥珀色为模拟';
+  }catch(e){
+   $('diagnosticConnection').textContent='连接中断 · 显示上次收到的采样';
+  }finally{diagnosticPolling=false}
+ },750);
+
 }

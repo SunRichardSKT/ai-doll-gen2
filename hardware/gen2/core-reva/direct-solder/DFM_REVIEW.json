@@ -1,0 +1,3049 @@
+{
+  "passed": false,
+  "summary": {
+    "danglingEnds": 0,
+    "acuteAngles": 49,
+    "nonOrthogonal": 0,
+    "trackOverPad": 2,
+    "clearance": 0,
+    "silkscreenFlipped": 0,
+    "overlappingVias": 0,
+    "singleLayerVias": 0,
+    "widthMismatches": 28,
+    "duplicateSegments": 5,
+    "parallelCoupling": 57,
+    "antennaKeepout": 0,
+    "netlessPours": 0,
+    "viaCrossesPlane": 0,
+    "floatingIslands": 0,
+    "powerNotPoured": 0,
+    "netlessViaInPad": 0,
+    "widthUnderSpec": 1,
+    "silkOverPad": 0,
+    "silkOffBoard": 0,
+    "decapTooFar": 0,
+    "viaInPad": 28,
+    "copperNearEdge": 0,
+    "fiducialMissing": 1,
+    "zoneViolation": 0,
+    "internalOnEdge": 0,
+    "connectorPlugClearance": 5,
+    "connectorMatingBlocked": 0,
+    "connectorOpeningInward": 0,
+    "errors": 0,
+    "warnings": 147,
+    "total": 176
+  },
+  "trackCount": 941,
+  "viaCount": 128,
+  "padCount": 251,
+  "findings": [
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "5d773107a95c12a1",
+        "630f2324cdd85ecf"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1116,
+        "y": 1262.7
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "14563161c8567ac4",
+        "4a2477d93f8841b0"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1124,
+        "y": 1524
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "c8d4547b2d5401e6",
+        "9ae0485671cd83e7"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1156,
+        "y": 2088
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "2c410d2e219de98e",
+        "fe642f1042fd4498"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1159,
+        "y": 664
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "fa287fd3910b45ff",
+        "fe642f1042fd4498"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1164.3,
+        "y": 669.3
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "5fa8e87bfaf8acd8",
+        "aed5fa283b08a8e7"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1179.3,
+        "y": 831.3
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "d797c497f053748f",
+        "2c44686c44a85b9e"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1248,
+        "y": 1460
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "6b66bc1f34f7239a",
+        "5b2144db22becdb7"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1248,
+        "y": 1488
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "7f00c2826c44a0bd",
+        "818a338bf5a99b4f"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1280,
+        "y": 1444
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "9f610762e8c9bf06",
+        "e4826e3925571353"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 753.9,
+        "y": 1232.3
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "0e8b705f2b5171fd",
+        "ce5bec6033d2f318"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 756,
+        "y": 1320
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "0f2891e20741b612",
+        "f4b4b23e9c94379e"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 756,
+        "y": 1332
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "13704c2e79df72bb",
+        "f60a4fd890c0d2d1"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 772,
+        "y": 1304
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "6ad9f95229ef7da5",
+        "be34894dac49f3da"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 774.3,
+        "y": 2333.7
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "717513b05c374313",
+        "552e611fedbc1baa"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 807.1,
+        "y": 1268.9
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "31e4a51e170888bb",
+        "1f527f5fe5879622"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 888,
+        "y": 1424
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "8d2ad9c47e8f7015",
+        "652bb695010518a6"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 952,
+        "y": 1424
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "87f0023073fa98ac",
+        "b20859c05129a043"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 975,
+        "y": 1401
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "a45deb7f1d2e2264",
+        "81e4324a83d7baaf"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 996,
+        "y": 1260
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "194ab29684125193",
+        "064354fc41ff0e8e"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1032,
+        "y": 539
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "20ae39b28b0f04e9",
+        "8e72f2e5a75dd102"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1228,
+        "y": 1016
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "aa5570bee4c01dde",
+        "819ff415bbd9b3ea"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1264,
+        "y": 1028
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "2ca1dbbd1121825d",
+        "3274d41a6d530cad"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1289,
+        "y": 1429
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "b9e48aae46d358ae",
+        "bffce444164c5b2c"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1296,
+        "y": 1461
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "721f5bacf06c3f34",
+        "2e35bcd3344a69db"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1327.3,
+        "y": 2308
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "60f9c536e0cfe7e7",
+        "cd3c5dea9dd48878"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1334,
+        "y": 415
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "f92adc2b46ca51f3",
+        "e8d518f996092452"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1392,
+        "y": 1232
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "214822828dd38c86",
+        "c3bef8726aa54c3d"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1440,
+        "y": 1556
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "214822828dd38c86",
+        "ae3c978ff41a1c4d"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1452,
+        "y": 1568
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "831c134810a2195c",
+        "f4518d609051425f"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1456,
+        "y": 1568
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "15e3e1f2cbf6502e",
+        "38386daf288684d1"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1620,
+        "y": 1732
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "6675d50112e288c2",
+        "3c429b44481c76fe"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1635.8,
+        "y": 1488.2
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "3e0f9481a2944c9d",
+        "af2508f2e269d93a"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1676,
+        "y": 1708
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "6186d3392094fcce",
+        "a2d4cefcd8d62ca5"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 532,
+        "y": 456
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 2,
+      "primitives": [
+        "a41dde89d6f81247",
+        "ecdf429cacb61946"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 742,
+        "y": 973
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "I2C_EXT_SCL",
+      "layer": 2,
+      "primitives": [
+        "601e5e62d4e61dc5",
+        "f0b1098c679c7e87"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 845.71,
+        "y": 1699.93
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "POWER_FAULT_N",
+      "layer": 1,
+      "primitives": [
+        "6cb23e1d933ca1cb",
+        "d339772e9b4c4528"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1322,
+        "y": 1746.6
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "POWER_FAULT_N",
+      "layer": 2,
+      "primitives": [
+        "d174ce28ad3e5002",
+        "5d86d75752721174"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1322,
+        "y": 1738
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "POWER_FAULT_N",
+      "layer": 2,
+      "primitives": [
+        "4705668031cc74de",
+        "a2416a028e7c8030"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 584,
+        "y": 1204
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "POWER_FAULT_N",
+      "layer": 2,
+      "primitives": [
+        "d51956550f1e985b",
+        "37159bed8e55f481"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 636,
+        "y": 2028
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "UART_5V",
+      "layer": 1,
+      "primitives": [
+        "1696bb3276ed62cf",
+        "9d8312de5ecfa4c7"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1272,
+        "y": 1712.94
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "UART_5V",
+      "layer": 1,
+      "primitives": [
+        "2d439d0a06cbe873",
+        "7ba434528a889632"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1280.2,
+        "y": 1828.2
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "V3V3",
+      "layer": 1,
+      "primitives": [
+        "5890164ad280e790",
+        "49ca532c71180fc0"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1003.9,
+        "y": 1432.1
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "V3V3",
+      "layer": 1,
+      "primitives": [
+        "1d2000f15412b746",
+        "f7ee3a25f649e3fe"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1060,
+        "y": 1424
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "V3V3",
+      "layer": 1,
+      "primitives": [
+        "f5d3fe3f017d9a19",
+        "9cc70418c051ea40"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1178.4,
+        "y": 1773.6
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "V3V3",
+      "layer": 1,
+      "primitives": [
+        "44a67aab00b96842",
+        "f5f8c6ba47372685"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 1208,
+        "y": 568
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "V3V3",
+      "layer": 1,
+      "primitives": [
+        "fabc4b9383399693",
+        "aecf11a5f7758adf"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 818.9,
+        "y": 1557.2
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "V3V3",
+      "layer": 1,
+      "primitives": [
+        "6fe01882426ea911",
+        "5ff0dc9bbbffd56d"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 976,
+        "y": 1368
+      }
+    },
+    {
+      "type": "acute-angle",
+      "level": "WARN",
+      "net": "V3V3",
+      "layer": 1,
+      "primitives": [
+        "30cd91fcb84c6559",
+        "ca97e85c96a5dd54"
+      ],
+      "angleDeg": 45,
+      "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+      "at": {
+        "x": 988,
+        "y": 1376
+      }
+    },
+    {
+      "type": "track-over-pad",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "designator": "U1",
+      "primitives": [
+        "b20859c05129a043"
+      ],
+      "message": "track passes through same-net pad U1.7 instead of terminating on it [规范 §1 线宽与间距 — pcb-design-rules.md]",
+      "at": {
+        "x": 964.6,
+        "y": 1414.2
+      }
+    },
+    {
+      "type": "track-over-pad",
+      "level": "WARN",
+      "net": "V3V3",
+      "layer": 1,
+      "designator": "C15",
+      "primitives": [
+        "0156032e41a8b97c"
+      ],
+      "message": "track passes through same-net pad C15.1 instead of terminating on it [规范 §1 线宽与间距 — pcb-design-rules.md]",
+      "at": {
+        "x": 878,
+        "y": 2275.6
+      }
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C1",
+      "widths": [
+        5.1,
+        9.84
+      ],
+      "message": "2-pin part C1: entering track widths differ (5.1 vs 9.8 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C10",
+      "widths": [
+        6,
+        20
+      ],
+      "message": "2-pin part C10: entering track widths differ (6.0 vs 20.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C11",
+      "widths": [
+        6,
+        20
+      ],
+      "message": "2-pin part C11: entering track widths differ (6.0 vs 20.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C12",
+      "widths": [
+        6,
+        20
+      ],
+      "message": "2-pin part C12: entering track widths differ (6.0 vs 20.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C13",
+      "widths": [
+        6,
+        10
+      ],
+      "message": "2-pin part C13: entering track widths differ (6.0 vs 10.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C14",
+      "widths": [
+        7,
+        9.84
+      ],
+      "message": "2-pin part C14: entering track widths differ (7.0 vs 9.8 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C17",
+      "widths": [
+        7,
+        9.84
+      ],
+      "message": "2-pin part C17: entering track widths differ (7.0 vs 9.8 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C18",
+      "widths": [
+        5.1,
+        9.84
+      ],
+      "message": "2-pin part C18: entering track widths differ (5.1 vs 9.8 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C19",
+      "widths": [
+        7,
+        9.84
+      ],
+      "message": "2-pin part C19: entering track widths differ (7.0 vs 9.8 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C2",
+      "widths": [
+        7,
+        9.84
+      ],
+      "message": "2-pin part C2: entering track widths differ (7.0 vs 9.8 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C3",
+      "widths": [
+        6,
+        9.84
+      ],
+      "message": "2-pin part C3: entering track widths differ (6.0 vs 9.8 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C4",
+      "widths": [
+        7,
+        28.32
+      ],
+      "message": "2-pin part C4: entering track widths differ (7.0 vs 28.3 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C5",
+      "widths": [
+        7,
+        28.32
+      ],
+      "message": "2-pin part C5: entering track widths differ (7.0 vs 28.3 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C6",
+      "widths": [
+        5.1,
+        20
+      ],
+      "message": "2-pin part C6: entering track widths differ (5.1 vs 20.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C7",
+      "widths": [
+        5.1,
+        10
+      ],
+      "message": "2-pin part C7: entering track widths differ (5.1 vs 10.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C8",
+      "widths": [
+        7,
+        20
+      ],
+      "message": "2-pin part C8: entering track widths differ (7.0 vs 20.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "C9",
+      "widths": [
+        7,
+        10
+      ],
+      "message": "2-pin part C9: entering track widths differ (7.0 vs 10.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "V5V",
+      "designator": "JP1",
+      "widths": [
+        35.98,
+        20
+      ],
+      "message": "2-pin part JP1: entering track widths differ (36.0 vs 20.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "R19",
+      "widths": [
+        6,
+        9.09
+      ],
+      "message": "2-pin part R19: entering track widths differ (6.0 vs 9.1 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "R20",
+      "widths": [
+        5.1,
+        10
+      ],
+      "message": "2-pin part R20: entering track widths differ (5.1 vs 10.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "V3V3",
+      "designator": "R21",
+      "widths": [
+        9.84,
+        7
+      ],
+      "message": "2-pin part R21: entering track widths differ (9.8 vs 7.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "R22",
+      "widths": [
+        6,
+        9.09
+      ],
+      "message": "2-pin part R22: entering track widths differ (6.0 vs 9.1 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "R23",
+      "widths": [
+        6,
+        10
+      ],
+      "message": "2-pin part R23: entering track widths differ (6.0 vs 10.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "R3",
+      "widths": [
+        6,
+        10
+      ],
+      "message": "2-pin part R3: entering track widths differ (6.0 vs 10.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "R4",
+      "widths": [
+        7,
+        10
+      ],
+      "message": "2-pin part R4: entering track widths differ (7.0 vs 10.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "V3V3",
+      "designator": "R7",
+      "widths": [
+        5.1,
+        7
+      ],
+      "message": "2-pin part R7: entering track widths differ (5.1 vs 7.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "R8",
+      "widths": [
+        6,
+        10
+      ],
+      "message": "2-pin part R8: entering track widths differ (6.0 vs 10.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "width-mismatch",
+      "level": "INFO",
+      "net": "GND",
+      "designator": "R9",
+      "widths": [
+        7,
+        10
+      ],
+      "message": "2-pin part R9: entering track widths differ (7.0 vs 10.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+    },
+    {
+      "type": "duplicate-segment",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "4dde22c4bbfdbf78",
+        "fe642f1042fd4498"
+      ],
+      "message": "collinear overlapping copper (6 mil overlap) — redundant/mergeable"
+    },
+    {
+      "type": "duplicate-segment",
+      "level": "WARN",
+      "net": "GND",
+      "layer": 1,
+      "primitives": [
+        "4dde22c4bbfdbf78",
+        "fa748a3e3c2c8882"
+      ],
+      "message": "collinear overlapping copper (34 mil overlap) — redundant/mergeable"
+    },
+    {
+      "type": "duplicate-segment",
+      "level": "WARN",
+      "net": "POWER_FAULT_N",
+      "layer": 1,
+      "primitives": [
+        "d5c87d3178547f5a",
+        "007a9ff9fbd5602d"
+      ],
+      "message": "collinear overlapping copper (21 mil overlap) — redundant/mergeable"
+    },
+    {
+      "type": "duplicate-segment",
+      "level": "WARN",
+      "net": "V3V3",
+      "layer": 1,
+      "primitives": [
+        "efffce1ad1bb10af",
+        "ffb284738bae3815"
+      ],
+      "message": "collinear overlapping copper (22 mil overlap) — redundant/mergeable"
+    },
+    {
+      "type": "duplicate-segment",
+      "level": "WARN",
+      "net": "V3V3",
+      "layer": 1,
+      "primitives": [
+        "d9a8a8d4a9d84f47",
+        "d48e4b527494626e"
+      ],
+      "message": "collinear overlapping copper (16 mil overlap) — redundant/mergeable"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "V5V",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "5658560b2d94e168",
+        "56c8e959755a263f"
+      ],
+      "message": "parallel traces 55.9 mil apart over 85 mil (< 107.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "I2C_EXT_SCL",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "d043d45bbb873183",
+        "dfb6d61d48c50178"
+      ],
+      "message": "parallel traces 32.1 mil apart over 50 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "V3V3",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "d043d45bbb873183",
+        "20b047ca52684466"
+      ],
+      "message": "parallel traces 50.1 mil apart over 135 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "V3V3",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "d043d45bbb873183",
+        "aecf11a5f7758adf"
+      ],
+      "message": "parallel traces 41.0 mil apart over 42 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "V3V3",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "d043d45bbb873183",
+        "608567f3a06ebccc"
+      ],
+      "message": "parallel traces 41.0 mil apart over 61 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "V3V3",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "eba67f1ddef05a69",
+        "ecb4a0b5104e2f05"
+      ],
+      "message": "parallel traces 40.7 mil apart over 43 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "V3V3",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "eba67f1ddef05a69",
+        "63ea4bd23c96fa3f"
+      ],
+      "message": "parallel traces 28.5 mil apart over 30 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "V3V3",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "823740b592d32301",
+        "1e3c9272ad8206fe"
+      ],
+      "message": "parallel traces 40.2 mil apart over 51 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_MCLK",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "1cced7f0a7d0e09e",
+        "d489514f832e3609"
+      ],
+      "message": "parallel traces 40.0 mil apart over 28 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "V3V3",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "1cced7f0a7d0e09e",
+        "1e3c9272ad8206fe"
+      ],
+      "message": "parallel traces 22.5 mil apart over 75 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "EXP_A_RESET_N",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "8a0563ae5f45af02",
+        "852473a0dd35e52c"
+      ],
+      "message": "parallel traces 46.0 mil apart over 55 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "POWER_FAULT_N",
+        "V5V_MODULE"
+      ],
+      "layer": 1,
+      "primitives": [
+        "8a0563ae5f45af02",
+        "daafea375ae3fa36"
+      ],
+      "message": "parallel traces 27.6 mil apart over 286 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_5V",
+        "POWER_FAULT_N"
+      ],
+      "layer": 1,
+      "primitives": [
+        "82a40a918a2388b0",
+        "fbd4509b9383ffdd"
+      ],
+      "message": "parallel traces 27.8 mil apart over 79 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_5V",
+        "V3V3"
+      ],
+      "layer": 1,
+      "primitives": [
+        "82a40a918a2388b0",
+        "56f7771a25897151"
+      ],
+      "message": "parallel traces 53.2 mil apart over 43 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_5V",
+        "ILIM_3"
+      ],
+      "layer": 1,
+      "primitives": [
+        "b89d14989999269b",
+        "83854531540c32a9"
+      ],
+      "message": "parallel traces 37.4 mil apart over 53 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_5V",
+        "AUDIO_EN_CPU"
+      ],
+      "layer": 1,
+      "primitives": [
+        "5a84a168bca31e1e",
+        "63a289a35ae66653"
+      ],
+      "message": "parallel traces 40.6 mil apart over 25 mil (< 60.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "I2C_EXT_SDA",
+        "RESET_B_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "c20142166e15a707",
+        "7cf96d395ca3360e"
+      ],
+      "message": "parallel traces 23.8 mil apart over 21 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "I2C_EXT_SDA",
+        "RESET_B_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "f1613963cc2414ce",
+        "4fe1142d6821c9b7"
+      ],
+      "message": "parallel traces 21.2 mil apart over 95 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "I2C_EXT_SCL",
+        "RESET_B_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "f1613963cc2414ce",
+        "c75988529cb77c60"
+      ],
+      "message": "parallel traces 24.0 mil apart over 74 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "I2C_EXT_SDA",
+        "RESET_B_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "96811606d63572de",
+        "4fe1142d6821c9b7"
+      ],
+      "message": "parallel traces 28.2 mil apart over 72 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "I2C_EXT_SCL",
+        "RESET_B_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "96811606d63572de",
+        "c75988529cb77c60"
+      ],
+      "message": "parallel traces 16.9 mil apart over 60 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "I2C_EXT_SCL",
+        "RESET_B_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "96811606d63572de",
+        "f0b1098c679c7e87"
+      ],
+      "message": "parallel traces 16.9 mil apart over 42 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "EXP_A_SCL",
+        "RESET_A_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "65f31fc63ff42287",
+        "42349d042474d850"
+      ],
+      "message": "parallel traces 29.6 mil apart over 60 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "IMU_INT",
+        "V3V3"
+      ],
+      "layer": 1,
+      "primitives": [
+        "da52215c3185f1e3",
+        "149a79b879d2c401"
+      ],
+      "message": "parallel traces 16.5 mil apart over 20 mil (< 29.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_MCLK_CPU",
+        "IMU_INT"
+      ],
+      "layer": 2,
+      "primitives": [
+        "fb5ea05e4fc064f6",
+        "bda61dbe0d99035a"
+      ],
+      "message": "parallel traces 14.3 mil apart over 176 mil (< 28.7 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "I2C_EXT_SDA",
+        "UART_FAULT_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "7c14041c4b794205",
+        "712417b5e26db276"
+      ],
+      "message": "parallel traces 18.1 mil apart over 30 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "EXP_A_SDA",
+        "I2C_EXT_SDA"
+      ],
+      "layer": 1,
+      "primitives": [
+        "39141400a09abc85",
+        "ff6e5b175ee5db87"
+      ],
+      "message": "parallel traces 25.6 mil apart over 34 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "I2C_EXT_SCL",
+        "I2C_EXT_SDA"
+      ],
+      "layer": 2,
+      "primitives": [
+        "c9c6e11127cf28ec",
+        "b759521477bc2ca2"
+      ],
+      "message": "parallel traces 21.5 mil apart over 255 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "I2C_EXT_SDA",
+        "UART_EN_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "363e0a5122da845f",
+        "a793e7a2e3864699"
+      ],
+      "message": "parallel traces 21.0 mil apart over 42 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "EXP_A_SCL",
+        "I2C_EXT_SCL"
+      ],
+      "layer": 1,
+      "primitives": [
+        "bf46d16bb797da53",
+        "8cf769b6d55013da"
+      ],
+      "message": "parallel traces 25.6 mil apart over 34 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "I2C_EXT_SCL",
+        "ILIM_2"
+      ],
+      "layer": 2,
+      "primitives": [
+        "b759521477bc2ca2",
+        "f8e8db0a5b418d83"
+      ],
+      "message": "parallel traces 26.8 mil apart over 71 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_DOUT_CPU",
+        "B_WS"
+      ],
+      "layer": 2,
+      "primitives": [
+        "8532a89db00f9f8f",
+        "299506d2ca5dcb65"
+      ],
+      "message": "parallel traces 26.4 mil apart over 71 mil (< 27.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "B_AEN",
+        "UART_TX_CPU"
+      ],
+      "layer": 1,
+      "primitives": [
+        "c5c523a83436d867",
+        "12ab940f631764b0"
+      ],
+      "message": "parallel traces 19.7 mil apart over 25 mil (< 27.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_DIN_CPU",
+        "UART_FAULT_N"
+      ],
+      "layer": 1,
+      "primitives": [
+        "eed4914c227d07d8",
+        "ef21f327b8f2821e"
+      ],
+      "message": "parallel traces 23.8 mil apart over 25 mil (< 27.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_DOUT_CPU",
+        "AUDIO_EN_CPU"
+      ],
+      "layer": 1,
+      "primitives": [
+        "5d60379e7153cac5",
+        "7dc5071bfb2a5723"
+      ],
+      "message": "parallel traces 17.3 mil apart over 24 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_DIN",
+        "UART_FAULT_CPU"
+      ],
+      "layer": 1,
+      "primitives": [
+        "d750307434eea6b6",
+        "403681930bd15af5"
+      ],
+      "message": "parallel traces 18.0 mil apart over 62 mil (< 27.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_DIN",
+        "UART_FAULT_N"
+      ],
+      "layer": 1,
+      "primitives": [
+        "d750307434eea6b6",
+        "b84d006c974726dd"
+      ],
+      "message": "parallel traces 15.9 mil apart over 34 mil (< 27.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "AUDIO_DOUT_CPU",
+        "V3V3"
+      ],
+      "layer": 2,
+      "primitives": [
+        "ae9d506d4386e465",
+        "6efcfa2e6ffe916e"
+      ],
+      "message": "parallel traces 22.4 mil apart over 39 mil (< 27.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "ILIM_1",
+        "UART_TX_CPU"
+      ],
+      "layer": 1,
+      "primitives": [
+        "1d4baeca519c9143",
+        "06062b52a41dae95"
+      ],
+      "message": "parallel traces 15.2 mil apart over 34 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "EXP_A_SCL",
+        "V3V3"
+      ],
+      "layer": 2,
+      "primitives": [
+        "1b6cb3dbcb8feec0",
+        "0de691c83507d67a"
+      ],
+      "message": "parallel traces 23.9 mil apart over 44 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "EXP_A_SCL",
+        "UART_TX_CPU"
+      ],
+      "layer": 1,
+      "primitives": [
+        "bd408c73e0887a72",
+        "2d262e9e46ca601a"
+      ],
+      "message": "parallel traces 24.7 mil apart over 63 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "EXP_A_SCL",
+        "UART_TX_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "42349d042474d850",
+        "ee438a8c4c75fc4b"
+      ],
+      "message": "parallel traces 26.1 mil apart over 52 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "EXP_A_SDA",
+        "UART_FAULT_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "7ff70cb236b3305d",
+        "0939670bc9f17080"
+      ],
+      "message": "parallel traces 24.6 mil apart over 35 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "EXP_B_SCL",
+        "V3V3"
+      ],
+      "layer": 1,
+      "primitives": [
+        "6ee95c30b8b6afd3",
+        "991fb7a3d98f4c96"
+      ],
+      "message": "parallel traces 25.6 mil apart over 24 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "UART_FAULT_CPU",
+        "UART_RX_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "3860e8e510b3a5c1",
+        "a978876f039962e5"
+      ],
+      "message": "parallel traces 15.9 mil apart over 27 mil (< 27.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "UART_FAULT_CPU",
+        "UART_RX_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "10ed7aec7b7104a1",
+        "f6b39fc63915b292"
+      ],
+      "message": "parallel traces 16.5 mil apart over 140 mil (< 27.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "IMU_SDA",
+        "UART_RX_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "10ed7aec7b7104a1",
+        "ba6ba37f82f95952"
+      ],
+      "message": "parallel traces 15.0 mil apart over 50 mil (< 28.7 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "UART_FAULT_CPU",
+        "UART_RX_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "6e3d610649eadb3e",
+        "305d1a6ed0d8b045"
+      ],
+      "message": "parallel traces 15.9 mil apart over 38 mil (< 27.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "IMU_SDA",
+        "UART_RX_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "6e3d610649eadb3e",
+        "8773acc71d1238e8"
+      ],
+      "message": "parallel traces 19.5 mil apart over 28 mil (< 28.7 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "IMU_SDA",
+        "UART_RX_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "893b49fdbba7c6ca",
+        "90ef3dcc42c880a2"
+      ],
+      "message": "parallel traces 15.0 mil apart over 150 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "IMU_SDA",
+        "UART_RX_CPU"
+      ],
+      "layer": 2,
+      "primitives": [
+        "aae1bc068cf221b5",
+        "2b233c6556a6ca7e"
+      ],
+      "message": "parallel traces 17.5 mil apart over 65 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "UART_FAULT_CPU",
+        "V3V3"
+      ],
+      "layer": 1,
+      "primitives": [
+        "32c206dc750c0adb",
+        "18149808af6473d4"
+      ],
+      "message": "parallel traces 26.5 mil apart over 58 mil (< 29.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "UART_5V",
+        "UART_FAULT_N"
+      ],
+      "layer": 2,
+      "primitives": [
+        "42bc61843c4ece75",
+        "9d2d172e7e7de2a4"
+      ],
+      "message": "parallel traces 22.6 mil apart over 57 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "POWER_FAULT_N",
+        "V3V3"
+      ],
+      "layer": 1,
+      "primitives": [
+        "00cc8be15ce72d8a",
+        "a8cf5a7beee822d6"
+      ],
+      "message": "parallel traces 20.9 mil apart over 40 mil (< 29.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "POWER_FAULT_N",
+        "V3V3"
+      ],
+      "layer": 1,
+      "primitives": [
+        "56f9af71e5006291",
+        "93eda26b43a5608d"
+      ],
+      "message": "parallel traces 29.2 mil apart over 34 mil (< 29.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "IMU_SDA",
+        "V3V3"
+      ],
+      "layer": 1,
+      "primitives": [
+        "23aa3fe75d9724d4",
+        "e844543490a95e47"
+      ],
+      "message": "parallel traces 17.8 mil apart over 28 mil (< 29.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "parallel-coupling",
+      "level": "WARN",
+      "nets": [
+        "IMU_SDA",
+        "V3V3"
+      ],
+      "layer": 1,
+      "primitives": [
+        "34426c51a0a54eb6",
+        "78d1ea21c921d431"
+      ],
+      "message": "parallel traces 16.1 mil apart over 50 mil (< 29.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "C2",
+      "primitives": [
+        "41dad10fc0573f00"
+      ],
+      "message": "via sits ON pad C2.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1124,
+        "y": 1493
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "B_TX",
+      "designator": "R17",
+      "primitives": [
+        "7684578cc80c8599"
+      ],
+      "message": "via sits ON pad R17.1 (net B_TX) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1242,
+        "y": 931
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "UART_FAULT_N",
+      "designator": "R24",
+      "primitives": [
+        "411cb07973c19e3b"
+      ],
+      "message": "via sits ON pad R24.1 (net UART_FAULT_N) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1280,
+        "y": 1602
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "UART_TX",
+      "designator": "R17",
+      "primitives": [
+        "aa0b5b047d5135af"
+      ],
+      "message": "via sits ON pad R17.2 (net UART_TX) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1240,
+        "y": 1038
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "POWER_FAULT_N",
+      "designator": "U2",
+      "primitives": [
+        "c72b109399bf787b"
+      ],
+      "message": "via sits ON pad U2.4 (net POWER_FAULT_N) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 628,
+        "y": 1307
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "C4",
+      "primitives": [
+        "02d22913c0d27e52"
+      ],
+      "message": "via sits ON pad C4.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 673,
+        "y": 567
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "C8",
+      "primitives": [
+        "c411698db22a355c"
+      ],
+      "message": "via sits ON pad C8.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 780,
+        "y": 1996
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "C17",
+      "primitives": [
+        "92653a971a93cd80"
+      ],
+      "message": "via sits ON pad C17.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1209,
+        "y": 1308
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "C19",
+      "primitives": [
+        "0127c4a81cf3bfa7"
+      ],
+      "message": "via sits ON pad C19.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1221,
+        "y": 2008
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "Q1",
+      "primitives": [
+        "16a78540b0db350f"
+      ],
+      "message": "via sits ON pad Q1.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 742,
+        "y": 973
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "Q2",
+      "primitives": [
+        "84836ab2fcfa3110"
+      ],
+      "message": "via sits ON pad Q2.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 742,
+        "y": 1855
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "R4",
+      "primitives": [
+        "c2da9aee1b72217c"
+      ],
+      "message": "via sits ON pad R4.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 739,
+        "y": 1890
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "R9",
+      "primitives": [
+        "bffd3a5034c08841"
+      ],
+      "message": "via sits ON pad R9.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 815,
+        "y": 1848
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "U5",
+      "primitives": [
+        "d128330ee761783b"
+      ],
+      "message": "via sits ON pad U5.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1177,
+        "y": 1811
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "U9",
+      "primitives": [
+        "3eec1fa4ce0d647d"
+      ],
+      "message": "via sits ON pad U9.4 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1289,
+        "y": 1418
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "U10",
+      "primitives": [
+        "c6722a2065419bb1"
+      ],
+      "message": "via sits ON pad U10.4 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1168,
+        "y": 1048
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "R20",
+      "primitives": [
+        "b592c36b9abf66c1"
+      ],
+      "message": "via sits ON pad R20.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1128,
+        "y": 2193
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "U1",
+      "primitives": [
+        "e84ec5d86d3b3d4e"
+      ],
+      "message": "via sits ON pad U1.6 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 975,
+        "y": 1396
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "U1",
+      "primitives": [
+        "4651ce675524dc1e"
+      ],
+      "message": "via sits ON pad U1.7 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 970,
+        "y": 1435
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "C18",
+      "primitives": [
+        "e42e2dfad1d252b3"
+      ],
+      "message": "via sits ON pad C18.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1072,
+        "y": 915
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "C10",
+      "primitives": [
+        "8b731cb2c0e5bd54"
+      ],
+      "message": "via sits ON pad C10.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1115,
+        "y": 754
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "R19",
+      "primitives": [
+        "29508c3cfa961786"
+      ],
+      "message": "via sits ON pad R19.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1205,
+        "y": 889
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "GND",
+      "designator": "R3",
+      "primitives": [
+        "14e67b5186a5b675"
+      ],
+      "message": "via sits ON pad R3.2 (net GND) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 716,
+        "y": 1164
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "V3V3",
+      "designator": "R11",
+      "primitives": [
+        "08c8402278db9630"
+      ],
+      "message": "via sits ON pad R11.2 (net V3V3) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 968,
+        "y": 1812
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "V3V3",
+      "designator": "U2",
+      "primitives": [
+        "fa406021bd297059"
+      ],
+      "message": "via sits ON pad U2.3 (net V3V3) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 736,
+        "y": 1308
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "V3V3",
+      "designator": "U6",
+      "primitives": [
+        "12ae10b286c3c195"
+      ],
+      "message": "via sits ON pad U6.1 (net V3V3) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 636,
+        "y": 1496
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "V3V3",
+      "designator": "R21",
+      "primitives": [
+        "466ba959c43c9cef"
+      ],
+      "message": "via sits ON pad R21.2 (net V3V3) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1016,
+        "y": 1108
+      }
+    },
+    {
+      "type": "via-in-pad",
+      "level": "WARN",
+      "net": "V3V3",
+      "designator": "U5",
+      "primitives": [
+        "fdcb11bc47657476"
+      ],
+      "message": "via sits ON pad U5.3 (net V3V3) — solder wicks down the barrel; offset the via and enter with a short stub (dog-bone) [规范 §2.3 禁止过孔打在焊盘上 — pcb-design-rules.md]",
+      "at": {
+        "x": 1176,
+        "y": 1776
+      }
+    },
+    {
+      "type": "fiducial-missing",
+      "level": "INFO",
+      "message": "board has 178 top-layer pads (SMT-scale) but only 0 fiducial(s) (FID*/MARK*) — SMT wants ≥3 non-collinear 1mm marks (JLC panel rails add their own; local marks needed for fine-pitch) [规范 §9 Mark点设计 — pcb-design-rules.md]"
+    },
+    {
+      "type": "connector-plug-clearance",
+      "level": "WARN",
+      "designator": "J1",
+      "primitives": [
+        "b398fdd965e46560",
+        "3c77c0f562921b62"
+      ],
+      "message": "J1 ↔ J6 center distance 21.96mm (865mil) < 34.32mm required by their plug envelopes (J1 10.28mm[fallback], J6 58.37mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+      "at": {
+        "x": 388.19,
+        "y": 958.07
+      }
+    },
+    {
+      "type": "connector-plug-clearance",
+      "level": "WARN",
+      "designator": "J2",
+      "primitives": [
+        "dd41834f240e9bba",
+        "3c77c0f562921b62"
+      ],
+      "message": "J2 ↔ J6 center distance 7.59mm (299mil) < 36.31mm required by their plug envelopes (J2 14.25mm[fallback], J6 58.37mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+      "at": {
+        "x": 388.48,
+        "y": 1332.09
+      }
+    },
+    {
+      "type": "connector-plug-clearance",
+      "level": "WARN",
+      "designator": "J3",
+      "primitives": [
+        "6fd9d2372b6655c8",
+        "3c77c0f562921b62"
+      ],
+      "message": "J3 ↔ J6 center distance 15.25mm (600mil) < 36.31mm required by their plug envelopes (J3 14.25mm[fallback], J6 58.37mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+      "at": {
+        "x": 388.48,
+        "y": 1627.36
+      }
+    },
+    {
+      "type": "connector-plug-clearance",
+      "level": "WARN",
+      "designator": "J4",
+      "primitives": [
+        "fe1dffccbe5dd483",
+        "b9ddf0edbc6bf3a0"
+      ],
+      "message": "J4 ↔ J7 center distance 16.49mm (649mil) < 39.64mm required by their plug envelopes (J4 20.90mm[fallback], J7 58.37mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+      "at": {
+        "x": 1581.65,
+        "y": 1075.82
+      }
+    },
+    {
+      "type": "connector-plug-clearance",
+      "level": "WARN",
+      "designator": "J5",
+      "primitives": [
+        "c503591469ae9c48",
+        "b9ddf0edbc6bf3a0"
+      ],
+      "message": "J5 ↔ J7 center distance 11.77mm (463mil) < 37.51mm required by their plug envelopes (J5 16.65mm[fallback], J7 58.37mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+      "at": {
+        "x": 1580.39,
+        "y": 1544.77
+      }
+    },
+    {
+      "type": "width-under-spec",
+      "level": "WARN",
+      "net": "GND",
+      "primitives": [
+        "7b6a43384193ee0c"
+      ],
+      "widths": [
+        5.1,
+        19.69
+      ],
+      "message": "power net GND: 209 track(s) below the gnd spec width 19.7 mil (thinnest 5.1 mil) — widen for current capacity (route-short sizes by role; pour it instead, or --width-power to override) [规范 §1.2 推荐线宽 — pcb-design-rules.md]",
+      "at": {
+        "x": 1128.95,
+        "y": 2168.45
+      }
+    }
+  ],
+  "limitations": [
+    "66 pad(s) have captured source shapes unsupported by exact pad-contact inspection"
+  ],
+  "incomplete": true,
+  "coverage": {
+    "complete": false,
+    "componentsInventoryKnown": true,
+    "padsInventoryKnown": true,
+    "componentCount": 64,
+    "totalPads": 251,
+    "knownGeometryPads": 185,
+    "unsupportedGeometryPads": 66,
+    "unknownGeometryPads": 0,
+    "legacyGeometryPads": 0,
+    "unverifiedPads": [
+      {
+        "componentPrimitiveId": "fe1dffccbe5dd483",
+        "designator": "J4",
+        "primitiveId": "fe1dffccbe5dd483e10",
+        "padNumber": "1",
+        "status": "unsupported",
+        "reason": "pad J4.1 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "fe1dffccbe5dd483",
+        "designator": "J4",
+        "primitiveId": "fe1dffccbe5dd483e11",
+        "padNumber": "2",
+        "status": "unsupported",
+        "reason": "pad J4.2 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "fe1dffccbe5dd483",
+        "designator": "J4",
+        "primitiveId": "fe1dffccbe5dd483e12",
+        "padNumber": "3",
+        "status": "unsupported",
+        "reason": "pad J4.3 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "fe1dffccbe5dd483",
+        "designator": "J4",
+        "primitiveId": "fe1dffccbe5dd483e13",
+        "padNumber": "4",
+        "status": "unsupported",
+        "reason": "pad J4.4 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "fe1dffccbe5dd483",
+        "designator": "J4",
+        "primitiveId": "fe1dffccbe5dd483e14",
+        "padNumber": "5",
+        "status": "unsupported",
+        "reason": "pad J4.5 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "fe1dffccbe5dd483",
+        "designator": "J4",
+        "primitiveId": "fe1dffccbe5dd483e15",
+        "padNumber": "6",
+        "status": "unsupported",
+        "reason": "pad J4.6 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "fe1dffccbe5dd483",
+        "designator": "J4",
+        "primitiveId": "fe1dffccbe5dd483e16",
+        "padNumber": "7",
+        "status": "unsupported",
+        "reason": "pad J4.7 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "fe1dffccbe5dd483",
+        "designator": "J4",
+        "primitiveId": "fe1dffccbe5dd483e17",
+        "padNumber": "8",
+        "status": "unsupported",
+        "reason": "pad J4.8 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "c503591469ae9c48",
+        "designator": "J5",
+        "primitiveId": "c503591469ae9c48e35",
+        "padNumber": "2",
+        "status": "unsupported",
+        "reason": "pad J5.2 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "c503591469ae9c48",
+        "designator": "J5",
+        "primitiveId": "c503591469ae9c48e36",
+        "padNumber": "3",
+        "status": "unsupported",
+        "reason": "pad J5.3 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "c503591469ae9c48",
+        "designator": "J5",
+        "primitiveId": "c503591469ae9c48e37",
+        "padNumber": "4",
+        "status": "unsupported",
+        "reason": "pad J5.4 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "c503591469ae9c48",
+        "designator": "J5",
+        "primitiveId": "c503591469ae9c48e38",
+        "padNumber": "5",
+        "status": "unsupported",
+        "reason": "pad J5.5 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "c503591469ae9c48",
+        "designator": "J5",
+        "primitiveId": "c503591469ae9c48e39",
+        "padNumber": "6",
+        "status": "unsupported",
+        "reason": "pad J5.6 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b398fdd965e46560",
+        "designator": "J1",
+        "primitiveId": "b398fdd965e46560e44",
+        "padNumber": "2",
+        "status": "unsupported",
+        "reason": "pad J1.2 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b398fdd965e46560",
+        "designator": "J1",
+        "primitiveId": "b398fdd965e46560e45",
+        "padNumber": "3",
+        "status": "unsupported",
+        "reason": "pad J1.3 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "dd41834f240e9bba",
+        "designator": "J2",
+        "primitiveId": "dd41834f240e9bbae30",
+        "padNumber": "2",
+        "status": "unsupported",
+        "reason": "pad J2.2 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "dd41834f240e9bba",
+        "designator": "J2",
+        "primitiveId": "dd41834f240e9bbae31",
+        "padNumber": "3",
+        "status": "unsupported",
+        "reason": "pad J2.3 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "dd41834f240e9bba",
+        "designator": "J2",
+        "primitiveId": "dd41834f240e9bbae32",
+        "padNumber": "4",
+        "status": "unsupported",
+        "reason": "pad J2.4 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "dd41834f240e9bba",
+        "designator": "J2",
+        "primitiveId": "dd41834f240e9bbae33",
+        "padNumber": "5",
+        "status": "unsupported",
+        "reason": "pad J2.5 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "6fd9d2372b6655c8",
+        "designator": "J3",
+        "primitiveId": "6fd9d2372b6655c8e30",
+        "padNumber": "2",
+        "status": "unsupported",
+        "reason": "pad J3.2 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "6fd9d2372b6655c8",
+        "designator": "J3",
+        "primitiveId": "6fd9d2372b6655c8e31",
+        "padNumber": "3",
+        "status": "unsupported",
+        "reason": "pad J3.3 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "6fd9d2372b6655c8",
+        "designator": "J3",
+        "primitiveId": "6fd9d2372b6655c8e32",
+        "padNumber": "4",
+        "status": "unsupported",
+        "reason": "pad J3.4 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "6fd9d2372b6655c8",
+        "designator": "J3",
+        "primitiveId": "6fd9d2372b6655c8e33",
+        "padNumber": "5",
+        "status": "unsupported",
+        "reason": "pad J3.5 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "4a720f7d8b24e6b5",
+        "designator": "JP1",
+        "primitiveId": "4a720f7d8b24e6b5e11",
+        "padNumber": "2",
+        "status": "unsupported",
+        "reason": "pad JP1.2 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e31",
+        "padNumber": "2",
+        "status": "unsupported",
+        "reason": "pad J6.2 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e32",
+        "padNumber": "3",
+        "status": "unsupported",
+        "reason": "pad J6.3 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e33",
+        "padNumber": "4",
+        "status": "unsupported",
+        "reason": "pad J6.4 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e34",
+        "padNumber": "5",
+        "status": "unsupported",
+        "reason": "pad J6.5 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e35",
+        "padNumber": "6",
+        "status": "unsupported",
+        "reason": "pad J6.6 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e36",
+        "padNumber": "7",
+        "status": "unsupported",
+        "reason": "pad J6.7 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e37",
+        "padNumber": "8",
+        "status": "unsupported",
+        "reason": "pad J6.8 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e38",
+        "padNumber": "9",
+        "status": "unsupported",
+        "reason": "pad J6.9 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e39",
+        "padNumber": "10",
+        "status": "unsupported",
+        "reason": "pad J6.10 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e40",
+        "padNumber": "11",
+        "status": "unsupported",
+        "reason": "pad J6.11 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e41",
+        "padNumber": "12",
+        "status": "unsupported",
+        "reason": "pad J6.12 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e42",
+        "padNumber": "13",
+        "status": "unsupported",
+        "reason": "pad J6.13 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e43",
+        "padNumber": "14",
+        "status": "unsupported",
+        "reason": "pad J6.14 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e44",
+        "padNumber": "15",
+        "status": "unsupported",
+        "reason": "pad J6.15 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e45",
+        "padNumber": "16",
+        "status": "unsupported",
+        "reason": "pad J6.16 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e46",
+        "padNumber": "17",
+        "status": "unsupported",
+        "reason": "pad J6.17 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e47",
+        "padNumber": "18",
+        "status": "unsupported",
+        "reason": "pad J6.18 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e48",
+        "padNumber": "19",
+        "status": "unsupported",
+        "reason": "pad J6.19 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e49",
+        "padNumber": "20",
+        "status": "unsupported",
+        "reason": "pad J6.20 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e50",
+        "padNumber": "21",
+        "status": "unsupported",
+        "reason": "pad J6.21 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "3c77c0f562921b62",
+        "designator": "J6",
+        "primitiveId": "3c77c0f562921b62e51",
+        "padNumber": "22",
+        "status": "unsupported",
+        "reason": "pad J6.22 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e31",
+        "padNumber": "2",
+        "status": "unsupported",
+        "reason": "pad J7.2 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e32",
+        "padNumber": "3",
+        "status": "unsupported",
+        "reason": "pad J7.3 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e33",
+        "padNumber": "4",
+        "status": "unsupported",
+        "reason": "pad J7.4 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e34",
+        "padNumber": "5",
+        "status": "unsupported",
+        "reason": "pad J7.5 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e35",
+        "padNumber": "6",
+        "status": "unsupported",
+        "reason": "pad J7.6 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e36",
+        "padNumber": "7",
+        "status": "unsupported",
+        "reason": "pad J7.7 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e37",
+        "padNumber": "8",
+        "status": "unsupported",
+        "reason": "pad J7.8 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e38",
+        "padNumber": "9",
+        "status": "unsupported",
+        "reason": "pad J7.9 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e39",
+        "padNumber": "10",
+        "status": "unsupported",
+        "reason": "pad J7.10 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e40",
+        "padNumber": "11",
+        "status": "unsupported",
+        "reason": "pad J7.11 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e41",
+        "padNumber": "12",
+        "status": "unsupported",
+        "reason": "pad J7.12 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e42",
+        "padNumber": "13",
+        "status": "unsupported",
+        "reason": "pad J7.13 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e43",
+        "padNumber": "14",
+        "status": "unsupported",
+        "reason": "pad J7.14 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e44",
+        "padNumber": "15",
+        "status": "unsupported",
+        "reason": "pad J7.15 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e45",
+        "padNumber": "16",
+        "status": "unsupported",
+        "reason": "pad J7.16 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e46",
+        "padNumber": "17",
+        "status": "unsupported",
+        "reason": "pad J7.17 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e47",
+        "padNumber": "18",
+        "status": "unsupported",
+        "reason": "pad J7.18 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e48",
+        "padNumber": "19",
+        "status": "unsupported",
+        "reason": "pad J7.19 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e49",
+        "padNumber": "20",
+        "status": "unsupported",
+        "reason": "pad J7.20 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e50",
+        "padNumber": "21",
+        "status": "unsupported",
+        "reason": "pad J7.21 exact clearance for ELLIPSE is unsupported"
+      },
+      {
+        "componentPrimitiveId": "b9ddf0edbc6bf3a0",
+        "designator": "J7",
+        "primitiveId": "b9ddf0edbc6bf3a0e51",
+        "padNumber": "22",
+        "status": "unsupported",
+        "reason": "pad J7.22 exact clearance for ELLIPSE is unsupported"
+      }
+    ],
+    "limitations": [
+      "66 pad(s) have captured source shapes unsupported by exact pad-contact inspection"
+    ]
+  }
+}

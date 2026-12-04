@@ -78,6 +78,30 @@ static bool parseChannels(JsonVariantConst a,ChannelConfig *next,String &error){
  }
  return true;
 }
+static bool parseChannelUpdate(JsonVariantConst update,int channel,ChannelConfig *next,String &error){
+ if(update["name"].isNull()&&update["mode"].isNull()&&update["type"].isNull()&&update["options"].isNull()){
+  error="Provide name, mode, type or options";
+  return false;
+ }
+ JsonDocument proposed;
+ encodeChannels(proposed.to<JsonObject>());
+ for(JsonObject row:proposed["channels"].as<JsonArray>()){
+  if(row["channel"].as<int>()!=channel)continue;
+  if(!update["name"].isNull())row["name"].set(update["name"]);
+  if(!update["mode"].isNull()){
+   row["mode"].set(update["mode"]);
+   row.remove("enabled");
+  }
+  if(!update["type"].isNull()&&update["type"]!=row["type"].as<const char*>()){
+   row["type"].set(update["type"]);
+   row.remove("options");
+  }
+  if(!update["options"].isNull())row["options"].set(update["options"]);
+  break;
+ }
+ return parseChannels(proposed.as<JsonVariantConst>(),next,error);
+}
+
 // Split only explicitly retired types. Unknown or corrupt input rows still fail validation.
 static void retireUnsupportedChannels(JsonDocument &stored){
  JsonDocument retired;if(deserializeJson(retired,retiredChannels))retired.to<JsonArray>();
@@ -91,5 +115,6 @@ static void channelCapabilities(JsonObject out){
  out["schema_version"]=1;out["max_channels"]=MAX_CHANNELS;out["mux_ports"]=8;out["adc_gpio"]=nullptr;out["port_state_model"]="per_port_v1";out["presence_source"]="saved_installation_config";out["electrical_presence_detection"]=false;
  out["physical_inputs_enabled"]=sensorEnabled;out["physical_outputs_enabled"]=false;out["physical_outputs_supported"]=false;out["retired_channel_count"]=retiredChannelCount;
  JsonArray types=out["types"].to<JsonArray>();for(auto k:{DeviceKind::PRESSURE,DeviceKind::SWITCH,DeviceKind::TEMPERATURE,DeviceKind::WETNESS}){JsonObject t=types.add<JsonObject>();t["type"]=kindName(k);t["direction"]="input";t["unit"]=unitName(k);t["model"]=k==DeviceKind::PRESSURE?"fsr_adc":k==DeviceKind::TEMPERATURE?"ntc_10k_3435":k==DeviceKind::WETNESS?"conductive_pad":"dry_contact";JsonArray d=t["drivers"].to<JsonArray>();d.add("simulation");if(k==DeviceKind::PRESSURE)d.add("mux_adc");}
+ out["port_type_update"]=true;
  out["direct_adc_gpio"]=nullptr;out["switch_gpio"]=nullptr;out["expansion"]="ADS1115 pressure ports via two banks. Other channel types are simulation only.";
 }

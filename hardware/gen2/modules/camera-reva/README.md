@@ -2,9 +2,9 @@
 
 摄像头模块由 **Arducam Mega 3MP B0400** 和一块供电、信号适配板组成。首轮按拍照和低帧率 JPEG 取图设计。核心 J8 用 **JST PA 7P** 连到适配板 J1，一条线带独立 SPI、限流 5V 与使能。适配板 J2 用 XH 6P 短线接带壳的摄像头模组。B0400 最高 2048 × 1536，采用固定对焦，适用物距为 0.6 m 至无穷远。[摄像头规格](https://docs.arducam.com/Arduino-SPI-camera/MEGA-SPI/MEGA-SPI-Camera/) · [接口定义](PORT.json)
 
-适配板为 **38 × 30 mm 双层板**，有四个 Ø2.2 mm 安装孔和双面地铜。打样版修正了两处位号压焊盘及两处局部走线。保存重开后，原生 PCB DRC 为 0 项。制造审查还有 6 项平行线间距提示和 1 项局部地线宽度提示，首件量测 3.3V 压降与 SPI 波形。打样原生工程 · 原理图 · 打样 PCB 预览 · Gerber 和钻孔
+适配板为 **38 × 30 mm 双层板**，有四个 Ø2.2 mm 安装孔和双面地铜。打样版修正了两处位号压焊盘及两处局部走线。保存重开后，原生 PCB DRC 为 0 项。制造审查还有 6 项平行线间距提示和 1 项局部地线宽度提示，首件量测 3.3V 压降与 SPI 波形。[打样原生工程](二代摄像头模块_RevA_打样设计.epro2) · [原理图](Camera_SPI_Adapter.png) · [打样 PCB 预览](Camera_Adapter_PCB_Prototype.png) · [Gerber 和钻孔](https://github.com/SunRichardSKT/ai-doll-gen2/releases)
 
-整机维护使用九板模块工程，摄像头板组名为 `二代_摄像头_RevA`。
+整机维护使用[九板模块工程](../二代模块工程_RevB_九板_统一接口.epro2)，摄像头板组名为 `二代_摄像头_RevA`。
 
 | PA 7P 脚 | 定义 | 核心信号与方向 |
 | --- | --- | --- |

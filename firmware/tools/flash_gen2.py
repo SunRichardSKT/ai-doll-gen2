@@ -1,4 +1,4 @@
-"""Build, validate and flash the AI Doll Gen2 v0.1.0 USB bundle."""
+"""Build, validate and flash an AI Doll Gen2 USB bundle."""
 
 import argparse
 from datetime import datetime, timezone
@@ -16,7 +16,8 @@ import zipfile
 
 
 TARGET = {"target": "ai-doll-gen2-reva", "chip": "esp32s3", "flashSize": "16MB",
-          "flashMode": "dio", "flashFrequency": "80m", "firmware": "doll-lab-0.1.0"}
+          "flashMode": "dio", "flashFrequency": "80m"}
+VERSION_MARKER = re.compile(rb"doll-lab-[0-9]+\.[0-9]+\.[0-9]+\x00")
 IMAGES = {
     "bootloader.bin": (0, 0x8000),
     "partitions.bin": (0x8000, 0x9000),
@@ -46,14 +47,20 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def validate_image(name, data):
+def application_version(data):
+    versions = set(VERSION_MARKER.findall(data))
+    if len(versions) != 1 or b"ai-doll-esp32s3\0" not in data:
+        raise ValueError("The application is missing a unique Gen2 version")
+    return versions.pop()[:-1].decode("ascii")
+
+
+def validate_image(name, data, firmware):
     if name in ("bootloader.bin", "firmware.bin"):
         if (len(data) < 24 or data[0] != 0xE9 or data[2:4] != b"\x02\x4f" or
                 int.from_bytes(data[12:14], "little") != 9):
             raise ValueError(f"{name} is not an ESP32-S3 / 16MB / DIO / 80MHz image")
-        if name == "firmware.bin" and any(marker + b"\0" not in data for marker in
-                                          (b"ai-doll-esp32s3", TARGET["firmware"].encode())):
-            raise ValueError("The application target or version does not match")
+        if name == "firmware.bin" and application_version(data) != firmware:
+            raise ValueError("The application version does not match the manifest")
     elif name == "partitions.bin":
         position = 32 * len(PARTITIONS)
         if len(data) != 0xC00 or data[position:position + 2] != b"\xeb\xeb" or (
@@ -64,7 +71,7 @@ def validate_image(name, data):
             magic, kind, subtype, address, length, label, flags = struct.unpack_from("<HBBII16sI", data, 32 * index)
             if (magic != 0x50AA or flags or
                     (kind, subtype, address, length, label.rstrip(b"\0")) != expected):
-                raise ValueError("Partition map differs from Gen2 v0.1.0")
+                raise ValueError("Partition map differs from Gen2")
     elif len(data) != 0x2000:
         raise ValueError("boot_app0.bin must fill the 8 KiB OTA selection partition")
 
@@ -79,7 +86,8 @@ def validate_bundle(path):
             raise ValueError("Manifest exceeds 16 KiB")
         manifest = json.loads(archive.read(MANIFEST))
         if not isinstance(manifest, dict) or any(manifest.get(key) != value for key, value in TARGET.items()):
-            raise ValueError("Manifest does not target Gen2 v0.1.0")
+            raise ValueError("Manifest does not target Gen2")
+        firmware = manifest.get("firmware")
         rows = manifest.get("images")
         if not isinstance(rows, list) or len(rows) != len(IMAGES) or any(
             not isinstance(row, dict) or not isinstance(row.get("file"), str) for row in rows
@@ -95,15 +103,16 @@ def validate_bundle(path):
             data = archive.read(name)
             if sha256(data) != row.get("sha256"):
                 raise ValueError(f"SHA-256 mismatch: {name}")
-            validate_image(name, data)
+            validate_image(name, data, firmware)
             result[name] = data
-    return result
+    return firmware, result
 
 
 def build_bundle(build, boot_app0, output):
     paths = {name: boot_app0 if name == "boot_app0.bin" else build / name for name in IMAGES}
     images = {name: path.read_bytes() for name, path in paths.items()}
-    manifest = {**TARGET, "images": [
+    firmware = application_version(images["firmware.bin"])
+    manifest = {**TARGET, "firmware": firmware, "images": [
         {"file": name, "offset": hex(IMAGES[name][0]), "bytes": len(data), "sha256": sha256(data)}
         for name, data in images.items()
     ]}
@@ -118,7 +127,7 @@ def build_bundle(build, boot_app0, output):
             archive.write(script.with_name(REQUIREMENTS), REQUIREMENTS)
             for target, source in LICENSES.items():
                 archive.write(script.parents[1] / source, target)
-            archive.writestr("README.txt", "AI Doll Gen2 v0.1.0\n"
+            archive.writestr("README.txt", f"AI Doll Gen2 {firmware}\n"
                              "python -m pip install -r requirements-flash.txt\n"
                              "python flash_gen2.py check <bundle.zip>\n"
                              "python flash_gen2.py write <bundle.zip> --port <ESP32-S3 native USB port>\n"
@@ -193,7 +202,7 @@ def same_unit(port, first):
     )
 
 
-def read_status(port, first, timeout, flash_id=None, device_id=None):
+def read_status(port, first, timeout, firmware, flash_id=None, device_id=None):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         try:
@@ -201,7 +210,7 @@ def read_status(port, first, timeout, flash_id=None, device_id=None):
                 state = serial_request(port, {"cmd": "status"}, min(2, max(0, deadline - time.monotonic())))
                 hardware = state.get("hardware") or {}
                 if (state.get("firmware"), hardware.get("chip"), hardware.get("target")) != (
-                    TARGET["firmware"], TARGET["chip"], TARGET["target"]
+                    firmware, TARGET["chip"], TARGET["target"]
                 ):
                     raise ValueError("USB application reports a different target or version")
                 if not flash_id or (state.get("flash_id") == flash_id and state.get("device_id") == device_id):
@@ -213,7 +222,7 @@ def read_status(port, first, timeout, flash_id=None, device_id=None):
 
 
 def write_bundle(path, port, timeout):
-    images = validate_bundle(path)
+    firmware, images = validate_bundle(path)
     first = native_port(port)
     if not first:
         raise ValueError("Choose the DevKitC-1 native ESP32-S3 USB serial port (303a:1001)")
@@ -231,7 +240,7 @@ def write_bundle(path, port, timeout):
                          "--flash_size", "16MB", *pairs)
         if output.count("Hash of data verified.") != len(IMAGES):
             raise RuntimeError("The writer did not confirm all four image hashes")
-    read_status(port, first, timeout)
+    read_status(port, first, timeout, firmware)
     suffix = uuid.uuid4().hex[:20]
     flash_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-") + suffix
     device_id = "AI-Doll-" + suffix
@@ -245,7 +254,7 @@ def write_bundle(path, port, timeout):
         reply = None
     if reply is not None and (reply.get("ok") is not True or reply.get("device_id") != device_id):
         raise RuntimeError("The firmware did not confirm the new identity")
-    state = read_status(port, first, timeout, flash_id, device_id)
+    state = read_status(port, first, timeout, firmware, flash_id, device_id)
     if state.get("configuration_hotspot") != device_id:
         raise RuntimeError("Provisioned hotspot name did not match the device identity")
     print(json.dumps({"device_id": device_id, "flash_id": flash_id, "port": port,
@@ -270,8 +279,8 @@ def main():
         if args.action == "pack":
             build_bundle(args.build_dir, args.boot_app0, args.output)
         elif args.action == "check":
-            images = validate_bundle(args.bundle)
-            print(f"Checked {TARGET['target']} / {TARGET['firmware']}: {len(images)} images, no USB access")
+            firmware, images = validate_bundle(args.bundle)
+            print(f"Checked {TARGET['target']} / {firmware}: {len(images)} images, no USB access")
         else:
             write_bundle(args.bundle, args.port, args.timeout)
     except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, subprocess.TimeoutExpired) as error:

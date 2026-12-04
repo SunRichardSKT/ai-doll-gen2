@@ -14,20 +14,22 @@
       const file = document.getElementById('otaFile').files[0];
       const manifestFile = document.getElementById('otaManifest').files[0];
       if (!file || !manifestFile) throw Error('请同时选择 firmware.bin 和 FLASH_MANIFEST.json。');
-      if (file.size < 288 || file.size > 1310720 || manifestFile.size > 8192) throw Error('文件大小不适合本设备。');
+      if (file.size < 288 || manifestFile.size > 8192) throw Error('文件大小不适合本设备。');
       const manifest = JSON.parse(await manifestFile.text());
-      const matches = (manifest.images || []).filter(item => item.file === 'firmware.bin');
-      if (manifest.chip !== 'esp32s3' || manifest.target !== 'ai-doll-gen2-reva' || matches.length !== 1 ||
+      const matches = Array.isArray(manifest?.images) ? manifest.images.filter(item => item?.file === 'firmware.bin') : [];
+      if (manifest?.chip !== 'esp32s3' || manifest.target !== 'ai-doll-gen2-reva' || matches.length !== 1 ||
           matches[0].bytes !== file.size || !/^[a-f0-9]{64}$/.test(matches[0].sha256) ||
           !/^doll-lab-/.test(manifest.firmware || '')) throw Error('固件清单不匹配。');
+      const before = await api('/api/status');
+      if (!before.ota?.supported) throw Error('设备没有可用的升级分区。');
+      if (file.size > before.ota.capacity_bytes) throw Error('固件超过设备升级分区容量。');
       const data = new Uint8Array(await file.arrayBuffer());
-      if (data[0] !== 0xe9 || data[12] !== 5 || data[13] !== 0 ||
-          data[32] !== 0x32 || data[33] !== 0x54 || data[34] !== 0xcd || data[35] !== 0xab) throw Error('请选择 ESP32-C3 应用固件，不要选择合并烧录文件。');
+      if (data[0] !== 0xe9 || data[12] !== 9 || data[13] !== 0 ||
+          data[32] !== 0x32 || data[33] !== 0x54 || data[34] !== 0xcd || data[35] !== 0xab) throw Error('请选择交付包中的 ESP32-S3 应用固件 firmware.bin。');
       if (!window.confirm('安装 ' + manifest.firmware + '？升级期间暂停触摸采样并关闭震动输出，保留网络、通道和日志。请保持供电。')) {
         hint.textContent = '已取消，未写入设备。';
         return;
       }
-      const before = await api('/api/status');
       bar.hidden = false;
       bar.value = 0;
       hint.textContent = '正在上传并校验…';
@@ -60,7 +62,7 @@
       if (ticket && !committed) {
         try { await api('/api/ota', {action: 'abort', ticket}); } catch (_) { /* Commit reply may have been lost. */ }
       }
-      hint.textContent = error.message + ' 如上传中断，30 秒后自动取消；若提交响应丢失，请先刷新检查版本。';
+      hint.textContent = error.message + (ticket && !committed ? ' 如上传中断，30 秒后自动取消；若提交响应丢失，请先刷新检查版本。' : '');
     } finally {
       busy = false;
       button.disabled = false;

@@ -1,0 +1,9 @@
+{
+  "status": "offline-verified-from-saved-live-readback",
+  "capturedAt": "2026-11-16T21:49:06.265291Z",
+  "vias": 128,
+  "smdDrillIntersections": [],
+  "nativeArchive": "AI_Doll_Gen2_Core_RevA_DirectSolder_Repaired_20261117.epro2",
+  "copperObjectsVerified": 1071,
+  "note": "DFM via-in-pad includes annular copper proximity. This audit checks the physical drill circle against SMD copper; mask apertures and fabrication tolerances still require manufacturing review."
+}

@@ -1,0 +1,212 @@
+{
+  "project": "AI_Doll_Gen2_Modules_RevA",
+  "schematic": "b0f9d418f4680302",
+  "parts": 65,
+  "pins": 226,
+  "pages": [
+    {
+      "sheet": "BUS或EXT供电",
+      "uuid": "e20ca5f09b8237ae",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0,
+        "unknown": 0,
+        "total": 0
+      },
+      "nativeRules": {},
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 0,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 0
+      }
+    },
+    {
+      "sheet": "通道选择与地址",
+      "uuid": "c1debabe81f7977d",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0,
+        "unknown": 0,
+        "total": 0
+      },
+      "nativeRules": {},
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 0,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 0
+      }
+    },
+    {
+      "sheet": "CH0与CH1",
+      "uuid": "e067452ca4a1db79",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0,
+        "unknown": 0,
+        "total": 0
+      },
+      "nativeRules": {},
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 0,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 0
+      }
+    },
+    {
+      "sheet": "CH2与CH3",
+      "uuid": "0b7c286aee24ee4b",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0,
+        "unknown": 0,
+        "total": 0
+      },
+      "nativeRules": {},
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 0,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 0
+      }
+    },
+    {
+      "sheet": "CH4与CH5",
+      "uuid": "d584e79076ae47f4",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0,
+        "unknown": 0,
+        "total": 0
+      },
+      "nativeRules": {},
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 0,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 0
+      }
+    },
+    {
+      "sheet": "CH6与CH7",
+      "uuid": "df9e2c4b7376d4bb",
+      "native": {
+        "fatal": 0,
+        "error": 0,
+        "warn": 0,
+        "info": 0,
+        "unknown": 0,
+        "total": 0
+      },
+      "nativeRules": {},
+      "check": {
+        "floatingPins": 0,
+        "componentsWithFloating": 0,
+        "geomNetMismatches": 0,
+        "netMarkerMismatches": 0,
+        "multiNetWires": 0,
+        "wireCrossings": 0,
+        "wireOverPins": 0,
+        "zeroLengthWires": 0,
+        "danglingWires": 0,
+        "duplicateNetMarkers": 0,
+        "titleblockOverlaps": 0,
+        "outOfSheet": 0,
+        "markerOverlaps": 0,
+        "missingPartitions": 0,
+        "redundantNetMarkers": 0,
+        "foldedNetLabels": 0,
+        "reversedNetFlags": 0,
+        "polarityConventionOutliers": 0,
+        "total": 0
+      }
+    }
+  ]
+}

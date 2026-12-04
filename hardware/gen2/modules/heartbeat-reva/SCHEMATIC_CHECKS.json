@@ -1,0 +1,108 @@
+{
+  "status": "live-verified-schematic",
+  "revision": "RevA.1",
+  "components": 19,
+  "pinsChecked": 61,
+  "mismatches": [],
+  "pages": [
+    {
+      "documentUuid": "226c66925e317b79",
+      "capturedAt": "2026-11-17T12:50:42.8303971Z",
+      "saved": true,
+      "closed": true,
+      "reloaded": true,
+      "itemCheck": {
+        "passed": true,
+        "summary": {
+          "floatingPins": 0,
+          "componentsWithFloating": 0,
+          "geomNetMismatches": 0,
+          "netMarkerMismatches": 0,
+          "multiNetWires": 0,
+          "wireCrossings": 0,
+          "wireOverPins": 0,
+          "zeroLengthWires": 0,
+          "danglingWires": 0,
+          "duplicateNetMarkers": 0,
+          "titleblockOverlaps": 0,
+          "outOfSheet": 0,
+          "markerOverlaps": 0,
+          "missingPartitions": 0,
+          "redundantNetMarkers": 0,
+          "foldedNetLabels": 0,
+          "reversedNetFlags": 0,
+          "polarityConventionOutliers": 0,
+          "total": 0
+        },
+        "findings": []
+      },
+      "nativeDRC": {
+        "passed": true,
+        "nativePassed": true,
+        "strict": false,
+        "fatal": 0,
+        "summary": {
+          "fatal": 0,
+          "error": 0,
+          "warn": 0,
+          "info": 0,
+          "unknown": 0,
+          "total": 0
+        },
+        "violations": [],
+        "countsAvailable": true,
+        "detailsAvailable": true
+      }
+    },
+    {
+      "documentUuid": "57ca7826231e1adb",
+      "capturedAt": "2026-11-17T12:50:50.147674Z",
+      "saved": true,
+      "closed": true,
+      "reloaded": true,
+      "itemCheck": {
+        "passed": true,
+        "summary": {
+          "floatingPins": 0,
+          "componentsWithFloating": 0,
+          "geomNetMismatches": 0,
+          "netMarkerMismatches": 0,
+          "multiNetWires": 0,
+          "wireCrossings": 0,
+          "wireOverPins": 0,
+          "zeroLengthWires": 0,
+          "danglingWires": 0,
+          "duplicateNetMarkers": 0,
+          "titleblockOverlaps": 0,
+          "outOfSheet": 0,
+          "markerOverlaps": 0,
+          "missingPartitions": 0,
+          "redundantNetMarkers": 0,
+          "foldedNetLabels": 0,
+          "reversedNetFlags": 0,
+          "polarityConventionOutliers": 0,
+          "total": 0
+        },
+        "findings": []
+      },
+      "nativeDRC": {
+        "passed": true,
+        "nativePassed": true,
+        "strict": false,
+        "fatal": 0,
+        "summary": {
+          "fatal": 0,
+          "error": 0,
+          "warn": 0,
+          "info": 0,
+          "unknown": 0,
+          "total": 0
+        },
+        "violations": [],
+        "countsAvailable": true,
+        "detailsAvailable": true
+      }
+    }
+  ],
+  "hardwareTested": false
+}

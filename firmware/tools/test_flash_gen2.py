@@ -31,10 +31,15 @@ class FlashTest(unittest.TestCase):
                 port.assert_not_called()
 
     def test_actual_bundle(self):
-        self.assertEqual(set(flash.validate_bundle(bundle)), set(flash.IMAGES))
+        firmware, images = flash.validate_bundle(bundle)
+        self.assertEqual(firmware, flash.application_version(images["firmware.bin"]))
+        self.assertEqual(set(images), set(flash.IMAGES))
 
     def test_reject_wrong_manifest_target(self):
         self.malformed(lambda manifest, _: manifest.update(chip="esp32c3"))
+
+    def test_reject_wrong_manifest_version(self):
+        self.malformed(lambda manifest, _: manifest.update(firmware="doll-lab-99.0.0"))
 
     def test_reject_wrong_chip_inside_image(self):
         def change(manifest, entries):
@@ -69,13 +74,14 @@ class FlashTest(unittest.TestCase):
     def test_each_write_provisions_and_reads_a_new_identity(self):
         first = SimpleNamespace(serial_number="same", location="same")
         identities = []
+        firmware, _ = flash.validate_bundle(bundle)
 
         def usb(_, command, __):
             if command["cmd"] == "flash_identity":
                 identities.append((command["flash_id"], "AI-Doll-" + command["suffix"]))
                 raise TimeoutError("fixture lost reboot acknowledgement")
             flash_id, device_id = identities[-1] if identities else (None, None)
-            return {"firmware": flash.TARGET["firmware"], "hardware": {
+            return {"firmware": firmware, "hardware": {
                         "chip": flash.TARGET["chip"], "target": flash.TARGET["target"]},
                     "flash_id": flash_id, "device_id": device_id, "configuration_hotspot": device_id}
 

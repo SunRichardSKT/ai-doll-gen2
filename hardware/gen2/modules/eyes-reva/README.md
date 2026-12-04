@@ -4,7 +4,7 @@
 
 用一块 **Raspberry Pi Pico（RP2040）** 驱动两只 **Waveshare 1.28 英寸圆屏（SKU 19192，GC9A01）**。核心经 UART 发出表情、视线位置或亮度指令。眨眼、看向一侧、睡眠和唤醒等动画由模块本地绘制。单眼画面为 240 × 240 RGB565，两只眼独立片选，共用 SPI 时钟和数据线。[Waveshare 屏幕规格](https://www.waveshare.com/1.28inch-LCD-Module.htm) · [Raspberry Pi Pico 数据手册](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf)
 
-板组 `二代_动画眼睛_RevA` 已并入二代模块工程。PCB 为 68 × 62 mm 双层板，251 段走线、17 个过孔，双面 GND 铺铜。保存重开后，原生 PCB DRC 为 0 项。原理图无错误，两只同型号 Pico 排母有一项属性匹配提示。辅助制造检查仍有 22 项警告，主要为平行线间距、局部地线宽度和连接器装配估算。九板工程 · 原理图 · [顶层](二代_动画眼睛_RevA_已布线_顶层.png) · 底层 · 检查记录
+板组 `二代_动画眼睛_RevA` 已并入二代模块工程。PCB 为 68 × 62 mm 双层板，251 段走线、17 个过孔，双面 GND 铺铜。保存重开后，原生 PCB DRC 为 0 项。原理图无错误，两只同型号 Pico 排母有一项属性匹配提示。辅助制造检查仍有 22 项警告，主要为平行线间距、局部地线宽度和连接器装配估算。[RevB 九板工程](../二代模块工程_RevB_九板_统一接口.epro2) · [原理图](二代_动画眼睛_原理图.png) · [顶层](二代_动画眼睛_RevA_已布线_顶层.png) · [底层](二代_动画眼睛_RevA_已布线_底层.png) · [检查记录](PCB_ROUTING_CHECKS.json)
 
 ## 接口和电源
 

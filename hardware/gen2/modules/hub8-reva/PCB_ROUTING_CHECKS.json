@@ -1,0 +1,4838 @@
+{
+  "project": "AI_Doll_Gen2_Modules_RevA",
+  "pcb": "87d6b791490dcbf9",
+  "status": "routed-saved-reloaded",
+  "widthHeightMM": [
+    80,
+    70
+  ],
+  "components": 65,
+  "pads": 226,
+  "tracks": 828,
+  "vias": 71,
+  "groundPours": 2,
+  "mountingCutouts": 4,
+  "keepoutRegions": 8,
+  "nativeDRC": {
+    "passed": true,
+    "total": 0,
+    "counts": {},
+    "violations": [],
+    "nativeResult": {
+      "passed": true,
+      "violations": []
+    }
+  },
+  "dfm": {
+    "passed": false,
+    "summary": {
+      "danglingEnds": 0,
+      "acuteAngles": 1,
+      "nonOrthogonal": 2,
+      "trackOverPad": 0,
+      "clearance": 0,
+      "silkscreenFlipped": 0,
+      "overlappingVias": 0,
+      "singleLayerVias": 0,
+      "widthMismatches": 20,
+      "duplicateSegments": 12,
+      "parallelCoupling": 73,
+      "antennaKeepout": 0,
+      "netlessPours": 0,
+      "viaCrossesPlane": 0,
+      "floatingIslands": 0,
+      "powerNotPoured": 0,
+      "netlessViaInPad": 0,
+      "widthUnderSpec": 1,
+      "silkOverPad": 0,
+      "silkOffBoard": 0,
+      "decapTooFar": 0,
+      "viaInPad": 0,
+      "copperNearEdge": 0,
+      "fiducialMissing": 1,
+      "zoneViolation": 0,
+      "internalOnEdge": 0,
+      "connectorPlugClearance": 0,
+      "connectorMatingBlocked": 0,
+      "connectorOpeningInward": 0,
+      "errors": 0,
+      "warnings": 89,
+      "total": 110
+    },
+    "trackCount": 828,
+    "viaCount": 71,
+    "padCount": 226,
+    "findings": [
+      {
+        "type": "acute-angle",
+        "level": "WARN",
+        "net": "H_3V3",
+        "layer": 1,
+        "primitives": [
+          "d9ade9d7a574b033",
+          "888411e63bba2868"
+        ],
+        "angleDeg": 45,
+        "message": "trace bends 45° (<90°) — acid-trap acute angle [规范 §4.1 转角禁直角/锐角 — pcb-design-rules.md]",
+        "at": {
+          "x": 1228.24,
+          "y": 1978.82
+        }
+      },
+      {
+        "type": "non-orthogonal",
+        "level": "WARN",
+        "net": "GND",
+        "layer": 1,
+        "primitives": [
+          "edac4aa5e7153f2d"
+        ],
+        "angleDeg": 28.12,
+        "message": "trace runs at 28.1° — not on the 0/45/90° grid (free-angle routing) [规范 §4.1 推荐45°折线或圆弧 — pcb-design-rules.md]",
+        "at": {
+          "x": 758.9,
+          "y": 2089.55
+        }
+      },
+      {
+        "type": "non-orthogonal",
+        "level": "WARN",
+        "net": "GND",
+        "layer": 2,
+        "primitives": [
+          "f849a74f7f348c6a"
+        ],
+        "angleDeg": 31.76,
+        "message": "trace runs at 31.8° — not on the 0/45/90° grid (free-angle routing) [规范 §4.1 推荐45°折线或圆弧 — pcb-design-rules.md]",
+        "at": {
+          "x": 340.85,
+          "y": 1498.05
+        }
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "GND",
+        "designator": "C15",
+        "widths": [
+          8,
+          21.22
+        ],
+        "message": "2-pin part C15: entering track widths differ (8.0 vs 21.2 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "GND",
+        "designator": "C17",
+        "widths": [
+          8,
+          21.22
+        ],
+        "message": "2-pin part C17: entering track widths differ (8.0 vs 21.2 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "GND",
+        "designator": "C19",
+        "widths": [
+          8,
+          21.22
+        ],
+        "message": "2-pin part C19: entering track widths differ (8.0 vs 21.2 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "GND",
+        "designator": "C21",
+        "widths": [
+          8,
+          21.22
+        ],
+        "message": "2-pin part C21: entering track widths differ (8.0 vs 21.2 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "GND",
+        "designator": "C3",
+        "widths": [
+          8,
+          21.22
+        ],
+        "message": "2-pin part C3: entering track widths differ (8.0 vs 21.2 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "GND",
+        "designator": "C4",
+        "widths": [
+          8,
+          28.32
+        ],
+        "message": "2-pin part C4: entering track widths differ (8.0 vs 28.3 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "GND",
+        "designator": "C5",
+        "widths": [
+          8,
+          15.98
+        ],
+        "message": "2-pin part C5: entering track widths differ (8.0 vs 16.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "GND",
+        "designator": "C6",
+        "widths": [
+          8,
+          15.98
+        ],
+        "message": "2-pin part C6: entering track widths differ (8.0 vs 16.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "GND",
+        "designator": "C7",
+        "widths": [
+          8,
+          28.32
+        ],
+        "message": "2-pin part C7: entering track widths differ (8.0 vs 28.3 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "GND",
+        "designator": "C8",
+        "widths": [
+          8,
+          15.98
+        ],
+        "message": "2-pin part C8: entering track widths differ (8.0 vs 16.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "H_BUS5V",
+        "designator": "D1",
+        "widths": [
+          53.82,
+          8
+        ],
+        "message": "2-pin part D1: entering track widths differ (53.8 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "H_EXT5V",
+        "designator": "D2",
+        "widths": [
+          53.12,
+          8
+        ],
+        "message": "2-pin part D2: entering track widths differ (53.1 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "H_BUS_D",
+        "designator": "JP1",
+        "widths": [
+          8,
+          60
+        ],
+        "message": "2-pin part JP1: entering track widths differ (8.0 vs 60.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "H_EXT_D",
+        "designator": "JP2",
+        "widths": [
+          8,
+          60
+        ],
+        "message": "2-pin part JP2: entering track widths differ (8.0 vs 60.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "H_3V3",
+        "designator": "R1",
+        "widths": [
+          15.98,
+          8
+        ],
+        "message": "2-pin part R1: entering track widths differ (16.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "H_3V3",
+        "designator": "R2",
+        "widths": [
+          15.98,
+          8
+        ],
+        "message": "2-pin part R2: entering track widths differ (16.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "H_3V3",
+        "designator": "R3",
+        "widths": [
+          15.98,
+          8
+        ],
+        "message": "2-pin part R3: entering track widths differ (16.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "H_3V3",
+        "designator": "R5",
+        "widths": [
+          15.98,
+          8
+        ],
+        "message": "2-pin part R5: entering track widths differ (16.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "H_3V3",
+        "designator": "R6",
+        "widths": [
+          13.44,
+          8
+        ],
+        "message": "2-pin part R6: entering track widths differ (13.4 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-mismatch",
+        "level": "INFO",
+        "net": "H_3V3",
+        "designator": "R7",
+        "widths": [
+          15.98,
+          8
+        ],
+        "message": "2-pin part R7: entering track widths differ (16.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_OUT5V",
+        "layer": 1,
+        "primitives": [
+          "63676831678b5678",
+          "08e6e6ff7570b90b"
+        ],
+        "message": "collinear overlapping copper (25 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_OUT5V",
+        "layer": 1,
+        "primitives": [
+          "63676831678b5678",
+          "4310639ce578d95a"
+        ],
+        "message": "collinear overlapping copper (4 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_5V0",
+        "layer": 1,
+        "primitives": [
+          "3403b9ea67789581",
+          "8aac40f38d7258b9"
+        ],
+        "message": "collinear overlapping copper (3 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_5V1",
+        "layer": 1,
+        "primitives": [
+          "f61cc62e611ef78f",
+          "48c489c30039e79f"
+        ],
+        "message": "collinear overlapping copper (3 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_OUT5V",
+        "layer": 1,
+        "primitives": [
+          "e0d455b411f83b06",
+          "4d8301d78d3672a8"
+        ],
+        "message": "collinear overlapping copper (3 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_5V2",
+        "layer": 1,
+        "primitives": [
+          "8f9552e5dd70c395",
+          "607139600c53a09b"
+        ],
+        "message": "collinear overlapping copper (3 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_5V3",
+        "layer": 1,
+        "primitives": [
+          "d893ceb3d7c83db4",
+          "f701753eb0788961"
+        ],
+        "message": "collinear overlapping copper (3 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_5V4",
+        "layer": 1,
+        "primitives": [
+          "d90e6e3447223fc3",
+          "98bb869df89d4b96"
+        ],
+        "message": "collinear overlapping copper (32 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_5V6",
+        "layer": 1,
+        "primitives": [
+          "5fed59f50af5ffd7",
+          "c29b36826fe498b6"
+        ],
+        "message": "collinear overlapping copper (3 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_5V6",
+        "layer": 1,
+        "primitives": [
+          "f1edf1f17dfad4df",
+          "eef3adee46ead94f"
+        ],
+        "message": "collinear overlapping copper (32 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_5V7",
+        "layer": 1,
+        "primitives": [
+          "a92370c8c46db433",
+          "681836b7bdb394b8"
+        ],
+        "message": "collinear overlapping copper (3 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "duplicate-segment",
+        "level": "WARN",
+        "net": "H_5V7",
+        "layer": 1,
+        "primitives": [
+          "1f29b5a7c6bfe215",
+          "cb4e35dac0e5eb90"
+        ],
+        "message": "collinear overlapping copper (32 mil overlap) — redundant/mergeable"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_5V2",
+          "H_FAULT_N"
+        ],
+        "layer": 1,
+        "primitives": [
+          "75f52ea5df92cb63",
+          "34006ade606a1556"
+        ],
+        "message": "parallel traces 29.4 mil apart over 42 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_BUS5V",
+          "H_SD_IN"
+        ],
+        "layer": 1,
+        "primitives": [
+          "905857088fd53bf7",
+          "0696a699c83dcc70"
+        ],
+        "message": "parallel traces 78.7 mil apart over 57 mil (< 161.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_BUS5V"
+        ],
+        "layer": 1,
+        "primitives": [
+          "63b5c60c35708af9",
+          "c20ac1c19625ec51"
+        ],
+        "message": "parallel traces 138.6 mil apart over 191 mil (< 161.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_BUS5V",
+          "H_EXT5V"
+        ],
+        "layer": 1,
+        "primitives": [
+          "b982d74082285037",
+          "0c7242408926e80d"
+        ],
+        "message": "parallel traces 89.1 mil apart over 21 mil (< 161.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_BUS5V",
+          "H_EXT_D"
+        ],
+        "layer": 1,
+        "primitives": [
+          "b982d74082285037",
+          "c9d09209f4c5550d"
+        ],
+        "message": "parallel traces 84.1 mil apart over 82 mil (< 161.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_BUS5V",
+          "H_BUS_D"
+        ],
+        "layer": 1,
+        "primitives": [
+          "451d8e44e6878c6f",
+          "7260a108f62794c0"
+        ],
+        "message": "parallel traces 81.1 mil apart over 81 mil (< 161.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_BUS5V",
+          "H_EXT_D"
+        ],
+        "layer": 1,
+        "primitives": [
+          "451d8e44e6878c6f",
+          "e02112dd6715a2d7"
+        ],
+        "message": "parallel traces 35.0 mil apart over 75 mil (< 161.5 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_5V6",
+          "H_IL6"
+        ],
+        "layer": 1,
+        "primitives": [
+          "eef3adee46ead94f",
+          "5db78f9c336388cc"
+        ],
+        "message": "parallel traces 37.4 mil apart over 32 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SC",
+          "H_SD"
+        ],
+        "layer": 1,
+        "primitives": [
+          "232fb5fb272e1c0b",
+          "4b43e23b28c92649"
+        ],
+        "message": "parallel traces 24.0 mil apart over 191 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_SD"
+        ],
+        "layer": 1,
+        "primitives": [
+          "232fb5fb272e1c0b",
+          "61a0b3d143e9c056"
+        ],
+        "message": "parallel traces 15.5 mil apart over 242 mil (< 40.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_SD"
+        ],
+        "layer": 1,
+        "primitives": [
+          "c2dec99c9df235c9",
+          "365b820a817c519a"
+        ],
+        "message": "parallel traces 18.0 mil apart over 45 mil (< 40.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_SD"
+        ],
+        "layer": 1,
+        "primitives": [
+          "a94d961314e7139e",
+          "6d33be698cdc29ad"
+        ],
+        "message": "parallel traces 25.6 mil apart over 39 mil (< 40.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_SD"
+        ],
+        "layer": 1,
+        "primitives": [
+          "8dd8013eedbc4760",
+          "845d537655fecbb5"
+        ],
+        "message": "parallel traces 16.2 mil apart over 36 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_5V0",
+          "H_IL0"
+        ],
+        "layer": 1,
+        "primitives": [
+          "15a3b57b45fe47bb",
+          "431269dd014821a7"
+        ],
+        "message": "parallel traces 41.3 mil apart over 63 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SD1",
+          "H_SD2"
+        ],
+        "layer": 1,
+        "primitives": [
+          "a897d41b50d7e10e",
+          "e7ffa7b78eb7b44f"
+        ],
+        "message": "parallel traces 22.0 mil apart over 25 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_ILIM_T",
+          "H_OUT5V"
+        ],
+        "layer": 1,
+        "primitives": [
+          "ce5135bf12d09ebc",
+          "2e83ba065381325c"
+        ],
+        "message": "parallel traces 42.0 mil apart over 106 mil (< 63.7 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SC4",
+          "H_SD5"
+        ],
+        "layer": 1,
+        "primitives": [
+          "4d2ababe7e2074d9",
+          "385d20c7d6c5a9d5"
+        ],
+        "message": "parallel traces 12.2 mil apart over 60 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SC4",
+          "H_SD5"
+        ],
+        "layer": 1,
+        "primitives": [
+          "382445138254a4b2",
+          "2e212425adbeb990"
+        ],
+        "message": "parallel traces 22.2 mil apart over 187 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_BUS_D",
+          "H_EXT_D"
+        ],
+        "layer": 1,
+        "primitives": [
+          "7260a108f62794c0",
+          "f1b56b878b7a9546"
+        ],
+        "message": "parallel traces 21.8 mil apart over 61 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_BUS_D",
+          "H_FAULT_N"
+        ],
+        "layer": 1,
+        "primitives": [
+          "77b3f38fd83dbcfd",
+          "1a37fc29c28ab9f0"
+        ],
+        "message": "parallel traces 17.7 mil apart over 57 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_BUS_D",
+          "H_FAULT_N"
+        ],
+        "layer": 1,
+        "primitives": [
+          "2fceb48adbd354a5",
+          "60acc1731b5fb611"
+        ],
+        "message": "parallel traces 20.2 mil apart over 124 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_BUS_D"
+        ],
+        "layer": 1,
+        "primitives": [
+          "2fceb48adbd354a5",
+          "f3fe050e4ec934d7"
+        ],
+        "message": "parallel traces 27.8 mil apart over 32 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_5V1"
+        ],
+        "layer": 1,
+        "primitives": [
+          "c4f482c716ac0fb6",
+          "d9ade9d7a574b033"
+        ],
+        "message": "parallel traces 21.1 mil apart over 25 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_5V1"
+        ],
+        "layer": 1,
+        "primitives": [
+          "1a0c129c9a0e0fe6",
+          "9da77d4bc7907322"
+        ],
+        "message": "parallel traces 24.1 mil apart over 52 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_RESET_N",
+          "H_VIN"
+        ],
+        "layer": 1,
+        "primitives": [
+          "53f07f5960dd0854",
+          "82d650e8dc048301"
+        ],
+        "message": "parallel traces 35.6 mil apart over 28 mil (< 66.1 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_OUT5V"
+        ],
+        "layer": 1,
+        "primitives": [
+          "08e6e6ff7570b90b",
+          "0cb4cf9785deab7b"
+        ],
+        "message": "parallel traces 49.1 mil apart over 22 mil (< 85.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_IL1",
+          "H_VIN"
+        ],
+        "layer": 1,
+        "primitives": [
+          "c7767ebe4f77e2d3",
+          "03f33293773455a0"
+        ],
+        "message": "parallel traces 44.6 mil apart over 124 mil (< 63.7 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_IL1"
+        ],
+        "layer": 1,
+        "primitives": [
+          "c7767ebe4f77e2d3",
+          "dc622fe4c81f9830"
+        ],
+        "message": "parallel traces 32.2 mil apart over 102 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_5V3",
+          "H_IL3"
+        ],
+        "layer": 1,
+        "primitives": [
+          "1e25779ae5576e6e",
+          "caa1bae730d52bed"
+        ],
+        "message": "parallel traces 28.7 mil apart over 23 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_IL3",
+          "H_OUT5V"
+        ],
+        "layer": 1,
+        "primitives": [
+          "1e25779ae5576e6e",
+          "f749e5f05babcf11"
+        ],
+        "message": "parallel traces 18.6 mil apart over 60 mil (< 30.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SD1",
+          "H_SD2"
+        ],
+        "layer": 2,
+        "primitives": [
+          "f5bb43bc0e56ca7e",
+          "cb21974fce350218"
+        ],
+        "message": "parallel traces 21.6 mil apart over 180 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SC0",
+          "H_SD0"
+        ],
+        "layer": 1,
+        "primitives": [
+          "776cf91186e8e5c5",
+          "bf7c93062d17676f"
+        ],
+        "message": "parallel traces 22.2 mil apart over 35 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_RESET_N",
+          "H_SD0"
+        ],
+        "layer": 1,
+        "primitives": [
+          "776cf91186e8e5c5",
+          "bd3ae88c6d735d7a"
+        ],
+        "message": "parallel traces 23.4 mil apart over 22 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SC1",
+          "H_VIN"
+        ],
+        "layer": 2,
+        "primitives": [
+          "7a7bd4dad93ea227",
+          "a1b2d8752af3783b"
+        ],
+        "message": "parallel traces 148.1 mil apart over 44 mil (< 180.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_VIN"
+        ],
+        "layer": 2,
+        "primitives": [
+          "7a7bd4dad93ea227",
+          "217ef30421351324"
+        ],
+        "message": "parallel traces 96.8 mil apart over 44 mil (< 180.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SD0",
+          "H_VIN"
+        ],
+        "layer": 2,
+        "primitives": [
+          "e9ae393d446b94e0",
+          "625dd59e83e878c7"
+        ],
+        "message": "parallel traces 178.7 mil apart over 112 mil (< 180.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SD0",
+          "H_VIN"
+        ],
+        "layer": 2,
+        "primitives": [
+          "e9ae393d446b94e0",
+          "6bf51eef2ed71dc0"
+        ],
+        "message": "parallel traces 168.9 mil apart over 317 mil (< 180.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_VIN"
+        ],
+        "layer": 2,
+        "primitives": [
+          "e9ae393d446b94e0",
+          "13ba72bf8dc08d0c"
+        ],
+        "message": "parallel traces 88.7 mil apart over 37 mil (< 180.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_VIN"
+        ],
+        "layer": 2,
+        "primitives": [
+          "e9ae393d446b94e0",
+          "a0204359e0c3e36b"
+        ],
+        "message": "parallel traces 104.0 mil apart over 127 mil (< 180.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_IL5"
+        ],
+        "layer": 1,
+        "primitives": [
+          "cf9aeb8e5714eac0",
+          "f1a6dc3a04753890"
+        ],
+        "message": "parallel traces 35.3 mil apart over 54 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_IL5",
+          "H_OUT5V"
+        ],
+        "layer": 1,
+        "primitives": [
+          "367f7d913705847d",
+          "f7994ca7131459b5"
+        ],
+        "message": "parallel traces 29.2 mil apart over 39 mil (< 63.7 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_5V3",
+          "H_FAULT_N"
+        ],
+        "layer": 2,
+        "primitives": [
+          "e717311dd934db7a",
+          "196bf3a5ec9a2bee"
+        ],
+        "message": "parallel traces 30.8 mil apart over 98 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_5V3",
+          "H_SC3"
+        ],
+        "layer": 2,
+        "primitives": [
+          "e717311dd934db7a",
+          "847710210ebabdfe"
+        ],
+        "message": "parallel traces 28.7 mil apart over 261 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_SC"
+        ],
+        "layer": 1,
+        "primitives": [
+          "4b43e23b28c92649",
+          "61a0b3d143e9c056"
+        ],
+        "message": "parallel traces 39.5 mil apart over 191 mil (< 40.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_SC"
+        ],
+        "layer": 2,
+        "primitives": [
+          "33f40a408fdabc06",
+          "2cc53aab6c3ead44"
+        ],
+        "message": "parallel traces 29.7 mil apart over 44 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_SC"
+        ],
+        "layer": 1,
+        "primitives": [
+          "bdbfd3b069503c8f",
+          "0700a0e216e5e0e3"
+        ],
+        "message": "parallel traces 25.6 mil apart over 36 mil (< 40.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_SC"
+        ],
+        "layer": 1,
+        "primitives": [
+          "fe95a0009ba33d34",
+          "61a0b3d143e9c056"
+        ],
+        "message": "parallel traces 40.0 mil apart over 26 mil (< 40.3 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_FAULT_N"
+        ],
+        "layer": 1,
+        "primitives": [
+          "99adead72015d31e",
+          "aeae3ba9e3d19169"
+        ],
+        "message": "parallel traces 26.5 mil apart over 32 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_FAULT_N",
+          "H_SC4"
+        ],
+        "layer": 2,
+        "primitives": [
+          "d33092489dcd4a84",
+          "df22510ddb19669e"
+        ],
+        "message": "parallel traces 22.2 mil apart over 757 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_FAULT_N"
+        ],
+        "layer": 1,
+        "primitives": [
+          "b8c9bc6066870153",
+          "bd996d24466ae8b8"
+        ],
+        "message": "parallel traces 27.8 mil apart over 279 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_SC"
+        ],
+        "layer": 2,
+        "primitives": [
+          "113889e22b64d187",
+          "830c4c43517594b7"
+        ],
+        "message": "parallel traces 38.8 mil apart over 134 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_OUT5V",
+          "H_VIN"
+        ],
+        "layer": 1,
+        "primitives": [
+          "a0d6684db62f585e",
+          "9f1fa644160a4888"
+        ],
+        "message": "parallel traces 38.1 mil apart over 341 mil (< 63.7 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_VIN"
+        ],
+        "layer": 1,
+        "primitives": [
+          "a0d6684db62f585e",
+          "bca917be71833c64"
+        ],
+        "message": "parallel traces 60.9 mil apart over 195 mil (< 63.7 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_IL6"
+        ],
+        "layer": 1,
+        "primitives": [
+          "58c03fa1e09def63",
+          "f1a6dc3a04753890"
+        ],
+        "message": "parallel traces 35.3 mil apart over 258 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_RESET_N",
+          "H_SC0"
+        ],
+        "layer": 1,
+        "primitives": [
+          "ec528bbd4781f526",
+          "e80dc39e045c9c1f"
+        ],
+        "message": "parallel traces 23.1 mil apart over 149 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SD3",
+          "H_SD6"
+        ],
+        "layer": 2,
+        "primitives": [
+          "29fb5b200a8496b0",
+          "1970d116050f425f"
+        ],
+        "message": "parallel traces 22.5 mil apart over 60 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_FAULT_N",
+          "H_SD0"
+        ],
+        "layer": 2,
+        "primitives": [
+          "6bf51eef2ed71dc0",
+          "34fd212063602581"
+        ],
+        "message": "parallel traces 22.7 mil apart over 74 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SC1",
+          "H_SD0"
+        ],
+        "layer": 2,
+        "primitives": [
+          "c5771fc8e54b9fa2",
+          "a1b2d8752af3783b"
+        ],
+        "message": "parallel traces 18.2 mil apart over 63 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_FAULT_N"
+        ],
+        "layer": 1,
+        "primitives": [
+          "2865fb55c23e08d0",
+          "f1a6dc3a04753890"
+        ],
+        "message": "parallel traces 30.5 mil apart over 305 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_FAULT_N"
+        ],
+        "layer": 1,
+        "primitives": [
+          "6ac7261ab6e2ef67",
+          "f1a6dc3a04753890"
+        ],
+        "message": "parallel traces 25.9 mil apart over 32 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SC5",
+          "H_SC6"
+        ],
+        "layer": 2,
+        "primitives": [
+          "4e26136b2af44f5a",
+          "82c27a2f5a31c37f"
+        ],
+        "message": "parallel traces 22.2 mil apart over 799 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_A0",
+          "H_SD1"
+        ],
+        "layer": 1,
+        "primitives": [
+          "e7ffa7b78eb7b44f",
+          "8fc81d13f948eb8b"
+        ],
+        "message": "parallel traces 22.2 mil apart over 57 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SD1",
+          "H_SD7"
+        ],
+        "layer": 2,
+        "primitives": [
+          "ab3384243361db07",
+          "2a445698b95a32ba"
+        ],
+        "message": "parallel traces 16.8 mil apart over 25 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SC6",
+          "H_SD1"
+        ],
+        "layer": 2,
+        "primitives": [
+          "85e0d0e6253195fe",
+          "82c27a2f5a31c37f"
+        ],
+        "message": "parallel traces 23.4 mil apart over 129 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SD4",
+          "H_SD6"
+        ],
+        "layer": 1,
+        "primitives": [
+          "7df018fb9820cf89",
+          "43786067cb89bbbe"
+        ],
+        "message": "parallel traces 22.4 mil apart over 79 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SD4",
+          "H_SD6"
+        ],
+        "layer": 1,
+        "primitives": [
+          "0291bf8300316fc4",
+          "082fc708c653d4d4"
+        ],
+        "message": "parallel traces 12.2 mil apart over 74 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_FAULT_N",
+          "H_SD5"
+        ],
+        "layer": 2,
+        "primitives": [
+          "ce43a0687e2c2f45",
+          "518b42341a660fad"
+        ],
+        "message": "parallel traces 22.2 mil apart over 511 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SC7",
+          "H_SD7"
+        ],
+        "layer": 2,
+        "primitives": [
+          "de84e6507e2a06e9",
+          "44398a14dfb42787"
+        ],
+        "message": "parallel traces 22.3 mil apart over 53 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SC7",
+          "H_SD7"
+        ],
+        "layer": 1,
+        "primitives": [
+          "fe43c97fdb1d1900",
+          "4a57cf7683f6a0f5"
+        ],
+        "message": "parallel traces 17.3 mil apart over 42 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_SC7",
+          "H_SD7"
+        ],
+        "layer": 1,
+        "primitives": [
+          "a64f957f11cc4cda",
+          "cb802cf81b5623ef"
+        ],
+        "message": "parallel traces 14.7 mil apart over 163 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_FAULT_N"
+        ],
+        "layer": 1,
+        "primitives": [
+          "b05966a28d58fa8b",
+          "7d0b1b09e483625a"
+        ],
+        "message": "parallel traces 26.0 mil apart over 271 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_FAULT_N"
+        ],
+        "layer": 1,
+        "primitives": [
+          "b05966a28d58fa8b",
+          "bca917be71833c64"
+        ],
+        "message": "parallel traces 26.0 mil apart over 123 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "parallel-coupling",
+        "level": "WARN",
+        "nets": [
+          "H_3V3",
+          "H_FAULT_N"
+        ],
+        "layer": 1,
+        "primitives": [
+          "7f07013b1081cad5",
+          "657a50b2b6be48d1"
+        ],
+        "message": "parallel traces 21.4 mil apart over 35 mil (< 47.9 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+      },
+      {
+        "type": "fiducial-missing",
+        "level": "INFO",
+        "message": "board has 169 top-layer pads (SMT-scale) but only 0 fiducial(s) (FID*/MARK*) — SMT wants ≥3 non-collinear 1mm marks (JLC panel rails add their own; local marks needed for fine-pitch) [规范 §9 Mark点设计 — pcb-design-rules.md]"
+      },
+      {
+        "type": "width-under-spec",
+        "level": "WARN",
+        "net": "GND",
+        "primitives": [
+          "edac4aa5e7153f2d"
+        ],
+        "widths": [
+          6,
+          19.69
+        ],
+        "message": "power net GND: 265 track(s) below the gnd spec width 19.7 mil (thinnest 6 mil) — widen for current capacity (route-short sizes by role; pour it instead, or --width-power to override) [规范 §1.2 推荐线宽 — pcb-design-rules.md]",
+        "at": {
+          "x": 758.9,
+          "y": 2089.55
+        }
+      }
+    ],
+    "limitations": [
+      "43 pad(s) have captured source shapes unsupported by exact pad-contact inspection"
+    ],
+    "incomplete": true,
+    "coverage": {
+      "complete": false,
+      "componentsInventoryKnown": true,
+      "padsInventoryKnown": true,
+      "componentCount": 65,
+      "totalPads": 226,
+      "knownGeometryPads": 183,
+      "unsupportedGeometryPads": 43,
+      "unknownGeometryPads": 0,
+      "legacyGeometryPads": 0,
+      "unverifiedPads": [
+        {
+          "componentPrimitiveId": "a63c3ca74cc3fb62",
+          "designator": "J1",
+          "primitiveId": "a63c3ca74cc3fb62e30",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad J1.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "a63c3ca74cc3fb62",
+          "designator": "J1",
+          "primitiveId": "a63c3ca74cc3fb62e31",
+          "padNumber": "3",
+          "status": "unsupported",
+          "reason": "pad J1.3 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "a63c3ca74cc3fb62",
+          "designator": "J1",
+          "primitiveId": "a63c3ca74cc3fb62e32",
+          "padNumber": "4",
+          "status": "unsupported",
+          "reason": "pad J1.4 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "a63c3ca74cc3fb62",
+          "designator": "J1",
+          "primitiveId": "a63c3ca74cc3fb62e33",
+          "padNumber": "5",
+          "status": "unsupported",
+          "reason": "pad J1.5 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "92774e0289d39dd8",
+          "designator": "J2",
+          "primitiveId": "92774e0289d39dd8e44",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad J2.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "92774e0289d39dd8",
+          "designator": "J2",
+          "primitiveId": "92774e0289d39dd8e45",
+          "padNumber": "3",
+          "status": "unsupported",
+          "reason": "pad J2.3 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "810796127a09262b",
+          "designator": "J12",
+          "primitiveId": "810796127a09262be41",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad J12.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "13c4900979f1f8fe",
+          "designator": "J3",
+          "primitiveId": "13c4900979f1f8fee30",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad J3.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "13c4900979f1f8fe",
+          "designator": "J3",
+          "primitiveId": "13c4900979f1f8fee31",
+          "padNumber": "3",
+          "status": "unsupported",
+          "reason": "pad J3.3 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "13c4900979f1f8fe",
+          "designator": "J3",
+          "primitiveId": "13c4900979f1f8fee32",
+          "padNumber": "4",
+          "status": "unsupported",
+          "reason": "pad J3.4 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "13c4900979f1f8fe",
+          "designator": "J3",
+          "primitiveId": "13c4900979f1f8fee33",
+          "padNumber": "5",
+          "status": "unsupported",
+          "reason": "pad J3.5 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "163e80427d4ce5aa",
+          "designator": "J4",
+          "primitiveId": "163e80427d4ce5aae30",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad J4.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "163e80427d4ce5aa",
+          "designator": "J4",
+          "primitiveId": "163e80427d4ce5aae31",
+          "padNumber": "3",
+          "status": "unsupported",
+          "reason": "pad J4.3 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "163e80427d4ce5aa",
+          "designator": "J4",
+          "primitiveId": "163e80427d4ce5aae32",
+          "padNumber": "4",
+          "status": "unsupported",
+          "reason": "pad J4.4 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "163e80427d4ce5aa",
+          "designator": "J4",
+          "primitiveId": "163e80427d4ce5aae33",
+          "padNumber": "5",
+          "status": "unsupported",
+          "reason": "pad J4.5 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "5ee770d2aebfc3b1",
+          "designator": "J5",
+          "primitiveId": "5ee770d2aebfc3b1e30",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad J5.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "5ee770d2aebfc3b1",
+          "designator": "J5",
+          "primitiveId": "5ee770d2aebfc3b1e31",
+          "padNumber": "3",
+          "status": "unsupported",
+          "reason": "pad J5.3 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "5ee770d2aebfc3b1",
+          "designator": "J5",
+          "primitiveId": "5ee770d2aebfc3b1e32",
+          "padNumber": "4",
+          "status": "unsupported",
+          "reason": "pad J5.4 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "5ee770d2aebfc3b1",
+          "designator": "J5",
+          "primitiveId": "5ee770d2aebfc3b1e33",
+          "padNumber": "5",
+          "status": "unsupported",
+          "reason": "pad J5.5 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "7f2f58791f98ab64",
+          "designator": "J6",
+          "primitiveId": "7f2f58791f98ab64e30",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad J6.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "7f2f58791f98ab64",
+          "designator": "J6",
+          "primitiveId": "7f2f58791f98ab64e31",
+          "padNumber": "3",
+          "status": "unsupported",
+          "reason": "pad J6.3 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "7f2f58791f98ab64",
+          "designator": "J6",
+          "primitiveId": "7f2f58791f98ab64e32",
+          "padNumber": "4",
+          "status": "unsupported",
+          "reason": "pad J6.4 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "7f2f58791f98ab64",
+          "designator": "J6",
+          "primitiveId": "7f2f58791f98ab64e33",
+          "padNumber": "5",
+          "status": "unsupported",
+          "reason": "pad J6.5 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "298638016c8057f7",
+          "designator": "J7",
+          "primitiveId": "298638016c8057f7e30",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad J7.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "298638016c8057f7",
+          "designator": "J7",
+          "primitiveId": "298638016c8057f7e31",
+          "padNumber": "3",
+          "status": "unsupported",
+          "reason": "pad J7.3 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "298638016c8057f7",
+          "designator": "J7",
+          "primitiveId": "298638016c8057f7e32",
+          "padNumber": "4",
+          "status": "unsupported",
+          "reason": "pad J7.4 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "298638016c8057f7",
+          "designator": "J7",
+          "primitiveId": "298638016c8057f7e33",
+          "padNumber": "5",
+          "status": "unsupported",
+          "reason": "pad J7.5 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "88eff401e312fc9a",
+          "designator": "J8",
+          "primitiveId": "88eff401e312fc9ae30",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad J8.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "88eff401e312fc9a",
+          "designator": "J8",
+          "primitiveId": "88eff401e312fc9ae31",
+          "padNumber": "3",
+          "status": "unsupported",
+          "reason": "pad J8.3 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "88eff401e312fc9a",
+          "designator": "J8",
+          "primitiveId": "88eff401e312fc9ae32",
+          "padNumber": "4",
+          "status": "unsupported",
+          "reason": "pad J8.4 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "88eff401e312fc9a",
+          "designator": "J8",
+          "primitiveId": "88eff401e312fc9ae33",
+          "padNumber": "5",
+          "status": "unsupported",
+          "reason": "pad J8.5 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "a60199cc7edd12fe",
+          "designator": "J9",
+          "primitiveId": "a60199cc7edd12fee30",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad J9.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "a60199cc7edd12fe",
+          "designator": "J9",
+          "primitiveId": "a60199cc7edd12fee31",
+          "padNumber": "3",
+          "status": "unsupported",
+          "reason": "pad J9.3 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "a60199cc7edd12fe",
+          "designator": "J9",
+          "primitiveId": "a60199cc7edd12fee32",
+          "padNumber": "4",
+          "status": "unsupported",
+          "reason": "pad J9.4 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "a60199cc7edd12fe",
+          "designator": "J9",
+          "primitiveId": "a60199cc7edd12fee33",
+          "padNumber": "5",
+          "status": "unsupported",
+          "reason": "pad J9.5 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "431666113fc6c8b6",
+          "designator": "J10",
+          "primitiveId": "431666113fc6c8b6e30",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad J10.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "431666113fc6c8b6",
+          "designator": "J10",
+          "primitiveId": "431666113fc6c8b6e31",
+          "padNumber": "3",
+          "status": "unsupported",
+          "reason": "pad J10.3 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "431666113fc6c8b6",
+          "designator": "J10",
+          "primitiveId": "431666113fc6c8b6e32",
+          "padNumber": "4",
+          "status": "unsupported",
+          "reason": "pad J10.4 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "431666113fc6c8b6",
+          "designator": "J10",
+          "primitiveId": "431666113fc6c8b6e33",
+          "padNumber": "5",
+          "status": "unsupported",
+          "reason": "pad J10.5 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "3f031b3b90e21636",
+          "designator": "JP1",
+          "primitiveId": "3f031b3b90e21636e11",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad JP1.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "f9bdd8c2dc197ec4",
+          "designator": "JP2",
+          "primitiveId": "f9bdd8c2dc197ec4e11",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad JP2.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "e15afb82f8518bb6",
+          "designator": "JP3",
+          "primitiveId": "e15afb82f8518bb6e12",
+          "padNumber": "2",
+          "status": "unsupported",
+          "reason": "pad JP3.2 exact clearance for ELLIPSE is unsupported"
+        },
+        {
+          "componentPrimitiveId": "e15afb82f8518bb6",
+          "designator": "JP3",
+          "primitiveId": "e15afb82f8518bb6e13",
+          "padNumber": "3",
+          "status": "unsupported",
+          "reason": "pad JP3.3 exact clearance for ELLIPSE is unsupported"
+        }
+      ],
+      "limitations": [
+        "43 pad(s) have captured source shapes unsupported by exact pad-contact inspection"
+      ]
+    }
+  },
+  "criticalPaths": [
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_VIN",
+      "from": "C1.1",
+      "to": "U2.1",
+      "waypointOrder": [
+        "C1.1",
+        "U2.1"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.8,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "d20704e51568b987e15",
+          "ref": "C1.1",
+          "layer": 1,
+          "at": {
+            "x": 757.6,
+            "y": 1405.5
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "ab570695a5de1508",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 759.6,
+            "y": 1407.5
+          },
+          "end": {
+            "x": 759.6,
+            "y": 1484.3
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "fdf8c816c8a050ede15",
+          "ref": "U2.1",
+          "layer": 1,
+          "at": {
+            "x": 759.6,
+            "y": 1484.3
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C1.1",
+          "to": "U2.1",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.8,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "d20704e51568b987e15",
+              "ref": "C1.1",
+              "layer": 1,
+              "at": {
+                "x": 757.6,
+                "y": 1405.5
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "ab570695a5de1508",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 759.6,
+                "y": 1407.5
+              },
+              "end": {
+                "x": 759.6,
+                "y": 1484.3
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "fdf8c816c8a050ede15",
+              "ref": "U2.1",
+              "layer": 1,
+              "at": {
+                "x": 759.6,
+                "y": 1484.3
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_3V3",
+      "from": "C2.1",
+      "to": "U2.5",
+      "waypointOrder": [
+        "C2.1",
+        "U2.5"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 2,
+      "lengthMil": 99.9077,
+      "turnCount": 1,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "8d73d9ad78aa95dfe15",
+          "ref": "C2.1",
+          "layer": 1,
+          "at": {
+            "x": 810.8,
+            "y": 1665.3
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "3976451b471e0e56",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 810.8,
+            "y": 1665.3
+          },
+          "end": {
+            "x": 759.6,
+            "y": 1614.1
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "4d9de69590dc3f3b",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 759.6,
+            "y": 1614.1
+          },
+          "end": {
+            "x": 759.6,
+            "y": 1586.6
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "fdf8c816c8a050ede14",
+          "ref": "U2.5",
+          "layer": 1,
+          "at": {
+            "x": 759.6,
+            "y": 1586.6
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C2.1",
+          "to": "U2.5",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 2,
+          "lengthMil": 99.9077,
+          "turnCount": 1,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "8d73d9ad78aa95dfe15",
+              "ref": "C2.1",
+              "layer": 1,
+              "at": {
+                "x": 810.8,
+                "y": 1665.3
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "3976451b471e0e56",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 810.8,
+                "y": 1665.3
+              },
+              "end": {
+                "x": 759.6,
+                "y": 1614.1
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "4d9de69590dc3f3b",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 759.6,
+                "y": 1614.1
+              },
+              "end": {
+                "x": 759.6,
+                "y": 1586.6
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "fdf8c816c8a050ede14",
+              "ref": "U2.5",
+              "layer": 1,
+              "at": {
+                "x": 759.6,
+                "y": 1586.6
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_VIN",
+      "from": "C3.1",
+      "to": "U4.1",
+      "waypointOrder": [
+        "C3.1",
+        "U4.1"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 60.5372,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "83ddf4a5b3c1601de15",
+          "ref": "C3.1",
+          "layer": 1,
+          "at": {
+            "x": 1116.2,
+            "y": 1854.9
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "3a958de5797beded",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 1097.94,
+            "y": 1856.9
+          },
+          "end": {
+            "x": 1037.4,
+            "y": 1856.9
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "8c95aec810a37a5ee9",
+          "ref": "U4.1",
+          "layer": 1,
+          "at": {
+            "x": 1037.4,
+            "y": 1856.9
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C3.1",
+          "to": "U4.1",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 60.5372,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "83ddf4a5b3c1601de15",
+              "ref": "C3.1",
+              "layer": 1,
+              "at": {
+                "x": 1116.2,
+                "y": 1854.9
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "3a958de5797beded",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 1097.94,
+                "y": 1856.9
+              },
+              "end": {
+                "x": 1037.4,
+                "y": 1856.9
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "8c95aec810a37a5ee9",
+              "ref": "U4.1",
+              "layer": 1,
+              "at": {
+                "x": 1037.4,
+                "y": 1856.9
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_OUT5V",
+      "from": "C4.1",
+      "to": "U4.6",
+      "waypointOrder": [
+        "C4.1",
+        "U4.6"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.7,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "68152441b4f160a0e15",
+          "ref": "C4.1",
+          "layer": 1,
+          "at": {
+            "x": 852.4,
+            "y": 1854.9
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "a7ce3d0706dbbb46",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 854.4,
+            "y": 1856.9
+          },
+          "end": {
+            "x": 931.1,
+            "y": 1856.9
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "8c95aec810a37a5ee10",
+          "ref": "U4.6",
+          "layer": 1,
+          "at": {
+            "x": 931.1,
+            "y": 1856.9
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C4.1",
+          "to": "U4.6",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.7,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "68152441b4f160a0e15",
+              "ref": "C4.1",
+              "layer": 1,
+              "at": {
+                "x": 852.4,
+                "y": 1854.9
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "a7ce3d0706dbbb46",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 854.4,
+                "y": 1856.9
+              },
+              "end": {
+                "x": 931.1,
+                "y": 1856.9
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "8c95aec810a37a5ee10",
+              "ref": "U4.6",
+              "layer": 1,
+              "at": {
+                "x": 931.1,
+                "y": 1856.9
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_3V3",
+      "from": "C5.1",
+      "to": "U1.24",
+      "waypointOrder": [
+        "C5.1",
+        "U1.24"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 70.7,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "45e99d0ee562a47ee15",
+          "ref": "C5.1",
+          "layer": 1,
+          "at": {
+            "x": 1363.6,
+            "y": 1496.9
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "c3e308ac39ecacfe",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 1363.7,
+            "y": 1497
+          },
+          "end": {
+            "x": 1434.4,
+            "y": 1497
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "4e8e1d02daca0522e68",
+          "ref": "U1.24",
+          "layer": 1,
+          "at": {
+            "x": 1434.4,
+            "y": 1497
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C5.1",
+          "to": "U1.24",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 70.7,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "45e99d0ee562a47ee15",
+              "ref": "C5.1",
+              "layer": 1,
+              "at": {
+                "x": 1363.6,
+                "y": 1496.9
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "c3e308ac39ecacfe",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 1363.7,
+                "y": 1497
+              },
+              "end": {
+                "x": 1434.4,
+                "y": 1497
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "4e8e1d02daca0522e68",
+              "ref": "U1.24",
+              "layer": 1,
+              "at": {
+                "x": 1434.4,
+                "y": 1497
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_3V3",
+      "from": "C6.1",
+      "to": "U3.8",
+      "waypointOrder": [
+        "C6.1",
+        "U3.8"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 86.6,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "e252563628eb15cde15",
+          "ref": "C6.1",
+          "layer": 1,
+          "at": {
+            "x": 783.6,
+            "y": 1309.5
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "2e854f25c1f2fd48",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 785.6,
+            "y": 1311.5
+          },
+          "end": {
+            "x": 872.2,
+            "y": 1311.5
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "933db41bbecbd805e24",
+          "ref": "U3.8",
+          "layer": 1,
+          "at": {
+            "x": 872.2,
+            "y": 1311.5
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C6.1",
+          "to": "U3.8",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 86.6,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "e252563628eb15cde15",
+              "ref": "C6.1",
+              "layer": 1,
+              "at": {
+                "x": 783.6,
+                "y": 1309.5
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "2e854f25c1f2fd48",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 785.6,
+                "y": 1311.5
+              },
+              "end": {
+                "x": 872.2,
+                "y": 1311.5
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "933db41bbecbd805e24",
+              "ref": "U3.8",
+              "layer": 1,
+              "at": {
+                "x": 872.2,
+                "y": 1311.5
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_OUT5V",
+      "from": "C7.1",
+      "to": "U5.1",
+      "waypointOrder": [
+        "C7.1",
+        "U5.1"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 2,
+      "lengthMil": 95.807,
+      "turnCount": 1,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "72cb60739f202c41e15",
+          "ref": "C7.1",
+          "layer": 1,
+          "at": {
+            "x": 840.5,
+            "y": 2012.4
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "63676831678b5678",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 840.5,
+            "y": 2012.4
+          },
+          "end": {
+            "x": 799.2,
+            "y": 2053.7
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "bdc2bc11f51e302f",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 799.2,
+            "y": 2053.7
+          },
+          "end": {
+            "x": 761.8,
+            "y": 2053.7
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "4b2476b667811307e9",
+          "ref": "U5.1",
+          "layer": 1,
+          "at": {
+            "x": 761.8,
+            "y": 2053.7
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C7.1",
+          "to": "U5.1",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 2,
+          "lengthMil": 95.807,
+          "turnCount": 1,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "72cb60739f202c41e15",
+              "ref": "C7.1",
+              "layer": 1,
+              "at": {
+                "x": 840.5,
+                "y": 2012.4
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "63676831678b5678",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 840.5,
+                "y": 2012.4
+              },
+              "end": {
+                "x": 799.2,
+                "y": 2053.7
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "bdc2bc11f51e302f",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 799.2,
+                "y": 2053.7
+              },
+              "end": {
+                "x": 761.8,
+                "y": 2053.7
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "4b2476b667811307e9",
+              "ref": "U5.1",
+              "layer": 1,
+              "at": {
+                "x": 761.8,
+                "y": 2053.7
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_5V0",
+      "from": "C8.1",
+      "to": "U5.6",
+      "waypointOrder": [
+        "C8.1",
+        "U5.6"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.9,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "974cad747fd81c0de15",
+          "ref": "C8.1",
+          "layer": 1,
+          "at": {
+            "x": 576.7,
+            "y": 2051.8
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "81ad7ccc48b95527",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 578.6,
+            "y": 2053.7
+          },
+          "end": {
+            "x": 655.5,
+            "y": 2053.7
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "4b2476b667811307e10",
+          "ref": "U5.6",
+          "layer": 1,
+          "at": {
+            "x": 655.5,
+            "y": 2053.7
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C8.1",
+          "to": "U5.6",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.9,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "974cad747fd81c0de15",
+              "ref": "C8.1",
+              "layer": 1,
+              "at": {
+                "x": 576.7,
+                "y": 2051.8
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "81ad7ccc48b95527",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 578.6,
+                "y": 2053.7
+              },
+              "end": {
+                "x": 655.5,
+                "y": 2053.7
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "4b2476b667811307e10",
+              "ref": "U5.6",
+              "layer": 1,
+              "at": {
+                "x": 655.5,
+                "y": 2053.7
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_OUT5V",
+      "from": "C9.1",
+      "to": "U6.1",
+      "waypointOrder": [
+        "C9.1",
+        "U6.1"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.8,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "cf82556d200ecb15e15",
+          "ref": "C9.1",
+          "layer": 1,
+          "at": {
+            "x": 1431.1,
+            "y": 2051.8
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "213c09e39f18fa64",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 1429.2,
+            "y": 2053.7
+          },
+          "end": {
+            "x": 1352.4,
+            "y": 2053.7
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "c1cddcd421469d1be9",
+          "ref": "U6.1",
+          "layer": 1,
+          "at": {
+            "x": 1352.4,
+            "y": 2053.7
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C9.1",
+          "to": "U6.1",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.8,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "cf82556d200ecb15e15",
+              "ref": "C9.1",
+              "layer": 1,
+              "at": {
+                "x": 1431.1,
+                "y": 2051.8
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "213c09e39f18fa64",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 1429.2,
+                "y": 2053.7
+              },
+              "end": {
+                "x": 1352.4,
+                "y": 2053.7
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "c1cddcd421469d1be9",
+              "ref": "U6.1",
+              "layer": 1,
+              "at": {
+                "x": 1352.4,
+                "y": 2053.7
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_5V1",
+      "from": "C10.1",
+      "to": "U6.6",
+      "waypointOrder": [
+        "C10.1",
+        "U6.6"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.9,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "a8f0104bb5572bcee15",
+          "ref": "C10.1",
+          "layer": 1,
+          "at": {
+            "x": 1167.3,
+            "y": 2051.8
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "e9942359f82cfda3",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 1169.2,
+            "y": 2053.7
+          },
+          "end": {
+            "x": 1246.1,
+            "y": 2053.7
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "c1cddcd421469d1be10",
+          "ref": "U6.6",
+          "layer": 1,
+          "at": {
+            "x": 1246.1,
+            "y": 2053.7
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C10.1",
+          "to": "U6.6",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.9,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "a8f0104bb5572bcee15",
+              "ref": "C10.1",
+              "layer": 1,
+              "at": {
+                "x": 1167.3,
+                "y": 2051.8
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "e9942359f82cfda3",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 1169.2,
+                "y": 2053.7
+              },
+              "end": {
+                "x": 1246.1,
+                "y": 2053.7
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "c1cddcd421469d1be10",
+              "ref": "U6.6",
+              "layer": 1,
+              "at": {
+                "x": 1246.1,
+                "y": 2053.7
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_OUT5V",
+      "from": "C11.1",
+      "to": "U7.1",
+      "waypointOrder": [
+        "C11.1",
+        "U7.1"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.9,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "a3770ee5ae396159e15",
+          "ref": "C11.1",
+          "layer": 1,
+          "at": {
+            "x": 2021.7,
+            "y": 2051.8
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "c272c66a75252db1",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 2019.8,
+            "y": 2053.7
+          },
+          "end": {
+            "x": 1942.9,
+            "y": 2053.7
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "677954ea771970b4e9",
+          "ref": "U7.1",
+          "layer": 1,
+          "at": {
+            "x": 1942.9,
+            "y": 2053.7
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C11.1",
+          "to": "U7.1",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.9,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "a3770ee5ae396159e15",
+              "ref": "C11.1",
+              "layer": 1,
+              "at": {
+                "x": 2021.7,
+                "y": 2051.8
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "c272c66a75252db1",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 2019.8,
+                "y": 2053.7
+              },
+              "end": {
+                "x": 1942.9,
+                "y": 2053.7
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "677954ea771970b4e9",
+              "ref": "U7.1",
+              "layer": 1,
+              "at": {
+                "x": 1942.9,
+                "y": 2053.7
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_5V2",
+      "from": "C12.1",
+      "to": "U7.6",
+      "waypointOrder": [
+        "C12.1",
+        "U7.6"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.8,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "369bf2ac89c5e8f6e15",
+          "ref": "C12.1",
+          "layer": 1,
+          "at": {
+            "x": 1757.9,
+            "y": 2051.8
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "75f52ea5df92cb63",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 1759.8,
+            "y": 2053.7
+          },
+          "end": {
+            "x": 1836.6,
+            "y": 2053.7
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "677954ea771970b4e10",
+          "ref": "U7.6",
+          "layer": 1,
+          "at": {
+            "x": 1836.6,
+            "y": 2053.7
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C12.1",
+          "to": "U7.6",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.8,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "369bf2ac89c5e8f6e15",
+              "ref": "C12.1",
+              "layer": 1,
+              "at": {
+                "x": 1757.9,
+                "y": 2051.8
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "75f52ea5df92cb63",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 1759.8,
+                "y": 2053.7
+              },
+              "end": {
+                "x": 1836.6,
+                "y": 2053.7
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "677954ea771970b4e10",
+              "ref": "U7.6",
+              "layer": 1,
+              "at": {
+                "x": 1836.6,
+                "y": 2053.7
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_OUT5V",
+      "from": "C13.1",
+      "to": "U8.1",
+      "waypointOrder": [
+        "C13.1",
+        "U8.1"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.8,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "ebfda470b436093de15",
+          "ref": "C13.1",
+          "layer": 1,
+          "at": {
+            "x": 2612.2,
+            "y": 2051.8
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "369d3b1fdbadc4fe",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 2610.3,
+            "y": 2053.7
+          },
+          "end": {
+            "x": 2533.5,
+            "y": 2053.7
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "b7ae4bf7d1924798e9",
+          "ref": "U8.1",
+          "layer": 1,
+          "at": {
+            "x": 2533.5,
+            "y": 2053.7
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C13.1",
+          "to": "U8.1",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.8,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "ebfda470b436093de15",
+              "ref": "C13.1",
+              "layer": 1,
+              "at": {
+                "x": 2612.2,
+                "y": 2051.8
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "369d3b1fdbadc4fe",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 2610.3,
+                "y": 2053.7
+              },
+              "end": {
+                "x": 2533.5,
+                "y": 2053.7
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "b7ae4bf7d1924798e9",
+              "ref": "U8.1",
+              "layer": 1,
+              "at": {
+                "x": 2533.5,
+                "y": 2053.7
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_5V3",
+      "from": "C14.1",
+      "to": "U8.6",
+      "waypointOrder": [
+        "C14.1",
+        "U8.6"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.8,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "783bddf56df38432e15",
+          "ref": "C14.1",
+          "layer": 1,
+          "at": {
+            "x": 2348.5,
+            "y": 2051.8
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "36a067950d71ce3a",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 2350.4,
+            "y": 2053.7
+          },
+          "end": {
+            "x": 2427.2,
+            "y": 2053.7
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "b7ae4bf7d1924798e10",
+          "ref": "U8.6",
+          "layer": 1,
+          "at": {
+            "x": 2427.2,
+            "y": 2053.7
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C14.1",
+          "to": "U8.6",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.8,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "783bddf56df38432e15",
+              "ref": "C14.1",
+              "layer": 1,
+              "at": {
+                "x": 2348.5,
+                "y": 2051.8
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "36a067950d71ce3a",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 2350.4,
+                "y": 2053.7
+              },
+              "end": {
+                "x": 2427.2,
+                "y": 2053.7
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "b7ae4bf7d1924798e10",
+              "ref": "U8.6",
+              "layer": 1,
+              "at": {
+                "x": 2427.2,
+                "y": 2053.7
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_OUT5V",
+      "from": "C15.1",
+      "to": "U9.1",
+      "waypointOrder": [
+        "C15.1",
+        "U9.1"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.7,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "fcce2f0a9312360ce15",
+          "ref": "C15.1",
+          "layer": 1,
+          "at": {
+            "x": 840.5,
+            "y": 634.4
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "4b269899c5058d1f",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 838.5,
+            "y": 636.4
+          },
+          "end": {
+            "x": 761.8,
+            "y": 636.4
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "777e480d970956ece9",
+          "ref": "U9.1",
+          "layer": 1,
+          "at": {
+            "x": 761.8,
+            "y": 636.4
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C15.1",
+          "to": "U9.1",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.7,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "fcce2f0a9312360ce15",
+              "ref": "C15.1",
+              "layer": 1,
+              "at": {
+                "x": 840.5,
+                "y": 634.4
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "4b269899c5058d1f",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 838.5,
+                "y": 636.4
+              },
+              "end": {
+                "x": 761.8,
+                "y": 636.4
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "777e480d970956ece9",
+              "ref": "U9.1",
+              "layer": 1,
+              "at": {
+                "x": 761.8,
+                "y": 636.4
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_5V4",
+      "from": "C16.1",
+      "to": "U9.6",
+      "waypointOrder": [
+        "C16.1",
+        "U9.6"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.8,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "2773a8bbd0e90710e15",
+          "ref": "C16.1",
+          "layer": 1,
+          "at": {
+            "x": 576.7,
+            "y": 634.4
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "d90e6e3447223fc3",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 578.7,
+            "y": 636.4
+          },
+          "end": {
+            "x": 655.5,
+            "y": 636.4
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "777e480d970956ece10",
+          "ref": "U9.6",
+          "layer": 1,
+          "at": {
+            "x": 655.5,
+            "y": 636.4
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C16.1",
+          "to": "U9.6",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.8,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "2773a8bbd0e90710e15",
+              "ref": "C16.1",
+              "layer": 1,
+              "at": {
+                "x": 576.7,
+                "y": 634.4
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "d90e6e3447223fc3",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 578.7,
+                "y": 636.4
+              },
+              "end": {
+                "x": 655.5,
+                "y": 636.4
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "777e480d970956ece10",
+              "ref": "U9.6",
+              "layer": 1,
+              "at": {
+                "x": 655.5,
+                "y": 636.4
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_OUT5V",
+      "from": "C17.1",
+      "to": "U10.1",
+      "waypointOrder": [
+        "C17.1",
+        "U10.1"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.8,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "c987120bc8ed833ce15",
+          "ref": "C17.1",
+          "layer": 1,
+          "at": {
+            "x": 1431.1,
+            "y": 634.5
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "d028e040d16293e8",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 1429.2,
+            "y": 636.4
+          },
+          "end": {
+            "x": 1352.4,
+            "y": 636.4
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "7b47469ea2f4fac7e9",
+          "ref": "U10.1",
+          "layer": 1,
+          "at": {
+            "x": 1352.4,
+            "y": 636.4
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C17.1",
+          "to": "U10.1",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.8,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "c987120bc8ed833ce15",
+              "ref": "C17.1",
+              "layer": 1,
+              "at": {
+                "x": 1431.1,
+                "y": 634.5
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "d028e040d16293e8",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 1429.2,
+                "y": 636.4
+              },
+              "end": {
+                "x": 1352.4,
+                "y": 636.4
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "7b47469ea2f4fac7e9",
+              "ref": "U10.1",
+              "layer": 1,
+              "at": {
+                "x": 1352.4,
+                "y": 636.4
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_5V5",
+      "from": "C18.1",
+      "to": "U10.6",
+      "waypointOrder": [
+        "C18.1",
+        "U10.6"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.9,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "0ff5aa7e0f3f2f6ee15",
+          "ref": "C18.1",
+          "layer": 1,
+          "at": {
+            "x": 1167.3,
+            "y": 634.5
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "d1f386d9cf3501a3",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 1167.3,
+            "y": 634.5
+          },
+          "end": {
+            "x": 1244.2,
+            "y": 634.5
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "7b47469ea2f4fac7e10",
+          "ref": "U10.6",
+          "layer": 1,
+          "at": {
+            "x": 1246.1,
+            "y": 636.4
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C18.1",
+          "to": "U10.6",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.9,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "0ff5aa7e0f3f2f6ee15",
+              "ref": "C18.1",
+              "layer": 1,
+              "at": {
+                "x": 1167.3,
+                "y": 634.5
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "d1f386d9cf3501a3",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 1167.3,
+                "y": 634.5
+              },
+              "end": {
+                "x": 1244.2,
+                "y": 634.5
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "7b47469ea2f4fac7e10",
+              "ref": "U10.6",
+              "layer": 1,
+              "at": {
+                "x": 1246.1,
+                "y": 636.4
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_OUT5V",
+      "from": "C19.1",
+      "to": "U11.1",
+      "waypointOrder": [
+        "C19.1",
+        "U11.1"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.8,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "5e6aa4493aeaa3a7e15",
+          "ref": "C19.1",
+          "layer": 1,
+          "at": {
+            "x": 2021.7,
+            "y": 634.4
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "b414caa18dd5b0d0",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 2019.7,
+            "y": 636.4
+          },
+          "end": {
+            "x": 1942.9,
+            "y": 636.4
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "59dcbc55bc02b65be9",
+          "ref": "U11.1",
+          "layer": 1,
+          "at": {
+            "x": 1942.9,
+            "y": 636.4
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C19.1",
+          "to": "U11.1",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.8,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "5e6aa4493aeaa3a7e15",
+              "ref": "C19.1",
+              "layer": 1,
+              "at": {
+                "x": 2021.7,
+                "y": 634.4
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "b414caa18dd5b0d0",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 2019.7,
+                "y": 636.4
+              },
+              "end": {
+                "x": 1942.9,
+                "y": 636.4
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "59dcbc55bc02b65be9",
+              "ref": "U11.1",
+              "layer": 1,
+              "at": {
+                "x": 1942.9,
+                "y": 636.4
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_5V6",
+      "from": "C20.1",
+      "to": "U11.6",
+      "waypointOrder": [
+        "C20.1",
+        "U11.6"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.7,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "01f0699527e8f6dce15",
+          "ref": "C20.1",
+          "layer": 1,
+          "at": {
+            "x": 1757.9,
+            "y": 634.4
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "f1edf1f17dfad4df",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 1759.9,
+            "y": 636.4
+          },
+          "end": {
+            "x": 1836.6,
+            "y": 636.4
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "59dcbc55bc02b65be10",
+          "ref": "U11.6",
+          "layer": 1,
+          "at": {
+            "x": 1836.6,
+            "y": 636.4
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C20.1",
+          "to": "U11.6",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.7,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "01f0699527e8f6dce15",
+              "ref": "C20.1",
+              "layer": 1,
+              "at": {
+                "x": 1757.9,
+                "y": 634.4
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "f1edf1f17dfad4df",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 1759.9,
+                "y": 636.4
+              },
+              "end": {
+                "x": 1836.6,
+                "y": 636.4
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "59dcbc55bc02b65be10",
+              "ref": "U11.6",
+              "layer": 1,
+              "at": {
+                "x": 1836.6,
+                "y": 636.4
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_OUT5V",
+      "from": "C21.1",
+      "to": "U12.1",
+      "waypointOrder": [
+        "C21.1",
+        "U12.1"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.8,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "71d9258d40883a53e15",
+          "ref": "C21.1",
+          "layer": 1,
+          "at": {
+            "x": 2612.2,
+            "y": 634.5
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "700eb13da518b37d",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 2610.3,
+            "y": 636.4
+          },
+          "end": {
+            "x": 2533.5,
+            "y": 636.4
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "b64d5c18173f755fe9",
+          "ref": "U12.1",
+          "layer": 1,
+          "at": {
+            "x": 2533.5,
+            "y": 636.4
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C21.1",
+          "to": "U12.1",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.8,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "71d9258d40883a53e15",
+              "ref": "C21.1",
+              "layer": 1,
+              "at": {
+                "x": 2612.2,
+                "y": 634.5
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "700eb13da518b37d",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 2610.3,
+                "y": 636.4
+              },
+              "end": {
+                "x": 2533.5,
+                "y": 636.4
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "b64d5c18173f755fe9",
+              "ref": "U12.1",
+              "layer": 1,
+              "at": {
+                "x": 2533.5,
+                "y": 636.4
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    },
+    {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_5V7",
+      "from": "C22.1",
+      "to": "U12.6",
+      "waypointOrder": [
+        "C22.1",
+        "U12.6"
+      ],
+      "requestedLayer": 1,
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        10
+      ],
+      "minWidthMil": 10,
+      "maxWidthMil": 10,
+      "viaCount": 0,
+      "primitiveCount": 1,
+      "lengthMil": 76.9,
+      "turnCount": 0,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "1968f64ff5178a21e15",
+          "ref": "C22.1",
+          "layer": 1,
+          "at": {
+            "x": 2348.4,
+            "y": 634.5
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "1f29b5a7c6bfe215",
+          "layer": 1,
+          "widthMil": 10,
+          "start": {
+            "x": 2350.3,
+            "y": 636.4
+          },
+          "end": {
+            "x": 2427.2,
+            "y": 636.4
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "b64d5c18173f755fe10",
+          "ref": "U12.6",
+          "layer": 1,
+          "at": {
+            "x": 2427.2,
+            "y": 636.4
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "C22.1",
+          "to": "U12.6",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            10
+          ],
+          "minWidthMil": 10,
+          "maxWidthMil": 10,
+          "viaCount": 0,
+          "primitiveCount": 1,
+          "lengthMil": 76.9,
+          "turnCount": 0,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "1968f64ff5178a21e15",
+              "ref": "C22.1",
+              "layer": 1,
+              "at": {
+                "x": 2348.4,
+                "y": 634.5
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "1f29b5a7c6bfe215",
+              "layer": 1,
+              "widthMil": 10,
+              "start": {
+                "x": 2350.3,
+                "y": 636.4
+              },
+              "end": {
+                "x": 2427.2,
+                "y": 636.4
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "b64d5c18173f755fe10",
+              "ref": "U12.6",
+              "layer": 1,
+              "at": {
+                "x": 2427.2,
+                "y": 636.4
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs constrained to layer 1; physical vias, copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers",
+        "physical vias (--layer constraint)",
+        "tracks/arcs outside layer 1"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "--layer 1 builds a layer-restricted graph; physical vias and all other-layer tracks/arcs are excluded"
+      ]
+    }
+  ],
+  "hardwareTested": false,
+  "manufacturingAccepted": false
+}

@@ -1,0 +1,58 @@
+{
+  "board": "二代_动画眼睛_RevA",
+  "pcbSizeMM": [
+    68,
+    62
+  ],
+  "components": 27,
+  "tracks": 251,
+  "vias": 17,
+  "groundPours": 2,
+  "nativeDRC": {
+    "passed": true,
+    "total": 0
+  },
+  "nativeSchematicDRC": {
+    "fatal": 0,
+    "error": 0,
+    "warn": 1,
+    "info": 0,
+    "unknown": 0,
+    "total": 1
+  },
+  "dfm": {
+    "danglingEnds": 0,
+    "acuteAngles": 1,
+    "nonOrthogonal": 3,
+    "trackOverPad": 0,
+    "clearance": 0,
+    "silkscreenFlipped": 0,
+    "overlappingVias": 0,
+    "singleLayerVias": 0,
+    "widthMismatches": 3,
+    "duplicateSegments": 0,
+    "parallelCoupling": 15,
+    "antennaKeepout": 0,
+    "netlessPours": 0,
+    "viaCrossesPlane": 0,
+    "floatingIslands": 0,
+    "powerNotPoured": 0,
+    "netlessViaInPad": 0,
+    "widthUnderSpec": 1,
+    "silkOverPad": 0,
+    "silkOffBoard": 0,
+    "decapTooFar": 0,
+    "viaInPad": 0,
+    "copperNearEdge": 0,
+    "fiducialMissing": 1,
+    "zoneViolation": 0,
+    "internalOnEdge": 0,
+    "connectorPlugClearance": 2,
+    "connectorMatingBlocked": 0,
+    "connectorOpeningInward": 0,
+    "errors": 0,
+    "warnings": 22,
+    "total": 26
+  },
+  "hardwareTested": false
+}

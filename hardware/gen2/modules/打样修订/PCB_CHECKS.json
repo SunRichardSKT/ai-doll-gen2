@@ -1,0 +1,265 @@
+{
+  "heartbeat": {
+    "pcb": "a115345ca9ecce9a",
+    "change": "J3",
+    "pads": {
+      "1": "HB_OUT_P",
+      "2": "HB_OUT_N",
+      "3": null,
+      "4": null
+    },
+    "counts": {
+      "components": 19,
+      "tracks": 151,
+      "vias": 13,
+      "groundPours": 2
+    },
+    "nativeDRC": {
+      "passed": true,
+      "total": 0,
+      "counts": {},
+      "violations": [],
+      "nativeResult": {
+        "passed": true,
+        "violations": []
+      }
+    },
+    "hardwareTested": false
+  },
+  "hub8": {
+    "pcb": "87d6b791490dcbf9",
+    "change": "TP12",
+    "pads": {
+      "1": "H_FAULT_N",
+      "2": "GND"
+    },
+    "counts": {
+      "components": 65,
+      "tracks": 828,
+      "vias": 71,
+      "groundPours": 2
+    },
+    "nativeDRC": {
+      "passed": true,
+      "total": 0,
+      "counts": {},
+      "violations": [],
+      "nativeResult": {
+        "passed": true,
+        "violations": []
+      }
+    },
+    "hardwareTested": false
+  },
+  "heater": {
+    "pcb": "e0226f4e1367e8de",
+    "change": "J5",
+    "pads": {
+      "1": "H_12VIN",
+      "2": "GND"
+    },
+    "counts": {
+      "components": 47,
+      "tracks": 456,
+      "vias": 43,
+      "groundPours": 2
+    },
+    "nativeDRC": {
+      "passed": true,
+      "total": 0,
+      "counts": {},
+      "violations": [],
+      "nativeResult": {
+        "passed": true,
+        "violations": []
+      }
+    },
+    "hardwareTested": false,
+    "fusePowerPath": {
+      "measurementPathKind": "exact-centerline",
+      "connected": true,
+      "net": "H_12VIN",
+      "from": "J5.1",
+      "to": "F1.1",
+      "waypointOrder": [
+        "J5.1",
+        "F1.1"
+      ],
+      "layers": [
+        1
+      ],
+      "layerSequence": [
+        1
+      ],
+      "widthsMil": [
+        28.56
+      ],
+      "minWidthMil": 28.56,
+      "maxWidthMil": 28.56,
+      "viaCount": 0,
+      "primitiveCount": 3,
+      "lengthMil": 345.3643,
+      "turnCount": 2,
+      "path": [
+        {
+          "kind": "pad",
+          "primitiveId": "080279ed31903528e16",
+          "ref": "J5.1",
+          "layer": 12,
+          "at": {
+            "x": 2241.5,
+            "y": 1885.1
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "4efbfb5cf9b8e95f",
+          "layer": 1,
+          "widthMil": 28.5599,
+          "start": {
+            "x": 2221.05,
+            "y": 1885.1
+          },
+          "end": {
+            "x": 2098.81,
+            "y": 2007.33
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "89afe72fb77f6644",
+          "layer": 1,
+          "widthMil": 28.5599,
+          "start": {
+            "x": 2098.81,
+            "y": 2007.33
+          },
+          "end": {
+            "x": 1969.08,
+            "y": 2007.33
+          }
+        },
+        {
+          "kind": "track",
+          "primitiveId": "4489585641c2d11e",
+          "layer": 1,
+          "widthMil": 28.5599,
+          "start": {
+            "x": 1969.08,
+            "y": 2007.33
+          },
+          "end": {
+            "x": 1938.85,
+            "y": 1977.11
+          }
+        },
+        {
+          "kind": "pad",
+          "primitiveId": "0c5c4b74d77609b4e15",
+          "ref": "F1.1",
+          "layer": 1,
+          "at": {
+            "x": 1938.8,
+            "y": 1968.5
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "J5.1",
+          "to": "F1.1",
+          "connected": true,
+          "layers": [
+            1
+          ],
+          "widthsMil": [
+            28.56
+          ],
+          "minWidthMil": 28.56,
+          "maxWidthMil": 28.56,
+          "viaCount": 0,
+          "primitiveCount": 3,
+          "lengthMil": 345.3643,
+          "turnCount": 2,
+          "path": [
+            {
+              "kind": "pad",
+              "primitiveId": "080279ed31903528e16",
+              "ref": "J5.1",
+              "layer": 12,
+              "at": {
+                "x": 2241.5,
+                "y": 1885.1
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "4efbfb5cf9b8e95f",
+              "layer": 1,
+              "widthMil": 28.5599,
+              "start": {
+                "x": 2221.05,
+                "y": 1885.1
+              },
+              "end": {
+                "x": 2098.81,
+                "y": 2007.33
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "89afe72fb77f6644",
+              "layer": 1,
+              "widthMil": 28.5599,
+              "start": {
+                "x": 2098.81,
+                "y": 2007.33
+              },
+              "end": {
+                "x": 1969.08,
+                "y": 2007.33
+              }
+            },
+            {
+              "kind": "track",
+              "primitiveId": "4489585641c2d11e",
+              "layer": 1,
+              "widthMil": 28.5599,
+              "start": {
+                "x": 1969.08,
+                "y": 2007.33
+              },
+              "end": {
+                "x": 1938.85,
+                "y": 1977.11
+              }
+            },
+            {
+              "kind": "pad",
+              "primitiveId": "0c5c4b74d77609b4e15",
+              "ref": "F1.1",
+              "layer": 1,
+              "at": {
+                "x": 1938.8,
+                "y": 1968.5
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "placed pad copper + listed tracks/arcs/vias; copper pours, fills, and PLANE connectivity excluded",
+      "excludedCopper": [
+        "pours",
+        "filled regions",
+        "PLANE layers"
+      ],
+      "limitations": [
+        "does not infer connectivity through copper pours, filled regions, or PLANE layers",
+        "arc primitives are measured on their reconstructed centerlines; ambiguous or unsupported interior contacts make path measurement unknown",
+        "rotated RECT/rounded RECT and OVAL contacts use shape geometry; ELLIPSE, NGON, and pad-to-pad contacts use conservative inscribed geometry that may miss edge landings but cannot invent them",
+        "vias are modeled as through vias because pcb.via.list exposes no blind/buried layer pair",
+        "direct via-on-pad overlap is not treated as connected; a listed track/arc stub must bridge the pad and via"
+      ]
+    }
+  }
+}

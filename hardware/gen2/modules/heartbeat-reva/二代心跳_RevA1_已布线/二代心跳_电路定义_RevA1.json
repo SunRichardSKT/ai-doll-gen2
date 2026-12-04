@@ -1,0 +1,236 @@
+{
+  "status": "live-verified-routed-prototype",
+  "project": "AI_Doll_Gen2_Modules_RevA",
+  "parts": [
+    {
+      "ref": "J1",
+      "lcsc": "C489718",
+      "nets": {
+        "1": "GND",
+        "2": "HB_BUS5V",
+        "3": "HB_SDA_EXT",
+        "4": "HB_SCL_EXT",
+        "5": "HB_RESET_N"
+      },
+      "role": "core v1 low-speed input",
+      "page": 0
+    },
+    {
+      "ref": "J2",
+      "lcsc": "C265095",
+      "nets": {
+        "1": "GND",
+        "2": null,
+        "3": "HB_EXT5V"
+      },
+      "role": "external regulated 5 V input",
+      "page": 0
+    },
+    {
+      "ref": "D1",
+      "lcsc": "C2480",
+      "nets": {
+        "1": "HB_BUS5V_PROTECTED",
+        "2": "HB_BUS5V"
+      },
+      "role": "bus reverse-current blocking diode",
+      "page": 0
+    },
+    {
+      "ref": "D2",
+      "lcsc": "C2480",
+      "nets": {
+        "1": "HB_EXT5V_PROTECTED",
+        "2": "HB_EXT5V"
+      },
+      "role": "external reverse-current blocking diode",
+      "page": 0
+    },
+    {
+      "ref": "JP1",
+      "lcsc": "C492401",
+      "nets": {
+        "1": "HB_BUS5V_PROTECTED",
+        "2": "HB_VIN"
+      },
+      "role": "fit shunt for BUS mode only",
+      "page": 0
+    },
+    {
+      "ref": "JP2",
+      "lcsc": "C492401",
+      "nets": {
+        "1": "HB_EXT5V_PROTECTED",
+        "2": "HB_VIN"
+      },
+      "role": "fit shunt for EXT mode only",
+      "page": 0
+    },
+    {
+      "ref": "U2",
+      "lcsc": "C51118",
+      "nets": {
+        "1": "HB_VIN",
+        "2": "GND",
+        "3": "HB_VIN",
+        "4": null,
+        "5": "HB_3V3"
+      },
+      "role": "AP2112K 3.3 V regulator",
+      "page": 0
+    },
+    {
+      "ref": "C1",
+      "lcsc": "C15849",
+      "nets": {
+        "1": "HB_VIN",
+        "2": "GND"
+      },
+      "role": "1 uF regulator input",
+      "page": 0
+    },
+    {
+      "ref": "C2",
+      "lcsc": "C15849",
+      "nets": {
+        "1": "HB_3V3",
+        "2": "GND"
+      },
+      "role": "1 uF regulator output",
+      "page": 0
+    },
+    {
+      "ref": "R5",
+      "lcsc": "C25804",
+      "nets": {
+        "1": "HB_RESET_N",
+        "2": "HB_3V3"
+      },
+      "role": "10k reset release pull-up",
+      "page": 0
+    },
+    {
+      "ref": "U3",
+      "lcsc": "C2870320",
+      "nets": {
+        "1": "GND",
+        "2": "HB_SDA",
+        "3": null,
+        "4": "HB_SDA_EXT",
+        "5": "GND",
+        "6": "HB_SCL_EXT",
+        "7": null,
+        "8": "HB_SCL",
+        "9": "GND",
+        "10": "HB_3V3"
+      },
+      "role": "TMUX154EDGSR passive bidirectional powered-off I2C isolation; SEL/EN# low",
+      "page": 1
+    },
+    {
+      "ref": "U1",
+      "lcsc": "C527464",
+      "nets": {
+        "1": "HB_REG",
+        "2": "HB_SCL",
+        "3": "HB_SDA",
+        "4": "GND",
+        "5": "HB_RESET_N",
+        "6": "HB_3V3",
+        "7": "HB_OUT_P",
+        "8": "GND",
+        "9": "HB_OUT_N",
+        "10": "HB_3V3"
+      },
+      "role": "DRV2605L ERM/LRA driver",
+      "page": 1
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C23162",
+      "nets": {
+        "1": "HB_SDA",
+        "2": "HB_3V3"
+      },
+      "role": "4.7k local SDA pull-up",
+      "page": 1
+    },
+    {
+      "ref": "R4",
+      "lcsc": "C23162",
+      "nets": {
+        "1": "HB_SCL",
+        "2": "HB_3V3"
+      },
+      "role": "4.7k local SCL pull-up",
+      "page": 1
+    },
+    {
+      "ref": "C3",
+      "lcsc": "C15849",
+      "nets": {
+        "1": "HB_REG",
+        "2": "GND"
+      },
+      "role": "1 uF DRV2605L REG capacitor",
+      "page": 1
+    },
+    {
+      "ref": "C4",
+      "lcsc": "C15849",
+      "nets": {
+        "1": "HB_3V3",
+        "2": "GND"
+      },
+      "role": "1 uF DRV2605L supply bypass",
+      "page": 1
+    },
+    {
+      "ref": "C5",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "HB_3V3",
+        "2": "GND"
+      },
+      "role": "100 nF DRV2605L local bypass",
+      "page": 1
+    },
+    {
+      "ref": "C6",
+      "lcsc": "C14663",
+      "nets": {
+        "1": "HB_3V3",
+        "2": "GND"
+      },
+      "role": "100 nF TMUX154E local bypass",
+      "page": 1
+    },
+    {
+      "ref": "J3",
+      "lcsc": "C265094",
+      "nets": {
+        "1": "HB_OUT_P",
+        "2": "HB_OUT_N"
+      },
+      "role": "differential actuator output",
+      "page": 1
+    }
+  ],
+  "i2cAddress7Bit": "0x5A",
+  "actuator": "Vybronics VCLP1020B002L, 3 V brushed ERM coin motor; prototype pending physical validation",
+  "inputPeakBudgetMA": 100,
+  "revision": "RevA.1",
+  "i2cIsolation": "Unbuffered TMUX154E; no module-powered cable-side pull-ups",
+  "pcb": {
+    "documentUuid": "a115345ca9ecce9a",
+    "sizeMM": [
+      40,
+      35
+    ],
+    "layers": 2,
+    "tracks": 147,
+    "vias": 11,
+    "nativeDRCErrors": 0,
+    "hardwareTested": false
+  }
+}
