@@ -1,0 +1,293 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5ed"><title>共感 OS</title>
+<style>
+:root{--ink:#183c36;--muted:#627873;--line:#dce4da;--green:#116958;--paper:#fffefa;--bg:#f5f5ed;--soft:#e7f0e6;--peach:#ffb08c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}main,header,nav,#alerts{width:min(100% - 32px,860px);margin:auto}
+header,.row,.pair,.brand,nav,.tag,.iconbtn{display:flex;align-items:center;gap:9px}.row,header{justify-content:space-between}header{height:74px;border-bottom:1px solid var(--line);margin-bottom:20px}.brand{font-size:20px;font-weight:800;letter-spacing:-.6px}.logo{width:35px;height:35px;background:var(--ink);display:grid;grid-template-columns:repeat(2,8px);gap:3px;place-content:center;border-radius:12px;transform:rotate(-5deg)}.logo i{height:8px;background:#d9f2ae;border-radius:2px}.logo i:last-child{background:#ffc46a}.tag{font-size:12px;gap:6px;color:var(--green);font-weight:600}.tag:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}.warn{color:#a25429}.warnbox,#alerts:not(:empty){background:#fff0d9;color:#834619;border-radius:14px;padding:12px 16px;margin-bottom:16px}main{padding-bottom:calc(113px + env(safe-area-inset-bottom))}section{display:grid;gap:14px}article,details{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:19px;min-width:0}h1,h2,h3,p{margin:0}h1{font-size:24px}h2,summary{font-size:17px;font-weight:700}h3{font-size:15px}small,.note,p{font-size:13px;color:var(--muted)}p{margin:6px 0 10px}.note{margin-top:8px}b,span,p,div,code{overflow-wrap:anywhere}a{color:var(--green);font-weight:600;text-underline-offset:4px}button,input,textarea,select{font:inherit;color:inherit}button,summary{cursor:pointer}button{border:none;background:var(--soft);padding:11px 15px;border-radius:13px;font-weight:650;transition:background .18s,transform .18s}button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:default}.primary,button[aria-current=true]{background:var(--green);color:white}.danger{background:#ffede4;color:#9a4328}.link{color:var(--green);background:none;font-size:13px;padding:7px 2px}button svg{width:22px;height:22px;flex:none}button:focus-visible,summary:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #60aa91;outline-offset:2px}nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;max-width:520px;padding:6px;gap:4px;border-radius:23px;background:#fffefaf7;border:1px solid var(--line);box-shadow:0 12px 40px #123a3220;z-index:4}nav button{flex:1;display:grid;justify-items:center;gap:3px;font-size:12px;background:none;border-radius:17px;padding:7px 0;color:#4b665e}
+[hidden]{display:none!important}.hero{padding:15px}.display{position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;min-height:265px;overflow:hidden;color:#efffcf;border-radius:17px;background:radial-gradient(circle at 50% 30%,#24584f,#10342f 90%)}.display:before{position:absolute;inset:0;content:"";background:radial-gradient(#acf0d821 .75px,transparent .85px) 0 0/11px 11px;z-index:-1}.display .row{position:absolute;top:16px;left:18px;right:18px;color:#d3e9cc;font-size:12px;letter-spacing:1px}.display time{font:13px monospace}.face{width:min(78%,290px);margin:6px 0 2px;animation:float 4.8s ease-in-out infinite}.eyes{transform-origin:50% 57%;animation:blink 5.2s infinite}.display strong{font-size:20px;letter-spacing:1px}.display small{color:#c0dcbe;margin-top:5px}.display em{font-style:normal}
+@keyframes float{50%{transform:translateY(-5px)}}@keyframes blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.stats,.grid,.actions,.col{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.stats{padding:18px 5px 4px}.stats>div+div{padding-left:18px;border-left:1px solid var(--line)}.stats b{display:block;margin-top:3px;font-size:16px}.bar{margin-top:10px;height:7px;background:#e3ebe1;border-radius:5px;overflow:hidden}.bar i{display:block;background:#41957d;height:100%;border-radius:5px;transition:width .35s}.actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0 8px}.actions button{display:grid;justify-items:center;gap:10px;padding:17px 2px}.actions svg{width:32px;height:32px}.actions button:nth-child(2){background:#fff0d3;color:#835917}.actions button:nth-child(3){background:#ffe6da;color:#954938}.col{grid-template-columns:1fr;align-content:start;gap:14px}.heartbeat{width:36px;height:36px;color:#b55333}.wrap{flex-wrap:wrap}.strip{border-top:1px solid var(--line);padding:12px 0}.strip:last-child{padding-bottom:0}.grid article{padding:14px}.chip{font-size:12px;border-radius:10px;background:var(--soft);padding:4px 8px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:7px 11px;font-size:13px}.chip.on{background:#ffdfbe;color:#8a401e}.center{text-align:center;padding:26px 0}label{display:grid;gap:6px;font-size:13px;min-width:0;color:#46645c}label.check{display:flex;gap:7px;align-items:center;padding:8px 0}input,select,textarea{min-width:0;width:100%;padding:10px;border-radius:11px;border:1px solid #cfded2;background:white;color:var(--ink);font-size:16px}input[type=checkbox]{height:19px;width:19px;accent-color:var(--green);flex:none}summary{padding:2px}details[open]>summary{margin-bottom:14px}details details{padding:14px;margin:10px 0;background:#f7faf5;border-radius:14px}details details summary{font-size:15px}.form{display:grid;gap:12px}.foot{font-size:12px;text-align:center;color:var(--muted)}#toast{position:fixed;z-index:8;bottom:112px;left:50%;transform:translateX(-50%);background:#183c36f7;color:white;border-radius:14px;padding:13px 18px;width:max-content;max-width:90%;text-align:center;box-shadow:0 2px 16px #16342b24}.output{background:#eef2e9;padding:12px;border-radius:12px;font-size:13px}.alertcode{font:14px monospace;user-select:all}#settings{max-width:650px;margin:auto}#save{width:100%}.timeline b{font-size:16px}#records:empty{display:none}
+@media(min-width:740px){header{height:88px;margin-bottom:26px}#home{grid-template-columns:1.15fr 1fr;align-items:stretch;gap:18px}.hero{display:grid;grid-template-rows:1fr auto}.display{min-height:300px}.actions button{padding:23px 2px}.grid.sensors{grid-template-columns:repeat(4,1fr)}nav button{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px 0;font-size:14px}}
+@media(max-width:370px){header,main,nav,#alerts{width:calc(100% - 22px)}header{height:61px;margin-bottom:12px}.brand{font-size:18px}article,details{padding:14px}.hero{padding:10px}.display{min-height:236px}.grid{gap:8px}.actions{gap:6px}button{padding:10px}.stats b{font-size:14px}}
+@media(max-width:739px){
+ header{height:60px;margin-bottom:12px}.display{min-height:212px}.hero{padding:11px}.stats{padding-top:11px}
+ .face{width:min(70%,232px);margin:14px auto 0}.display strong{font-size:18px}
+ #home,#home .col{gap:11px}#home .col article{padding:14px}
+ .actions{margin-top:12px}.actions button{gap:6px;padding:12px 2px}.actions svg{width:29px;height:29px}
+ .col .strip{padding-top:7px;margin-top:8px!important}
+}
+dialog{max-width:min(90vw,420px);border:1px solid var(--line);border-radius:18px;color:var(--ink)}dialog::backdrop{background:#12342e50}
+</style></head><body>
+<header><div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>共感 OS</div><span id="connection" class="tag">正在连接</span></header>
+<div id="alerts" role="status"></div>
+<main>
+<section id="login" hidden><article class="form"><h2>连接核心板</h2><p>从已配对的设备设置进入，或填写设备配对令牌。令牌只在当前标签页保存。</p><input id="token" type="password" placeholder="设备配对令牌" autocomplete="off"><button class="primary" id="connect">连接</button><a href="/settings">打开设备设置</a></article></section>
+<section id="home" hidden>
+<article class="hero">
+<div class="display">
+<div class="row"><em id="pet"></em><time id="clock"></time></div>
+<svg class="face" viewBox="0 0 280 146" aria-hidden="true">
+<g fill="#f9c76d"><path d="M139 41Q117 40 116 24Q135 22 139 41M142 41Q142 19 166 16Q163 39 142 41"/><path d="M45 43l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM233 25l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+<g fill="#ffa581"><ellipse cx="68" cy="108" rx="14" ry="6"/><ellipse cx="212" cy="108" rx="14" ry="6"/></g>
+<g stroke="#eeffc9" stroke-linecap="round" stroke-width="8" fill="none"><path class="eyes" id="eyes"/><path id="mouth"/></g></svg>
+<strong id="caption">我在这里</strong><small id="sub"></small>
+</div>
+<div class="stats"><div><small>现在的心情</small><b id="mood"></b><div class="bar"><i id="power"></i></div></div><div><small>互动由谁判断</small><b id="owner"></b><small id="pending"></small></div></div>
+</article>
+<div class="col"><article><div class="row"><h2>和我互动</h2><span class="chip">手机触屏</span></div><div class="actions" id="actions"></div><div class="note" id="response">轻点一下，就能和我打招呼。</div></article>
+<article><div class="row"><div class="pair"><svg class="heartbeat" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M16 28C3 20 1 14 3 9Q8 1 16 9Q24 1 29 9C31 14 29 20 16 28Z"/><path d="M2 16h8l3-5 4 10 3-5h10"/></svg><div><h2 id="heart"></h2><small id="actual"></small></div></div><button id="stop" class="danger">停止</button></div><div class="row strip" style="margin-top:14px"><small id="rhythm"></small><button class="link" id="toHeart">心跳设置 →</button></div></article></div>
+</section>
+<section id="sense" hidden><div class="row"><h1>体感</h1><a href="/settings" class="hardware">通道与校准 ↗</a></div><article><div class="row"><h2>板载姿态</h2><span class="chip">BMI270</span></div><div class="stats"><div><small>核心朝向</small><b id="orientation"></b></div><div><small>相对安装姿态</small><b id="angle"></b></div></div></article><div class="row"><h2>压力通道</h2><small id="channels"></small></div><div class="grid sensors" id="sensors"></div><p>显示采样原值与按压阈值。调试模拟和手机触摸不会作为实体读数显示。</p></section>
+<section id="history" hidden><div class="row"><h1>近期互动</h1><button class="link" id="refresh">刷新记录</button></div><div class="chips" id="filter"></div><article class="timeline" id="records"></article><button id="more">查看更多</button><p id="policy"></p></section>
+<section id="settings" hidden>
+<div class="row"><h1>设置</h1><button class="link" id="reload">重新读取</button></div>
+<form id="form" class="form">
+<details open><summary>角色和心情</summary><div class="form">
+<label>名字<input name="name" required maxlength="12"></label><label>性格描述<textarea name="character" rows="3" maxlength="128"></textarea></label>
+<div class="grid"><label>最短情绪（分钟）<input name="low" type="number" min="1" max="180" required></label><label>最长情绪（分钟）<input name="high" type="number" min="1" max="180" required></label></div>
+<small>互动只影响短期情绪。AI 和离线规则的时长都受此范围约束。</small></div></details>
+<details id="heartPanel"><summary>心跳</summary><div class="form">
+<label>开机恢复的模式<select name="mode"><option value="0">关闭</option><option value="1">互动心跳 · 一组双拍</option><option value="2">持续心跳 · 随心情变化</option></select></label>
+<label>基础心率（55–90 次/分）<input name="bpm" type="number" min="55" max="90" required></label><small>J3 连接 DRV2605L 与 3 V 两线偏心马达。启用后，按 BOOT 可立即暂停。持续运行的温升、干扰和功耗待实测。</small>
+<div class="row"><span id="heartReport"></span><button type="button" id="retry">检查并解除暂停</button></div></div></details>
+<details id="rulesPanel"><summary>动作规则</summary><p>选模板后可以自由修改。姿态以平放时保存的参考为准。多选部位需要同时满足。</p>
+<div class="chips" id="presets"></div><div id="rules"></div><h3>手机动作</h3><div id="virtuals"></div><p id="overlap"></p></details>
+<details id="aiPanel"><summary>AI 接入</summary>
+<label class="check"><input name="external" type="checkbox">允许外部 AI 会话优先判断</label>
+<small>保存后生成专用授权码。客户端需要保持在线，连接中断后才转交。显示页面不会接管角色。</small>
+<div><button class="link" type="button" id="rotate">重新生成授权码</button></div>
+<label class="check"><input type="checkbox" name="api">启用独立 API</label><div class="form">
+<label>完整 HTTPS 接口地址<input name="url" type="url" placeholder="https://…/v1/chat/completions" maxlength="256" autocomplete="off"></label><label>模型名称<input name="model" maxlength="80"></label><label>API 密钥<input type="password" name="key" autocomplete="new-password" maxlength="256"></label>
+<label class="check"><input type="checkbox" name="forget">清除已保存的 API 密钥</label><small>更换地址需重新输入密钥。仅在可信局域网配置，设备网页使用 HTTP。独立 API 通过 HTTPS 接收角色资料、本次动作和近期实体动作摘要。</small>
+<div class="row"><span id="testResult"></span><button id="test" type="button">测试已保存的连接</button></div></div></details>
+<details><summary>近期记录</summary><p>时间与条数同时限制，条数设为 0 可停用。缩短后不会从历史归档补回。</p>
+<div class="grid"><label>手机回看（分钟）<input name="phoneMinutes" type="number" min="1" max="10080" required></label><label>最多条数（0–100）<input name="phoneCount" type="number" min="0" max="100" required></label><label>AI 参考（分钟）<input name="aiMinutes" type="number" min="1" max="1440" required></label><label>实体动作（0–20）<input name="aiCount" type="number" min="0" max="20" required></label></div>
+<p id="limits"></p><button type="button" id="retDefault" class="link">恢复记录默认值</button></details>
+<details><summary>核心板信息</summary><p id="diag"></p><a href="/settings" class="hardware">配网、校准和固件升级 ↗</a></details>
+<small id="hint">保存会取消仍在等待判断的动作。配对和校准保持不变。只想停下马达时，可直接用陪伴页的停止按钮。</small>
+<button class="primary" id="save">保存设置</button></form></section>
+</main><nav hidden></nav><div hidden role="status" id="toast"></div>
+<dialog id="code"><h2>外部 AI 授权码</h2><p>请现在复制给可信客户端，关闭后不再显示。</p><div class="output alertcode" id="secret"></div><form method="dialog"><button class="primary" style="margin-top:14px">已保存</button></form></dialog>
+<!-- preview-adapter -->
+<script>
+'use strict'
+const $=id=>document.getElementById(id), put=(id,s)=>$(id).textContent=s, esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const preview=typeof window.osPreview==='function', form=$('form'), field=k=>form.elements.namedItem(k), nav=document.querySelector('nav')
+const names=['平常','开心','安心','好奇','兴奋','害羞','保持原样'], owners=['本地规则','外部 AI','独立 API'], modes=['心跳关闭','互动心跳','持续心跳']
+const states={off:'已关闭',paused:'维护中，已暂停',checking:'正在检查驱动',ready:'等待新互动',running:'运行中',playing:'正在双拍',bench:'本机试跳',local_stop:'已在本机暂停',locked:'故障锁定',stop_unconfirmed:'停止未确认，请断电检查',i2c:'未连上驱动',power_fault:'供电异常',driver_fault:'驱动故障',bus_reset:'总线复位',wrong_chip:'驱动不匹配',busy:'驱动占用',timeout:'驱动超时',mode_lost:'驱动复位',storage:'存储异常'}
+const apiText={off:'未开启',idle:'未测试',pending:'等待判断',testing:'测试中',ok:'连接成功',clock:'等待网络校时',wifi:'未连接 Wi-Fi',invalid:'判断格式不符',http_error:'服务返回错误',network_error:'连接失败',memory:'内存不足',psram:'外部内存不可用'}
+const paths=[
+'M3 12l9-8 9 8v8H3z M9 20v-6h6v6',
+'M2 12h5l3-8 4 16 3-8h5',
+'M5 4h14v17H5z M9 9h6 M9 13h6 M9 17h3',
+'M3 7h5m4 0h9M3 17h10m4 0h4M8 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+'M3 18Q3 9 12 9T21 18M8 15v1m8-1v1M10 19q2 2 4 0M5 7Q10 2 18 5M3 4Q8 0 13 1',
+'M9 12V4q2-3 3 0v6-8q2-2 3 1v8-6q2-2 3 0v7-4q3-2 3 1v6q0 7-7 7-4 0-7-4l-5-6q1-3 4-1l3 3Z',
+'M12 19C-5 9 5 0 12 7 19 0 29 9 12 19Z M2 15q2 6 8 7m12-7q-2 6-8 7']
+const icon=i=>' <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'
+const tabs=['home','sense','history','settings']
+nav.innerHTML=tabs.map((t,i)=>`<button data-tab="${t}">${icon(i)}${['陪伴','体感','记录','设置'][i]}</button>`).join('')
+$('actions').innerHTML=['摸头','握手','拥抱'].map((s,i)=>`<button data-touch="${i}">${icon(i+4)}<span>${s}</span></button>`).join('')
+let tab='home',state,config,busy=false,initial=true,dirty=false,logs=[],total=0,filter=0,timer,connected=false
+let token='',supplied=new URLSearchParams(location.hash.slice(1)).get('setup_token')
+if(!preview){
+ token=supplied||sessionStorage.getItem('aidoll_setup_token')||''
+ if(supplied)history.replaceState(null,'',location.pathname)
+}else{
+ document.querySelectorAll('.hardware').forEach(a=>a.hidden=true)
+ for(const k of ['external','api','key','model','url','forget'])field(k).disabled=true
+ $('test').disabled=$('rotate').disabled=true
+}
+function say(s){put('toast',s);$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3400)}
+async function request(query='',body){
+ if(preview)return window.osPreview(query,body)
+ let controller=new AbortController(),t=setTimeout(()=>controller.abort(),6500)
+ try{
+  const r=await fetch('/api/os'+query,{method:body?'POST':'GET',cache:'no-store',headers:{'X-Setup-Token':token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:controller.signal})
+  if(r.status===403||r.status===401){token='';login();throw Error('请使用已配对设备的令牌')}
+  const data=await r.json()
+  if(!r.ok)throw Error(data.error||'请求失败')
+  return data
+ }finally{clearTimeout(t)}
+}
+function login(){connected=false;nav.hidden=true;tabs.forEach(t=>$(t).hidden=true);$('login').hidden=false;put('connection','等待配对')}
+function face(m){
+ const eye=['M88 74v19M192 74v19','M76 86q12-22 24 0M180 86q12-22 24 0','M76 84q12 13 24 0M180 84q12 13 24 0','M88 71v22M192 80v13','M77 71l19 11-19 11M203 71l-19 11 19 11','M78 86h20M182 86h20']
+ $('eyes').setAttribute('d',eye[m]);$('eyes').setAttribute('stroke-width',m===0||m===3?17:8)
+ $('mouth').setAttribute('d',m===3?'M134 105a6 6 0 1 0 12 0 6 6 0 1 0-12 0':m===1||m===4?'M122 101Q140 131 158 101Z':'M125 104Q140 118 155 104')
+ put('caption',['我在这里','见到你真开心','这样就很好','咦，怎么啦','好喜欢！','有一点害羞'][m])
+}
+const bodyNames=mask=>state.inputs.filter(x=>mask&(1<<x.id)).map(x=>x.name).join('、')
+function draw(s){
+ state=s;connected=true;nav.hidden=false;$('login').hidden=true
+ put('connection',preview?'模拟预览 · 未连接硬件':'核心已连接')
+ $('connection').className='tag'+(preview?' warn':'')
+ let alerts=[]
+ if(s.fault)alerts.push(states[s.heart]||'心跳驱动异常')
+ if(s.paused)alerts.push('校准、试读或升级中，互动与心跳已暂停。')
+ if(!s.storage)alerts.push('存储不可用或写入异常，请检查核心板。')
+ if(s.dropped)alerts.push('本轮过期或未入队的动作共 '+s.dropped+' 次。')
+ put('alerts',alerts.join('　'))
+ put('pet',s.name);put('clock',s.clock?new Date(s.clock).toTimeString().slice(0,8):'时间未同步')
+ face(s.mood);put('sub',s.waiting?'正在等待判断 · '+s.action:s.restoring?'等待校时':s.seconds?'约 '+Math.ceil(s.seconds/60)+' 分钟后平复':'陪伴中')
+ put('mood',names[s.mood]+(s.level?' · '+s.level+'%':''));$('power').style.width=s.level+'%'
+ put('owner',owners[s.waiting?s.owner:s.ai]);put('pending',s.waiting?s.waiting+' 个动作待处理':s.ai?'已连接或可用':'核心独立运行')
+ put('heart',modes[s.mode]);put('actual',states[s.heart]||s.heart)
+ put('rhythm',s.mode===2?'目标 '+s.bpm+' 次 / 分':s.mode?'每次最多一组双拍':'自动心跳未启用')
+ $('stop').disabled=!s.mode&&s.heart!=='bench';$('retry').disabled=!s.fault
+ put('heartReport',states[s.heart]||s.heart);put('testResult',preview?'演示不联网':apiText[s.api]||s.api)
+ put('orientation',({moving:'移动中',unknown:'暂无数据',oblique:'倾斜'})[s.orientation]||s.orientation)
+ put('angle',!s.reference?'等待参考或有效数据':s.angle<0?'等待稳定':s.angle+'°')
+ put('channels',s.inputs.filter(c=>c.raw!=null).length+' / '+s.inputs.length+' 路有数据')
+ $('sensors').innerHTML=s.inputs.map(c=>`<article><div class="row"><b>${esc(c.name)}</b><small>CH${c.id}</small></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,100*(c.raw||0)/4095))}%"></i></div><div class="note">${!c.enabled?'未启用':c.raw==null?'无新数据':(c.pressed?'已按下 · ':'')+c.raw+' / '+c.on}</div></article>`).join('')
+ Array.from($('actions').children).forEach((b,i)=>{b.disabled=s.paused;if(config)b.lastChild.textContent=config.virtuals[i].label})
+ put('diag',preview?'模拟数据，所有操作仅在此页生效。':s.device+' · '+s.version+'　片内空闲 '+Math.round(s.freeRam/1024)+' KiB，最低 '+Math.round(s.minRam/1024)+' KiB，PSRAM 空闲 '+Math.round(s.psram/1024)+' KiB，主循环最大间隔 '+s.maxLoopMs+' ms。')
+}
+async function sync(full=false){
+ if(busy||(!token&&!preview)||document.hidden&&!initial)return
+ busy=true
+ try{
+  let s=await request(full?'?view=config':'')
+  if(s.config){state=s;config=s.config;edit();dirty=false}
+  const refresh=tab==='history'&&(!connected||s.recentVersion!==state?.recentVersion||s.recentCount!==state?.recentCount)
+  draw(s)
+  if(refresh)loadLogs(true)
+  if(initial){initial=false;if(!preview)sessionStorage.setItem('aidoll_setup_token',token);show('home')}
+  if(!dirty&&config&&s.revision!==config.revision){const x=await request('?view=config');config=x.config;edit()}
+ }catch(e){
+  connected=false;put('connection','连接中断');$('connection').className='tag warn'
+  put('alerts',token?'显示上一次读取的状态。恢复连接后会自动刷新。':'')
+  Array.from($('actions').children).forEach(b=>b.disabled=true)
+  if(full)say(e.message)
+ }finally{busy=false}
+}
+async function act(op,extra={}){
+ if(busy&&op!=='stop'){say('正在同步，请稍后再试');return}
+ busy=true
+ try{
+  const result=await request('',{op,...extra})
+  if(result.clientKey){put('secret',result.clientKey);$('code').showModal();delete result.clientKey}
+  if(op==='touch')put('response',result.waiting?'已送达，正在等待判断。':'刚刚 · '+config.virtuals[extra.index].label+' · '+names[result.mood])
+  if(['save','rotate','stop'].includes(op)){
+   const saved=await request('?view=config')
+   config=saved.config;edit();dirty=false;draw(saved)
+   say(op==='stop'?'已请求停止，请查看驱动状态':'设置已保存')
+  }else draw(result)
+ }catch(e){say(e.message)}finally{busy=false}
+}
+function show(t){
+ tab=t;tabs.forEach(k=>$(k).hidden=k!==t)
+ for(const b of nav.children)b.setAttribute('aria-current',b.dataset.tab===t)
+ if(t==='history')loadLogs(true)
+ scrollTo(0,0)
+}
+nav.onclick=e=>{let b=e.target.closest('button');if(b)show(b.dataset.tab)}
+$('actions').onclick=e=>{let b=e.target.closest('button');if(b&&connected)act('touch',{index:+b.dataset.touch})}
+$('connect').onclick=()=>{token=$('token').value.trim();$('token').value='';initial=true;if(token)sync(true)}
+$('stop').onclick=()=>act('stop');$('toHeart').onclick=()=>{show('settings');$('heartPanel').open=true;$('heartPanel').scrollIntoView()}
+$('code').onclose=()=>put('secret','')
+$('retry').onclick=()=>{if(confirm('确认接线和供电正常？检查通过后将恢复已选模式。'))act('retry')}
+$('test').onclick=()=>act('test')
+$('rotate').onclick=()=>{if(confirm('旧授权及会话将失效，未保存的修改会被丢弃。继续吗？'))act('rotate',{config:{revision:config.revision}})}
+function age(x){return x<60?'刚刚':x<3600?Math.floor(x/60)+' 分钟前':Math.floor(x/3600)+' 小时前'}
+function renderLogs(){
+ $('filter').innerHTML=['全部','实体动作','手机触屏'].map((t,i)=>`<button aria-current="${i===filter}" data-i="${i}">${t}</button>`).join('')
+ $('records').innerHTML=logs.filter(e=>!filter||(filter===1?!e.source:e.source)).map(e=>`<div class="strip"><div class="row"><b>${esc(e.label)}</b><small>${age(e.age)}</small></div><p>${e.source?'手机触屏':'实体动作 · '+esc(bodyNames(e.mask)||'姿态')} · ${owners[e.owner]} · ${names[e.mood]}${e.beat?' · 已请求双拍':''}</p></div>`).join('')||'<p class="center">当前没有符合条件的记录</p>'
+ $('more').hidden=logs.length>=total
+ put('policy','已读取 '+logs.length+' / '+total+' 条，按最近 '+config.phoneMinutes+' 分钟、最多 '+config.phoneCount+' 条保留。')
+}
+async function loadLogs(reset){
+ try{let data=await request('?view=history&offset='+(reset?0:logs.length));total=data.total;logs=reset?data.items:logs.concat(data.items);renderLogs()}catch(e){say(e.message)}
+}
+$('more').onclick=()=>loadLogs(false);$('refresh').onclick=()=>loadLogs(true)
+$('filter').onclick=e=>{if(e.target.dataset.i!=null){filter=+e.target.dataset.i;renderLogs()}}
+
+const poseNames=['不限姿态','放平','扶起','翻面']
+const templates=['新动作','扶起','放平','握着手扶起','持续按住']
+$('presets').innerHTML=templates.map((t,i)=>`<button type="button" data-add="${i}">＋ ${t}</button>`).join('')
+const options=(arr,v)=>arr.map((t,i)=>`<option value="${i}" ${v===i?'selected':''}>${t}</option>`).join('')
+const num=(label,k,v,min,max)=>`<label>${label}<input data-k="${k}" type="number" min="${min}" max="${max}" value="${v}" required></label>`
+function ruleCard(r,virtual=false){
+ const el=document.createElement('details');el.className='rule'
+ const inputs=state.inputs.slice()
+ for(let i=0;i<16;i++)if((r.mask&(1<<i))&&!inputs.some(c=>c.id===i))inputs.push({id:i,name:'未配置'})
+ el.innerHTML=`<summary></summary><div class="form">
+ <label>动作名称<input data-k="label" maxlength="12" required value="${esc(r.label)}"></label>
+ ${virtual?'':`<div class="chips">${inputs.map(c=>`<label class="check"><input type="checkbox" data-ch="${c.id}" ${r.mask&(1<<c.id)?'checked':''}>${esc(c.name)}${c.enabled?'':' · 未启用'}</label>`).join('')}</div><div class="grid"><label>稳定姿态变化<select data-k="pose">${options(poseNames,r.pose)}</select></label>${num('按住至少（毫秒）','hold',r.hold,0,30000)}</div>`}
+ <div class="grid"><label>情绪偏好<select data-k="mood">${options(names,r.mood)}</select></label>${num('强度（1–100）','level',r.level,1,100)}${num('持续（分钟）','minutes',r.minutes,1,180)}${num('冷却（毫秒）','cooldown',r.cooldown,0,60000)}</div>
+ <label class="check"><input type="checkbox" data-k="beat" ${r.beat?'checked':''}>允许互动心跳双拍</label>
+ <div class="output"></div>
+ ${virtual?'':'<div class="row"><button type="button" data-copy>复制规则</button><button type="button" data-remove class="danger">删除</button></div>'}</div>`
+ $(virtual?'virtuals':'rules').append(el)
+ return el
+}
+function readRule(el){
+ const r={mask:0,pose:0,hold:0}
+ for(const x of el.querySelectorAll('[data-ch]:checked'))r.mask|=1<<x.dataset.ch
+ for(const x of el.querySelectorAll('[data-k]'))r[x.dataset.k]=x.type==='checkbox'?x.checked:x.dataset.k==='label'?x.value:+x.value
+ return r
+}
+function previewRules(){
+ const seen=new Set();let conflict=false
+ for(const el of form.querySelectorAll('.rule')){
+  const r=readRule(el),virtual=el.parentNode.id==='virtuals'
+  const condition=virtual?'手机触屏':[bodyNames(r.mask),r.hold?'按住 '+r.hold+' ms':'',r.pose?poseNames[r.pose]:''].filter(Boolean).join(' + ')||'请选择触发条件'
+  const match=r.mask+'-'+r.hold+'-'+r.pose
+  if(!virtual&&seen.has(match))conflict=true
+  seen.add(match)
+  const unavailable=r.pose&&!state.reference||state.inputs.filter(c=>c.enabled&&(r.mask&(1<<c.id))).reduce((mask,x)=>mask|(1<<x.id),0)!==r.mask
+  el.querySelector('summary').textContent=r.label+' · '+condition+(unavailable?'（待启用）':'')
+  let minutes=Math.min(+field('high').value,Math.max(+field('low').value,r.minutes))
+  el.querySelector('.output').textContent='在线时等待 AI 判断。离线时'+names[r.mood]+(r.mood&&r.mood!==6?'约 '+minutes+' 分钟':'')+'，'+(r.beat&&field('mode').value==='1'?'可请求一组双拍。':'不请求双拍。')
+ }
+ put('overlap',conflict?'存在重复条件，请调整后再保存。':'同时满足时，依次优先姿态变化、更多部位、更长按住时间和靠前的规则。')
+ put('limits','手机回看最多 '+field('phoneCount').value+' 条，AI 参考最多 '+field('aiCount').value+' 条。'+(+field('phoneMinutes').value>+field('aiMinutes').value?'手机时间范围更长。':+field('phoneMinutes').value===+field('aiMinutes').value?'两组时间范围相同。':'AI 时间范围更长。'))
+}
+function edit(){
+ for(const x of form.elements)if(x.name&&x.name in config){
+  if(x.type==='checkbox')x.checked=config[x.name];else x.value=config[x.name]
+ }
+ field('key').value='';field('key').placeholder=config.hasKey?'密钥已保存，留空保持不变':'输入密钥'
+ field('forget').checked=false;$('rotate').hidden=!config.external
+ $('rules').replaceChildren();$('virtuals').replaceChildren()
+ config.rules.forEach(r=>ruleCard(r));config.virtuals.forEach(r=>ruleCard(r,true));previewRules()
+}
+form.oninput=()=>{dirty=true;previewRules()}
+form.onclick=e=>{
+ const d=e.target.dataset
+ if('remove'in d){e.target.closest('.rule').remove();form.oninput()}
+ if('add'in d||'copy'in d){
+  if($('rules').children.length>=16)return say('最多 16 条，先删除一条未用规则。')
+  let i=+d.add
+  let ch=state.inputs.find(c=>c.name.includes('手'))||state.inputs[0]
+  let r='copy'in d?readRule(e.target.closest('.rule')):{label:templates[i],mask:i===1||i===2||!ch?0:1<<ch.id,hold:i>=3?2000:0,pose:[0,2,1,2,0][i],mood:[1,3,2,1,1][i],level:65,minutes:10,cooldown:1200,beat:i!==1&&i!==2}
+  let el=ruleCard(r);el.open=true;form.oninput();el.scrollIntoView()
+ }
+}
+$('retDefault').onclick=()=>{for(const [k,v] of Object.entries({phoneMinutes:1440,phoneCount:50,aiMinutes:10,aiCount:5}))field(k).value=v;form.oninput()}
+$('reload').onclick=()=>{if(!dirty||confirm('丢弃未保存的修改？'))sync(true)}
+const revealInvalid=e=>{for(let p=e.target;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true}
+form.addEventListener('invalid',revealInvalid,true)
+form.onsubmit=e=>{
+ e.preventDefault()
+ const v={revision:config.revision}
+ for(const x of form.elements)if(x.name){
+  if(x.name==='key'&&!x.value)continue
+  v[x.name]=x.type==='checkbox'?x.checked:x.type==='number'||x.name==='mode'?+x.value:x.value.trim()
+ }
+ v.rules=Array.from($('rules').children,readRule);v.virtuals=Array.from($('virtuals').children,readRule)
+ if(!v.name||v.low>v.high)return say('请核对名字和情绪上下限')
+ if(v.rules.some(r=>!r.mask&&!r.pose||r.hold&&!r.mask))return say('请为规则选择部位或姿态，持续按住需选部位')
+ if(new Set(v.rules.map(r=>[r.mask,r.hold,r.pose].join())).size!==v.rules.length)return say('动作触发条件重复，请修改或删除')
+ if(['phoneMinutes','phoneCount','aiMinutes','aiCount'].some(k=>v[k]<config[k])&&!confirm('超出新范围的近期记录会被移除。确定保存？'))return
+ act('save',{config:v})
+}
+if(!token&&!preview)login();else sync(true)
+if(!preview&&!token&&supplied===null){
+ fetch('/api/setup',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(r=>{if(r&&r.token&&!token){token=r.token;sync(true)}}).catch(()=>{})
+}
+setInterval(()=>sync(initial),1500)
+</script></body></html>

@@ -8,7 +8,7 @@
 #include <esp32-hal-rgb-led.h>
 #include "gen2_board.h"
 
-// Assembled-board default: physical CH0; preserve every existing saved configuration.
+// Blank RevE boots as a standalone core. Existing channel configuration wins.
 static WebServer web(80);
 static DNSServer dns;
 static Preferences prefs;
@@ -21,7 +21,13 @@ static int lastWifi=-1;
 static constexpr int LED_PIN=Gen2::StatusLed;
 static bool scanBusy=false;
 static uint32_t scanStartedAt=0;
+#if defined(GEN2_REVE)
+static const char* VERSION="doll-lab-0.3.0";
+#elif !defined(GEN2_HEARTBEAT_BENCH)
 static const char* VERSION="doll-lab-0.1.4";
+#else
+static const char* VERSION="doll-lab-0.1.5";
+#endif
 static const char* PROTOCOL="2025-11-25";
 
 static String encode(const JsonDocument &d){String s;serializeJson(d,s);return s;}
@@ -40,6 +46,8 @@ static void sendJson(int code,const JsonDocument &d);
 static void remoteStatus(JsonObject out);
 static void status(JsonObject o){
  o["network_mode"]=networkModeName();o["config_ap_open"]=configAP;o["setup_window_supported"]=true;o["setup_remaining_sec"]=(setupWindow.remaining(millis())+999)/1000;o["setup_password_required"]=!setupAPPassword.isEmpty();o["setup_button_gpio"]=SETUP_BUTTON_PIN;
+ o["setup_hotspot_always_on"]=setupHotspotAlwaysOn;
+ o["setup_pairing_handoff_sec"]=SETUP_HANDOFF_WAIT_SEC;
  if(networkReady())o["wifi_rssi_dbm"]=WiFi.RSSI();else o["wifi_rssi_dbm"]=nullptr;
  o["wifi_radio_mode"]=(int)WiFi.getMode();o["ap_actual_ssid"]=WiFi.softAPSSID();o["ap_mac"]=WiFi.softAPmacAddress();
  o["ap_start_error"]=apStartError;o["ap_start_attempts"]=apStartAttempts;
@@ -51,8 +59,11 @@ static void status(JsonObject o){
  o["firmware"]=VERSION;o["device_id"]=apName;o["uptime_ms"]=millis();o["free_heap"]=ESP.getFreeHeap();
  o["minimum_free_heap"]=ESP.getMinFreeHeap();o["largest_free_block"]=ESP.getMaxAllocHeap();o["retired_channel_count"]=retiredChannelCount;
  o["feature_set"]="resistive-inputs-v1";
+#ifdef GEN2_REVE
+ o["empathy_os"]=true;
+#endif
  o["flash_id"]=prefs.getString("flash_id","");o["factory_profile"]=prefs.getString("profile","legacy");
- o["configuration_url"]="http://192.168.4.1/";o["configuration_hotspot"]=deviceName;o["device_name"]=deviceName;
+ o["configuration_url"]="http://192.168.4.1/setup";o["configuration_hotspot"]=deviceName;o["device_name"]=deviceName;
  o["wifi_connected"]=networkReady();o["wifi_associated"]=WiFi.status()==WL_CONNECTED;o["wifi_status"]=(int)WiFi.status();o["ssid"]=ssid;
  o["ip"]=WiFi.localIP().toString();o["ap_ip"]=WiFi.softAPIP().toString();o["ap_ssid"]=deviceName;
  o["hostname"]=deviceHostname()+".local";o["mdns_active"]=mdnsActive;
@@ -112,6 +123,9 @@ static void resultText(JsonDocument &out,const JsonDocument &data,bool error=fal
  JsonObject r=out["result"].to<JsonObject>();r["isError"]=error;
  JsonObject c=r["content"].to<JsonArray>().add<JsonObject>();c["type"]="text";c["text"]=encode(data);
 }
+#ifdef GEN2_REVE
+namespace Empathy { static void resetFor(const String& name); }
+#endif
 static JsonDocument rpc(const JsonDocument &in){
  JsonDocument out;out["jsonrpc"]="2.0";out["id"]=in["id"];
  if(in["jsonrpc"]!="2.0"||!in["method"].is<String>()){rpcError(out,-32600,"Invalid Request");return out;}
@@ -130,6 +144,22 @@ static JsonDocument rpc(const JsonDocument &in){
   if(name=="get_channel_capabilities"){channelCapabilities(data.to<JsonObject>());}
 
   else if(name=="get_channel_config"){encodeChannels(data.to<JsonObject>());}
+  else if(name=="get_gen2_live"){
+   Gen2::live(data.to<JsonObject>());
+  }
+  else if(name=="set_gen2_inspection"){
+   const String scope=a["scope"]|"";
+   if(scope!="off"&&scope!="a"&&scope!="b"&&scope!="both"){rpcError(out,-32602,"Choose a, b, both or off");return out;}
+   if(scope!="off" && calibration.engaged){rpcError(out,-32602,"请先结束或取消校准");return out;}
+   if(scope!="off" && Gen2::powerFault()){rpcError(out,-32602,"模块供电故障，请断电检查线束");return out;}
+   Gen2::inspect(scope=="off"?0:scope=="a"?0x0f:scope=="b"?0xf0:0xff);
+   Gen2::live(data.to<JsonObject>());
+  }
+  else if(name=="set_gen2_pose_reference"){
+   String error;
+   if(!Gen2::savePoseReference(a["action"]|"",prefs,error)){rpcError(out,-32602,error.c_str());return out;}
+   Gen2::status(data.to<JsonObject>());
+  }
   else if(name=="set_gen2_pressure_banks"){
    for(const auto &touch:touches)if(touch.active&&!touch.simulated){rpcError(out,-32602,"Release physical pressure before rebinding");return out;}
    if(calibration.engaged){rpcError(out,-32602,"Finish or cancel calibration before rebinding");return out;}
@@ -143,7 +173,7 @@ static JsonDocument rpc(const JsonDocument &in){
   else if(name=="set_input_enabled"){String error;if(!setInputEnabled(a,error)){rpcError(out,-32602,error.c_str());return out;}readChannels(data.to<JsonObject>());}
   else if(name=="get_operating_mode"){operatingMode(data.to<JsonObject>());}
   else if(name=="set_operating_mode"){String error;if(!setOperatingMode(a,error)){rpcError(out,-32602,error.c_str());return out;}operatingMode(data.to<JsonObject>());}
-  else if(name=="capture_pressure_calibration"){String error;if(!captureCalibration(a,error)){rpcError(out,-32602,error.c_str());return out;}calibrationStatus(data.to<JsonObject>());}
+  else if(name=="capture_pressure_calibration"){String error;if(!captureCalibration(a,error)){rpcError(out,-32602,error.c_str());return out;}Gen2::inspect(0);calibrationStatus(data.to<JsonObject>());}
   else if(name=="get_pressure_calibration"){calibrationStatus(data.to<JsonObject>());}
   else if(name=="apply_pressure_calibration"){String error;if(!applyCalibration(error)){rpcError(out,-32602,error.c_str());return out;}calibrationStatus(data.to<JsonObject>());}
   else if(name=="cancel_pressure_calibration"){calibration.engaged=false;calibration.capturing=false;calibrationStatus(data.to<JsonObject>());}
@@ -174,6 +204,9 @@ static JsonDocument rpc(const JsonDocument &in){
    String error;if(!simulateInput(a,error)){rpcError(out,-32602,error.c_str());return out;}
    status(data.to<JsonObject>());
   }else{rpcError(out,-32602,"Unknown tool");return out;}
+#ifdef GEN2_REVE
+  Empathy::resetFor(name);
+#endif
   resultText(out,data);
  }else{rpcError(out,-32601,"Method not found");}
  return out;
@@ -197,6 +230,9 @@ static void sendJson(int code,const JsonDocument &d){web.sendHeader("Cache-Contr
 #include "channel_editor_asset.h"
 #include "ota_manager_asset.h"
 #include "pairing_asset.h"
+#ifdef GEN2_REVE
+#include "os_http.h"
+#endif
 
 static void serialCommand(const String &line){
  JsonDocument in,out;if(deserializeJson(in,line)){out["error"]="invalid JSON";serialJson(out);return;}
@@ -213,8 +249,11 @@ static void serialCommand(const String &line){
    if(!in["password"].is<String>()||(in["password"].as<String>().length()>0&&(in["password"].as<String>().length()<8||in["password"].as<String>().length()>63))){out["error"]="Hotspot password: empty or 8..63 bytes";if(in["serial_request_id"].is<String>())out["serial_request_id"]=in["serial_request_id"];serialJson(out);return;}
    setupAPPassword=in["password"].as<String>();prefs.putString("setup_psk",setupAPPassword);
   }
-  if(in["enabled"].is<bool>()&&!in["enabled"].as<bool>())closeConfigAP();else openConfigAP(NetworkMode::SETUP);
-  out["ok"]=true;out["setup_remaining_sec"]=(setupWindow.remaining(millis())+999)/1000;
+  if(in["enabled"].is<bool>()&&!in["enabled"].as<bool>()){
+   if(setSetupHotspotAlwaysOn(false)){setupHandoffId="";closeConfigAP();out["ok"]=true;}
+   else{out["ok"]=false;out["error"]="Could not save hotspot settings";}
+  }else{openConfigAP(NetworkMode::SETUP);out["ok"]=true;}
+  out["setup_remaining_sec"]=(setupWindow.remaining(millis())+999)/1000;
  }
  else if(cmd=="scan")scanWifi(out.to<JsonObject>(),in["start"]|false);
  else if(cmd=="setup"){out["ap_ssid"]=deviceName;out["device_name"]=deviceName;out["ap_password"]=apPass;out["admin_user"]=adminUser;out["auth_enabled"]=adminAuthEnabled;out["mcp_token"]=token;}
@@ -256,7 +295,13 @@ void setup(){
  setLed(false);Serial.setRxBufferSize(16384);Serial.setTxBufferSize(32768);Serial.setTxTimeoutMs(500);Serial.begin(115200);prefs.begin("doll-lab",false);
  Gen2::begin(prefs);
  // A blank board receives safe defaults. Updates never overwrite saved calibration.
- if(!prefs.isKey("token")&&!prefs.isKey("channels")&&!prefs.isKey("chcfg_blob")){prefs.putString("profile","gen2-pressure-ch0-v1");}
+ if(!prefs.isKey("token")&&!prefs.isKey("channels")&&!prefs.isKey("chcfg_blob")){
+#ifdef GEN2_REVE
+  prefs.putString("profile","gen2-reve-core");
+#else
+  prefs.putString("profile","gen2-pressure-ch0-v1");
+#endif
+ }
  touchInit();
  String identity=prefs.getString("identity","");
  if(identity.isEmpty()){uint64_t mac=ESP.getEfuseMac();char suffix[7];snprintf(suffix,sizeof(suffix),"%06lx",(unsigned long)(mac&0xffffff));identity=String(suffix);}
@@ -267,6 +312,10 @@ void setup(){
  ssid=prefs.getString("ssid","");password=prefs.getString("pass","");mcpEnabled=prefs.getBool("mcp",true);
  adminAuthEnabled=prefs.getBool("admin_auth",false);adminPasswordSet=prefs.getBool("admin_set",false);adminUser=prefs.getString("admin_user","admin");
  eventStorageInit();networkInit();remoteInit();
+#ifdef GEN2_REVE
+ Empathy::begin();
+ Empathy::routes();
+#endif
  const char* headers[]={"Authorization","Origin","X-Setup-Token","MCP-Protocol-Version"};web.collectHeaders(headers,4);
  auto fullPage=[](){web.sendHeader("Content-Encoding","gzip");web.send_P(200,"text/html; charset=utf-8",(const char*)DEVICE_PAGE_GZIP,sizeof(DEVICE_PAGE_GZIP));};
  auto setupPage=[](){web.sendHeader("Content-Encoding","gzip");web.send_P(200,"text/html; charset=utf-8",(const char*)SETUP_PAGE_GZIP,sizeof(SETUP_PAGE_GZIP));};
@@ -286,13 +335,40 @@ void setup(){
   JsonDocument in,out;if(web.arg("plain").length()>256||deserializeJson(in,web.arg("plain"))){web.send(400,"text/plain","Invalid JSON");return;}
   String action=in["action"]|"";
   if(action=="open"){if(web.client().localIP()==WiFi.softAPIP()){web.send(403,"text/plain","Use BOOT to reopen the pairing window");return;}openConfigAP(NetworkMode::SETUP);}
-  else if(action=="close"){closeSetupAt=millis()+300;}
+  else if(action=="close"){
+   const bool afterWifi=in["after_wifi"]|false;
+   String handoffId;
+   if(!in["handoff_id"].isNull()){
+    handoffId=in["handoff_id"].as<String>();
+    if(!in["handoff_id"].is<String>()||handoffId.isEmpty()||handoffId.length()>64){web.send(400,"text/plain","Invalid handoff ID");return;}
+    if(!afterWifi||!configAP||web.client().localIP()!=WiFi.softAPIP()){web.send(403,"text/plain","Start handoff from the temporary hotspot");return;}
+   }
+   if(afterWifi){
+    if(setupHotspotAlwaysOn){out["error"]="热点常开已启用。";sendJson(409,out);return;}
+    if(!networkReady()){out["error"]="家庭 Wi-Fi 尚未连通，临时热点仍开启。";sendJson(409,out);return;}
+   }
+   if(!setSetupHotspotAlwaysOn(false)){out["error"]="热点设置保存失败。";sendJson(500,out);return;}
+   scheduleConfigAPClose(handoffId);
+  }else if(action=="always_on"&&in["enabled"].is<bool>()){
+   if(!setSetupHotspotAlwaysOn(in["enabled"].as<bool>())){out["error"]="热点设置保存失败。";sendJson(500,out);return;}
+  }
   else if(action=="password"&&in["password"].is<String>()){
    String value=in["password"].as<String>();
    if(!value.isEmpty()&&(value.length()<8||value.length()>63)){web.send(400,"text/plain","Password: empty or 8..63 bytes");return;}
    setupAPPassword=value;prefs.putString("setup_psk",value);
   }else{web.send(400,"text/plain","Invalid hotspot action");return;}
-  out["ok"]=true;out["setup_remaining_sec"]=(setupWindow.remaining(millis())+999)/1000;sendJson(200,out);
+  out["ok"]=true;out["setup_hotspot_always_on"]=setupHotspotAlwaysOn;out["config_ap_open"]=configAP;
+  out["setup_remaining_sec"]=(setupWindow.remaining(millis())+999)/1000;sendJson(200,out);
+ });
+ web.on("/api/pairing/confirm",HTTP_POST,[]{
+  // A saved phone connection proves possession of the device token over the station interface.
+  if(!networkReady()||web.client().localIP()!=WiFi.localIP()||!originOK()||web.header("X-Setup-Token")!=token){web.send(403,"text/plain","Forbidden");return;}
+  JsonDocument in,out;
+  if(web.arg("plain").length()>128||deserializeJson(in,web.arg("plain"))||!in["handoff_id"].is<String>()){
+   web.send(400,"text/plain","Invalid handoff ID");return;
+  }
+  bool confirmed=confirmSetupHandoff(in["handoff_id"].as<String>());
+  out["confirmed"]=confirmed;sendJson(confirmed?200:409,out);
  });
  web.on("/api/security",HTTP_POST,[]{
   if(!admin())return;
@@ -350,12 +426,21 @@ void setup(){
 void loop(){
  otaTick();
  if(!otaActive&&!otaCommitted)touchTick();
+#ifdef GEN2_REVE
+ Empathy::tick();
+#elif defined(GEN2_HEARTBEAT_BENCH)
+ Gen2::tickHeartbeatBench(!otaActive && !otaCommitted && !calibration.engaged);
+#endif
  if(scanBusy && (WiFi.scanComplete()>=0 || millis()-scanStartedAt>25000))scanBusy=false;
  web.handleClient();if(configAP)dns.processNextRequest();
  while(Serial.available()){char c=Serial.read();if(c=='\n'){if(serialLine.length())serialCommand(serialLine);serialLine="";}else if(c!='\r'){if(serialLine.length()<16384)serialLine+=c;else serialLine="";}}
- networkTick();
+ networkTick(!otaActive&&!otaCommitted);
  discoveryTick();
+#ifdef GEN2_REVE
+ if(!Empathy::exchanging) remoteTick();
+#else
  remoteTick();
+#endif
  int state=WiFi.status();if(state!=lastWifi){lastWifi=state;JsonDocument d;d["event"]="wifi";d["status"]=state;d["ip"]=WiFi.localIP().toString();serialJson(d);}
  delay(1);
 }

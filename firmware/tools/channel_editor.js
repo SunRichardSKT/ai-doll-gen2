@@ -165,7 +165,135 @@ function renderGen2Hardware(hardware) {
  }
 }
 
+const benchQuality = {
+ off:'未采集', waiting:'等待采样', stale:'读数过期', i2c_unavailable:'总线未初始化',
+ ads1115_start_failed:'启动失败', ads1115_read_failed:'读取失败', ads1115_timeout:'转换超时',
+ ads1115_config_changed:'配置变化', disconnected:'连接中断'
+};
+const heartbeatStates = {
+ idle:'等待按键', playing:'双拍中', interval:'组间等待', done:'已完成', cancelled:'已取消',
+ driver_fault:'驱动故障', power_fault:'端口供电故障', bus_reset:'总线已复位', wrong_chip:'驱动型号不符',
+ busy:'驱动忙', i2c:'未收到驱动响应', timeout:'驱动超时', mode_lost:'驱动模式变化',
+ start_unconfirmed:'启动未确认',stop_unconfirmed:'停止未确认，请断电检查'
+};
+let benchLast=null, benchBusy=false, benchRevision=0;
+function drawBench(hw) {
+ benchLast=hw;
+ const fault=hw?.power_fault;
+ $('boardId').textContent=hw ? (hw.carrier || 'S3')+' · '+hw.chip : '离线';
+ $('railStatus').textContent=hw ? (fault?'检测到故障':'未触发') : '—';
+ const line=hw?.sda_low || hw?.scl_low;
+ $('lineStatus').textContent=!hw?'—':!hw.external_i2c_ready?'未初始化':line ?
+   [hw.sda_low?'SDA 低':'',hw.scl_low?'SCL 低':''].filter(Boolean).join(' / ') : '空闲 · 累计异常 '+hw.external_i2c_errors;
+ $('ramCheck').textContent=hw ? [hw.flash_bytes,hw.psram_heap_bytes].map(x=>x?(x/1048576).toFixed(1)+' MiB':'未检出').join(' / '):'—';
+ const aux=hw?.expander;
+ $('auxPins').textContent=aux?.valid ? Array.from({length:6},(_,i)=>(aux.inputs>>i)&1).join(' ') : aux?'无读数':'—';
+ const warnings=[];
+ if(!hw)warnings.push('未收到核心数据，已清空本页读数。');
+ else{
+  if(fault)warnings.push('请断电检查各模块供电。');
+  if(line)warnings.push('总线电平低，若持续出现，请断电检查共享总线线束。');
+  if(hw.flash_bytes!==16777216 || !hw.psram_heap_bytes)warnings.push('请核对 N16R8 型号与固件配置。');
+  if(aux && !aux.valid)warnings.push('U17 暂无有效数据，累计异常 '+aux.errors+' 次。');
+  if(hw.imu?.stalled)warnings.push('BMI270 数据停止更新，正在重试。');
+ }
+ $('benchAlert').textContent=warnings.join(' ');
+ const imu=hw?.imu;
+ const face=imu?.orientation;
+ $('poseFace').textContent=!imu?.valid?'无有效数据':!imu.stable?'移动或尚未稳定':face==='oblique'?'斜放':face+' 朝上';
+ $('poseDelta').textContent=Number.isFinite(imu?.relative_deg)?imu.relative_deg.toFixed(1)+'°':
+   !hw?'—':imu?.reference_saved?'等待稳定':'未记录';
+ $('poseSave').disabled=!imu?.stable;
+ $('poseClear').disabled=!imu?.reference_saved;
+ const hb=hw?.heartbeat_bench;
+ $('heartSection').hidden=!hb;
+ $('heartResult').textContent=hb?(heartbeatStates[hb.state]||hb.state)+' · 已完成 '+hb.pairs+' 组':'';
+ $('benchRoutes').textContent=(hw?.pressure_banks||[]).map((bank,i)=>
+   (i?'B':'A')+' · 0x'+bank.address.toString(16)+(bank.mux_address?' 经 0x'+bank.mux_address.toString(16)+' / CH'+bank.channel:' 直连')).join('　');
+ const running=hw?.inspection_ms>0;
+ $('inspectStart').disabled=!hw || running || !!fault;
+ $('inspectStop').disabled=!running;
+ $('inspectExport').disabled=!hw?.ports?.some(p=>p.samples||p.failures);
+ $('inspectClock').textContent=!hw?'离线':running?'剩余 '+Math.ceil(hw.inspection_ms/1000)+' 秒':
+   hw.ports.some(p=>p.samples||p.failures)?'已结束 · 保留本轮统计':'仅显示已启用端口';
+ for(let i=0;i<8;i++){
+  const row=hw?.ports?.[i], el=$('benchPort'+i);
+  const ok=row?.quality==='ok' && Number.isFinite(row.raw) && Number.isFinite(row.mv);
+  el.dataset.state=ok?'ok':!row||['off','waiting'].includes(row.quality)?'idle':'bad';
+  el.querySelector('b').textContent=ok?String(row.raw):benchQuality[row?.quality||'disconnected']||'读数异常';
+  el.querySelector('progress').value=ok?row.raw:0;
+  el.querySelector('.voltage').textContent=ok?row.mv+' mV':'— mV';
+  el.querySelector('.range').textContent=(row?.samples?'范围 '+row.min_raw+'–'+row.max_raw:'范围 —')+
+    (row?.failures?' · 异常 '+row.failures+' 次':'');
+ }
+}
+async function refreshBench(name='get_gen2_live',args={}) {
+ const poll=name==='get_gen2_live';
+ if(poll&&(benchBusy||document.hidden||$('benchPanel').hidden))return;
+ const revision=++benchRevision;
+ benchBusy=true;
+ try{
+  const result=await tool(name,args);
+  if(revision!==benchRevision)return;
+  $('benchFeedback').textContent=result.inspection_ms>0?'请依次按下和松开各路压力片。':'';
+  drawBench(result);
+ }catch(error){
+  if(revision===benchRevision){
+   if(poll)drawBench(null);
+   $('benchFeedback').textContent=error.message;
+  }
+ }finally{if(revision===benchRevision)benchBusy=false;}
+}
+function benchCSV(hw) {
+ const rows=['板,物理口,插座,地址,扩展地址,分支,有效样本,最低raw,最高raw,当前状态,当前raw,当前mV,本轮板级异常次数'];
+ for(const row of hw.ports){
+  const i=row.port,b=hw.pressure_banks[i>>2];
+  rows.push([i<4?'A':'B',i,'J'+(i%4+2),b.address,b.mux_address,b.channel,row.samples,row.min_raw,row.max_raw,
+   row.quality,row.quality==='ok'?row.raw:null,row.quality==='ok'?row.mv:null,row.failures].join(','));
+ }
+ return '\ufeff'+rows.join('\r\n')+'\r\n';
+}
+function installBench() {
+ for(let i=0;i<8;i++){
+  const el=document.createElement('div');
+  el.className='port';el.id='benchPort'+i;
+  const label=(i<4?'A':'B')+' · J'+(i%4+2)+' / 口 '+i;
+  el.innerHTML='<small>'+label+'</small><b>—</b><progress value="0" max="4095" aria-label="'+label+'"></progress><small class="voltage">— mV</small><small class="range">范围 —</small>';
+  $('benchPorts').append(el);
+ }
+ $('inspectStart').onclick=()=>refreshBench('set_gen2_inspection',{scope:$('inspectScope').value});
+ $('inspectStop').onclick=()=>refreshBench('set_gen2_inspection',{scope:'off'});
+ $('inspectExport').onclick=()=>{
+  if(!benchLast)return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([benchCSV(benchLast)],{type:'text/csv;charset=utf-8'}));
+  link.download='Gen2-pressure-'+Date.now()+'.csv';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+ };
+ for(const [id,action] of [['poseSave','capture'],['poseClear','clear']]){
+  $(id).onclick=async()=>{
+   if(action==='clear'&&!confirm('清除保存的装机参考姿态？'))return;
+   try{
+    await tool('set_gen2_pose_reference',{action});
+    $('poseFeedback').textContent=action==='clear'?'已清除参考姿态。':'已保存，重启后继续使用。';
+    await refreshBench();
+   }catch(error){$('poseFeedback').textContent=error.message;}
+  };
+ }
+ for(const [id,hub] of [['directPreset',false],['hubPreset',true]]){
+  $(id).onclick=()=>{
+   for(const i of [0,1]){
+    $('gen2Address'+i).value=hub?72:72+i;
+    $('gen2Hub'+i).value=hub?112:0;
+    $('gen2HubPort'+i).value=i;
+   }
+   $('gen2BankForm').onchange();
+  };
+ }
+ setInterval(()=>refreshBench(),450);
+}
 function installGen2Hardware() {
+ installBench();
  const fields = $('gen2BankFields');
  const result = $('gen2BankResult');
  for (const index of [0, 1]) {
@@ -219,7 +347,8 @@ function renderDiagnostics(d){
 }
 const diagnosticQuality = {
  ok: '正常', not_sampled: '等待读数', disabled: '通道已关闭', inputs_disabled: '体感采样已停用',
- stale: '读数已过期', ads1115_start_failed: '体感板未响应', ads1115_read_failed: '体感板读取失败'
+  stale: '读数已过期', ads1115_start_failed: '体感板未响应', ads1115_read_failed: '体感板读取失败',
+  ads1115_timeout: '转换超时', ads1115_config_changed: 'ADC 配置发生变化'
 };
 function drawDiagnostic(){
  const v=diagnosticValues.find(v=>v.channel===Number($('diagnosticChannel').value));if(!v)return;

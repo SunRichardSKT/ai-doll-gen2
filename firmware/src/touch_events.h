@@ -139,14 +139,20 @@ static void touchInit(){
    resumeInputs=stored["resume_inputs"].is<bool>()&&stored["resume_inputs"].as<bool>();
   }
  }
- // Only a genuinely blank installation gets the physical CH0 default.
+ // A standalone RevE should not poll missing ADS1115s or generate touch events.
  // Older manual/calibrated configurations, including invalid saved data, remain untouched.
  if(!prefs.isKey("token")&&!prefs.isKey("channels")&&!prefs.isKey("chcfg_blob")){
+#ifdef GEN2_REVE
+  for(int i=0;i<8;i++)channels[i].enabled=false;
+  resumeInputs=false;
+#else
   for(int i=0;i<8;i++)channels[i].enabled=(i==0);
-  resumeInputs=true;String error;
-  if(!persistChannels(channels,error,true))resumeInputs=false;
+  resumeInputs=true;
+#endif
+  String error;
+  if(!persistChannels(channels,error,resumeInputs))resumeInputs=false;
  }
- // No actuator can resume automatically after reboot.
+ // Start disarmed. Only RevE OS can subsequently request a checked heartbeat.
  disarmOutputs();
  if(resumeInputs)applyInputEnabled(true);
 }

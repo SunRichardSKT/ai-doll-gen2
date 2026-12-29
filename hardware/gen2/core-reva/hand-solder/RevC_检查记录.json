@@ -1,0 +1,123 @@
+{
+ "revision": "RevC",
+ "date": "2026-12-14",
+ "license": "CERN-OHL-S-2.0",
+ "file": "二代核心_RevC_手焊核心板.epro2",
+ "sha256": "7b5aa8ce9d8095487d531a8ff8c794b54c970fc6dd65b96cdc1bb1cd6793bc13",
+ "components": 66,
+ "pads": 267,
+ "nets": 60,
+ "tracks": 871,
+ "vias": 51,
+ "pours": 2,
+ "board_mm": [
+  68,
+  63
+ ],
+ "reloaded_twice": true,
+ "schematic": {
+  "fatal": 0,
+  "error": 0,
+  "warn": 0,
+  "info": 0,
+  "unknown": 0,
+  "total": 0
+ },
+ "pcb_drc": {
+  "passed": true,
+  "total": 0,
+  "counts": {},
+  "violations": [],
+  "nativeResult": {
+   "passed": true,
+   "violations": []
+  }
+ },
+ "pcb_check": {
+  "summary": {
+   "danglingEnds": 0,
+   "acuteAngles": 2,
+   "nonOrthogonal": 3,
+   "trackOverPad": 0,
+   "clearance": 0,
+   "silkscreenFlipped": 0,
+   "overlappingVias": 0,
+   "singleLayerVias": 0,
+   "widthMismatches": 13,
+   "duplicateSegments": 0,
+   "parallelCoupling": 63,
+   "antennaKeepout": 0,
+   "netlessPours": 0,
+   "viaCrossesPlane": 0,
+   "floatingIslands": 0,
+   "powerNotPoured": 0,
+   "netlessViaInPad": 0,
+   "widthUnderSpec": 1,
+   "silkOverPad": 0,
+   "silkOffBoard": 0,
+   "decapTooFar": 0,
+   "viaInPad": 0,
+   "copperNearEdge": 0,
+   "fiducialMissing": 1,
+   "zoneViolation": 0,
+   "internalOnEdge": 0,
+   "connectorPlugClearance": 7,
+   "connectorMatingBlocked": 0,
+   "connectorOpeningInward": 0,
+   "errors": 0,
+   "warnings": 76,
+   "total": 90
+  },
+  "limitations": [
+   "77 pad(s) have captured source shapes unsupported by exact pad-contact inspection"
+  ],
+  "passed": false,
+  "incomplete": true
+ },
+ "spacing_mm": {
+  "part": [
+   0.8066989200000005,
+   "R3",
+   "U2"
+  ],
+  "pad": [
+   0.26670000000000016,
+   "U6.3",
+   "U6.4"
+  ],
+  "padToEdge": [
+   0.8589000000000058,
+   "J6.1"
+  ],
+  "boss": [
+   3.9624265600000044,
+   "U7",
+   "(16.75, 4)"
+  ],
+  "silk": [
+   0.4272000600000041,
+   "Q2",
+   "R9"
+  ],
+  "textEdge": [
+   1.0936010800000062,
+   "J5"
+  ],
+  "textPad": [
+   0.20923250000000237,
+   "Q2",
+   "Q2.3"
+  ],
+  "textBody": [
+   0.18171141532266288,
+   "R11",
+   "U8"
+  ],
+  "textHole": [
+   4.311062684698694,
+   "C12",
+   "(51.25, 4)"
+  ]
+ },
+ "physical_test": false
+}

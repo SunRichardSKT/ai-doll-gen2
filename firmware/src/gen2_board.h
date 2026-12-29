@@ -22,7 +22,26 @@ struct PressureSample {
 
 void begin(Preferences& preferences);
 void tick(uint8_t pressureMask);
+void inspect(uint8_t mask);
+void live(JsonObject out);
+bool savePoseReference(const String& action, Preferences& preferences, String& error);
+#ifdef GEN2_HEARTBEAT_BENCH
+void tickHeartbeatBench(bool allowed);
+#ifdef GEN2_REVE
+bool osPose(int& angle);
+bool inspecting();
+uint32_t busResets();
+const char* currentOrientation();
+bool heartBusy();
+const char* heartState();
+void stopHeart();
+bool checkHeart();
+bool pulse(bool soft);
+void serviceHeart();
+#endif
+#endif
 void disarm();
+bool powerFault();
 const PressureSample& pressure(uint8_t index);
 void status(JsonObject out);
 bool savePressureRoutes(JsonVariantConst input, Preferences& preferences, String& error);

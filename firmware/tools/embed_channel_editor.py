@@ -58,6 +58,8 @@ def write_header(target,symbol,data,origin):
 
 def build_assets(root):
     build_tool_catalog(root)
+    write_header(root/'src/os_page_asset.h','OS_PAGE_GZIP',
+                 gzip_asset((root/'src/os_page.html').read_bytes()),'src/os_page.html')
     for name, symbol in (('wifi_feedback','WIFI_FEEDBACK_GZIP'), ('channel_editor','CHANNEL_EDITOR_GZIP'), ('ota_manager','OTA_MANAGER_GZIP'), ('device_page','DEVICE_PAGE_GZIP'), ('setup_page','SETUP_PAGE_GZIP'), ('pairing','PAIRING_GZIP')):
         source=asset_source(root,name)
         data=gzip_asset(source)

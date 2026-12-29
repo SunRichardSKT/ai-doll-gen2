@@ -1,5 +1,20 @@
 [
   {
+    "name": "get_gen2_live",
+    "description": "Read the latest physical S3 pressure ports, voltage, freshness, inspection peaks and board motion. Never returns simulated events. A responsive ADC cannot prove that an FSR is attached.",
+    "inputSchema": {"type":"object","properties":{},"additionalProperties":false}
+  },
+  {
+    "name": "set_gen2_inspection",
+    "description": "Sample physical pressure bank a, b or both for 60 seconds, or stop with off. Does not change saved settings or enable events on disabled ports. Already enabled inputs continue recording.",
+    "inputSchema": {"type":"object","properties":{"scope":{"type":"string","enum":["a","b","both","off"]}},"required":["scope"],"additionalProperties":false}
+  },
+  {
+    "name": "set_gen2_pose_reference",
+    "description": "Save a stable resting orientation as the installed doll's gravity reference or clear it. Does not change the raw BMI270 data or give absolute yaw.",
+    "inputSchema": {"type":"object","properties":{"action":{"type":"string","enum":["capture","clear"]}},"required":["action"],"additionalProperties":false}
+  },
+  {
     "name": "get_body_map",
     "description": "Read user-defined sensor body names from device.",
     "inputSchema": {

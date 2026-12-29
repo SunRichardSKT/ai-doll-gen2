@@ -34,9 +34,63 @@ class FlashTest(unittest.TestCase):
         firmware, images = flash.validate_bundle(bundle)
         self.assertEqual(firmware, flash.application_version(images["firmware.bin"]))
         self.assertEqual(set(images), set(flash.IMAGES))
+        with ZipFile(bundle) as z:
+            manifest = json.loads(z.read(flash.MANIFEST))
+            self.assertEqual(manifest["target"], "ai-doll-gen2-reva")
+            self.assertLessEqual(len(z.read(flash.MANIFEST)), 8192)
+            self.assertEqual(images["firmware.bin"][32:36], bytes.fromhex("3254cdab"))
+            if firmware in ("doll-lab-0.2.0", "doll-lab-0.3.0"):
+                self.assertEqual(manifest["carrier"], "RevE")
+                self.assertEqual(manifest["environment"], "gen2-reve")
+                self.assertIn("RevE has no JP1", z.read("README.txt").decode())
+            if firmware.startswith("doll-lab-0.1."):
+                self.assertNotIn("carrier", manifest)
 
     def test_reject_wrong_manifest_target(self):
         self.malformed(lambda manifest, _: manifest.update(chip="esp32c3"))
+
+    def test_reject_wrong_carrier_and_environment(self):
+        self.malformed(lambda manifest, _: manifest.update(carrier="RevC"))
+        self.malformed(lambda manifest, _: manifest.update(environment="unrelated"))
+
+    def test_reject_wrong_ota_target(self):
+        self.malformed(lambda manifest, _: manifest.update(target="ai-doll-gen2-reve"))
+
+    def test_reject_invalid_esp_image_before_usb(self):
+        def corrupt(manifest, entries):
+            name = "firmware.bin"
+            image = bytearray(entries[name])
+            image[-1] ^= 1
+            entries[name] = bytes(image)
+            next(row for row in manifest["images"] if row["file"] == name)["sha256"] = flash.sha256(image)
+        self.malformed(corrupt)
+
+    def test_reve_status_requires_carrier_confirmation(self):
+        state = {"firmware": "doll-lab-0.2.0", "hardware": dict(flash.TARGET)}
+        with patch.object(flash, "same_unit", return_value=True), \
+                patch.object(flash, "serial_request", return_value=state):
+            with self.assertRaisesRegex(ValueError, "RevE"):
+                flash.read_status("test", None, 1, state["firmware"])
+            state["hardware"]["carrier"] = "RevE"
+            self.assertEqual(flash.read_status("test", None, 1, state["firmware"]), state)
+
+    def test_read_only_status(self):
+        state = {"firmware": "doll-lab-0.2.0", "device_id": "AI-Doll-test", "ssid": "private",
+                 "hardware": {**flash.TARGET, "carrier": "RevE", "imu": {"valid": False},
+                              "expander": {"valid": True}, "power_fault": False, "extra": "private"}}
+        unit = SimpleNamespace(serial_number="one", location="same")
+        with patch.object(flash, "native_port", return_value=unit), \
+                patch.object(flash, "serial_request", return_value=state) as usb, \
+                patch.object(flash, "esptool") as esp:
+            result = flash.hardware_status("test")
+            self.assertNotIn("private", json.dumps(result))
+            self.assertTrue(result["expander_valid"])
+            self.assertFalse(result["imu_valid"])
+            usb.assert_called_once_with("test", {"cmd": "status"}, 5)
+            state["hardware"]["chip"] = "esp32c3"
+            with self.assertRaises(ValueError):
+                flash.hardware_status("test")
+            esp.assert_not_called()
 
     def test_reject_wrong_manifest_version(self):
         self.malformed(lambda manifest, _: manifest.update(firmware="doll-lab-99.0.0"))
@@ -82,7 +136,8 @@ class FlashTest(unittest.TestCase):
                 raise TimeoutError("fixture lost reboot acknowledgement")
             flash_id, device_id = identities[-1] if identities else (None, None)
             return {"firmware": firmware, "hardware": {
-                        "chip": flash.TARGET["chip"], "target": flash.TARGET["target"]},
+                        "chip": flash.TARGET["chip"], "target": flash.TARGET["target"],
+                        **flash.application_profile(firmware)},
                     "flash_id": flash_id, "device_id": device_id, "configuration_hotspot": device_id}
 
         replies = itertools.cycle(("Chip is ESP32-S3 (QFN56)\nDetected flash size: 16MB\n",

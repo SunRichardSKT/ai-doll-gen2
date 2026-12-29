@@ -1,0 +1,2552 @@
+{
+ "设计": "AI Doll 核心 RevE",
+ "验证日期": "2026-12-16",
+ "状态": "已保存、重载及导出。无实物测试，未下单。",
+ "原理图": {
+  "页数": 14,
+  "检查": {
+   "fatal": 0,
+   "error": 0,
+   "warn": 0,
+   "info": 0,
+   "unknown": 0,
+   "total": 0
+  },
+  "归档核对": "继承的 13 页电气图元与 RevD 匹配，新增页与连接后回读、原生归档相符"
+ },
+ "PCB": {
+  "器件位号": 106,
+  "焊盘": 415,
+  "独立空脚": 27,
+  "网络": 89,
+  "线段": 1478,
+  "过孔": 101,
+  "铺地层数": 2,
+  "原生DRC": 0,
+  "原102个位号与确认布局的坐标差_mm": 0,
+  "归档走线和过孔逐项匹配": true,
+  "嘉立创语义摘要": "7b577cd33169d41010560769e95fae149e501126d3661b1fe38dc516a86e9852",
+  "非地网络几何连通复核": 88,
+  "顶层和底层位号": [
+   102,
+   4
+  ],
+  "最后回读语义与导出一致": true,
+  "原生归档线段及过孔最大坐标差_mil": 5.084229945850415e-13
+ },
+ "制造文件": {
+  "板框_mm": [
+   80,
+   80
+  ],
+  "圆角_mm": 2,
+  "板框内铣孔": 4,
+  "连接器定位孔": 18,
+  "元件通孔": 97,
+  "过孔": 101,
+  "飞针独立引脚核对": 415,
+  "坐标位号核对": 106,
+  "已实物验收": false,
+  "原生工程_SHA256": "bea92f508915c9331266e75de7c593d80386313e49f40455a2f9aa23fa74e50d",
+  "Gerber_SHA256": "8fd677d84b38a246f070e69a7b4bb7cf077142c0d0b1793547b92368f65e3ea7",
+  "坐标_SHA256": "4a195d7ddcddf6d3cf176397afce489e698caa4d3b7b2ce82a944fb51d67be6a"
+ },
+ "辅助检查": {
+  "通过": false,
+  "统计": {
+   "danglingEnds": 0,
+   "acuteAngles": 0,
+   "nonOrthogonal": 0,
+   "trackOverPad": 0,
+   "clearance": 0,
+   "silkscreenFlipped": 0,
+   "overlappingVias": 0,
+   "singleLayerVias": 0,
+   "widthMismatches": 27,
+   "duplicateSegments": 0,
+   "parallelCoupling": 142,
+   "antennaKeepout": 0,
+   "netlessPours": 0,
+   "viaCrossesPlane": 0,
+   "floatingIslands": 0,
+   "powerNotPoured": 0,
+   "netlessViaInPad": 0,
+   "widthUnderSpec": 1,
+   "silkOverPad": 0,
+   "silkOffBoard": 0,
+   "decapTooFar": 0,
+   "viaInPad": 0,
+   "copperNearEdge": 0,
+   "fiducialMissing": 1,
+   "zoneViolation": 0,
+   "internalOnEdge": 0,
+   "connectorPlugClearance": 9,
+   "connectorMatingBlocked": 0,
+   "connectorOpeningInward": 0,
+   "errors": 0,
+   "warnings": 152,
+   "total": 180
+  },
+  "未覆盖": [
+   "88 pad(s) have captured source shapes unsupported by exact pad-contact inspection"
+  ],
+  "说明": "88 个椭圆焊盘另作几何交叉检查，不能替代实装与带载测试。",
+  "明细": [
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C10",
+    "widths": [
+     10,
+     36
+    ],
+    "message": "2-pin part C10: entering track widths differ (10.0 vs 36.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C11",
+    "widths": [
+     10,
+     16
+    ],
+    "message": "2-pin part C11: entering track widths differ (10.0 vs 16.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C12",
+    "widths": [
+     10,
+     36
+    ],
+    "message": "2-pin part C12: entering track widths differ (10.0 vs 36.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C13",
+    "widths": [
+     10,
+     16
+    ],
+    "message": "2-pin part C13: entering track widths differ (10.0 vs 16.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C20",
+    "widths": [
+     10,
+     36
+    ],
+    "message": "2-pin part C20: entering track widths differ (10.0 vs 36.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C21",
+    "widths": [
+     10,
+     16
+    ],
+    "message": "2-pin part C21: entering track widths differ (10.0 vs 16.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C22",
+    "widths": [
+     10,
+     36
+    ],
+    "message": "2-pin part C22: entering track widths differ (10.0 vs 36.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C23",
+    "widths": [
+     10,
+     16
+    ],
+    "message": "2-pin part C23: entering track widths differ (10.0 vs 16.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C25",
+    "widths": [
+     10,
+     36
+    ],
+    "message": "2-pin part C25: entering track widths differ (10.0 vs 36.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C26",
+    "widths": [
+     10,
+     16
+    ],
+    "message": "2-pin part C26: entering track widths differ (10.0 vs 16.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C29",
+    "widths": [
+     10,
+     36
+    ],
+    "message": "2-pin part C29: entering track widths differ (10.0 vs 36.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C30",
+    "widths": [
+     10,
+     36
+    ],
+    "message": "2-pin part C30: entering track widths differ (10.0 vs 36.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C4",
+    "widths": [
+     10,
+     28
+    ],
+    "message": "2-pin part C4: entering track widths differ (10.0 vs 28.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C5",
+    "widths": [
+     10,
+     28
+    ],
+    "message": "2-pin part C5: entering track widths differ (10.0 vs 28.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C6",
+    "widths": [
+     10,
+     36
+    ],
+    "message": "2-pin part C6: entering track widths differ (10.0 vs 36.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C7",
+    "widths": [
+     10,
+     16
+    ],
+    "message": "2-pin part C7: entering track widths differ (10.0 vs 16.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C8",
+    "widths": [
+     10,
+     36
+    ],
+    "message": "2-pin part C8: entering track widths differ (10.0 vs 36.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "C9",
+    "widths": [
+     10,
+     16
+    ],
+    "message": "2-pin part C9: entering track widths differ (10.0 vs 16.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "D1",
+    "widths": [
+     24,
+     36
+    ],
+    "message": "2-pin part D1: entering track widths differ (24.0 vs 36.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "V3V3",
+    "designator": "F2",
+    "widths": [
+     12,
+     8
+    ],
+    "message": "2-pin part F2: entering track widths differ (12.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "V3V3",
+    "designator": "R1",
+    "widths": [
+     12,
+     8
+    ],
+    "message": "2-pin part R1: entering track widths differ (12.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "V3V3",
+    "designator": "R10",
+    "widths": [
+     12,
+     8
+    ],
+    "message": "2-pin part R10: entering track widths differ (12.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "V3V3",
+    "designator": "R11",
+    "widths": [
+     12,
+     8
+    ],
+    "message": "2-pin part R11: entering track widths differ (12.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "V3V3",
+    "designator": "R2",
+    "widths": [
+     12,
+     8
+    ],
+    "message": "2-pin part R2: entering track widths differ (12.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "V3V3",
+    "designator": "R21",
+    "widths": [
+     12,
+     8
+    ],
+    "message": "2-pin part R21: entering track widths differ (12.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "GND",
+    "designator": "R30",
+    "widths": [
+     22,
+     8
+    ],
+    "message": "2-pin part R30: entering track widths differ (22.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "width-mismatch",
+    "level": "INFO",
+    "net": "V3V3",
+    "designator": "R7",
+    "widths": [
+     12,
+     8
+    ],
+    "message": "2-pin part R7: entering track widths differ (12.0 vs 8.0 mil) [规范 §1.2 推荐线宽 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_WS",
+     "V3V3"
+    ],
+    "layer": 2,
+    "primitives": [
+     "2f5f550c00b758e3",
+     "08ab5609fea6f180"
+    ],
+    "message": "parallel traces 28.3 mil apart over 125 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "05ada6f65392c11d",
+     "a50c6b7480046d0e"
+    ],
+    "message": "parallel traces 67.5 mil apart over 56 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "b569dffd0140c1bb",
+     "82930546c265b642"
+    ],
+    "message": "parallel traces 33.3 mil apart over 25 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SCL",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "90dcb7dff720a28b",
+     "8cef8e20b179275a"
+    ],
+    "message": "parallel traces 17.7 mil apart over 43 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SCL",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "49fd324835c22695",
+     "eddf8adfe8931de0"
+    ],
+    "message": "parallel traces 30.1 mil apart over 33 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "6b8e8c2cc569102e",
+     "481506fbfa02d3ac"
+    ],
+    "message": "parallel traces 92.6 mil apart over 38 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "709cbfe7fd369538",
+     "e9657d435fa3078f"
+    ],
+    "message": "parallel traces 65.2 mil apart over 139 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SDA",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "ce3930cc97ac08f0",
+     "7d5a3666413a499b"
+    ],
+    "message": "parallel traces 17.9 mil apart over 52 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SCL",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "ce3930cc97ac08f0",
+     "19339d4dbd8f2819"
+    ],
+    "message": "parallel traces 33.5 mil apart over 52 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "2bc8bb6e7d95d3a0",
+     "3009dbc4a40c8db8"
+    ],
+    "message": "parallel traces 52.6 mil apart over 29 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_FAULT_N",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "d8dee8a2864a2250",
+     "09d14d598a4b19db"
+    ],
+    "message": "parallel traces 34.5 mil apart over 28 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_FAULT_N",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "5c4f39d8b6d51d87",
+     "4dd9d618ad32d373"
+    ],
+    "message": "parallel traces 35.9 mil apart over 26 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "61cab1302d6cba71",
+     "fecd8853a00b6bf5"
+    ],
+    "message": "parallel traces 47.0 mil apart over 51 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_A_5V",
+     "V3V3"
+    ],
+    "layer": 2,
+    "primitives": [
+     "20e09c36637e457a",
+     "54ddef93876d971d"
+    ],
+    "message": "parallel traces 44.6 mil apart over 159 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "I2C_EXT_SCL",
+     "V3V3"
+    ],
+    "layer": 2,
+    "primitives": [
+     "2468f7e0b9e00ba3",
+     "a84b6909afd5c829"
+    ],
+    "message": "parallel traces 30.5 mil apart over 322 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "POWER_FAULT_N",
+     "V3V3"
+    ],
+    "layer": 2,
+    "primitives": [
+     "23d7bf190542d327",
+     "c4772c016e1f5edd"
+    ],
+    "message": "parallel traces 33.6 mil apart over 60 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "POWER_FAULT_N",
+     "V3V3"
+    ],
+    "layer": 2,
+    "primitives": [
+     "761d90216fb0d26f",
+     "c4772c016e1f5edd"
+    ],
+    "message": "parallel traces 22.0 mil apart over 110 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_D_SCL",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "a35f2d077ed30a7a",
+     "9579d83b9aa1c1ed"
+    ],
+    "message": "parallel traces 25.6 mil apart over 65 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "c47b590a92641e92",
+     "482796ee2e2fd7ee"
+    ],
+    "message": "parallel traces 48.0 mil apart over 31 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_A_SCL",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "e78398f05edeb4d2",
+     "b84fd48a3e0c3356"
+    ],
+    "message": "parallel traces 25.6 mil apart over 40 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "22bf93d42619d7bb",
+     "a8c95f718a30327f"
+    ],
+    "message": "parallel traces 85.4 mil apart over 25 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_B_5V",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "935e53a2384dfcc3",
+     "c249aea55ffd4c53"
+    ],
+    "message": "parallel traces 34.4 mil apart over 53 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_B_SCL",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "935e53a2384dfcc3",
+     "7cc8274efcd188ab"
+    ],
+    "message": "parallel traces 25.6 mil apart over 40 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "dd4479f2f9e998dd",
+     "addf2e1611e1b38e"
+    ],
+    "message": "parallel traces 83.8 mil apart over 43 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "991cf04c5fc389f9",
+     "addf2e1611e1b38e"
+    ],
+    "message": "parallel traces 83.8 mil apart over 26 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "0c7d654d74d5cb2f",
+     "56d1ebda527e5b4d"
+    ],
+    "message": "parallel traces 56.6 mil apart over 61 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "4a59044766b3729d",
+     "8db9ad9edce6c82a"
+    ],
+    "message": "parallel traces 34.5 mil apart over 249 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SDA",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "58e11d0c7017830e",
+     "e814c2527c2d7017"
+    ],
+    "message": "parallel traces 25.6 mil apart over 48 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "9fcdd03090da9434",
+     "56d1ebda527e5b4d"
+    ],
+    "message": "parallel traces 56.6 mil apart over 36 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V3V3",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "1ed9b0ebf8f3d994",
+     "56d1ebda527e5b4d"
+    ],
+    "message": "parallel traces 99.2 mil apart over 161 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_C_SCL",
+     "V3V3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "750424b34e429fd6",
+     "46c467dc70eaa987"
+    ],
+    "message": "parallel traces 25.6 mil apart over 40 mil (< 36.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SDA",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "6584651305b44610",
+     "57e9a52bb41e6b63"
+    ],
+    "message": "parallel traces 30.2 mil apart over 27 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SDA",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "094dc1b9ccce7548",
+     "8f139d17dc416212"
+    ],
+    "message": "parallel traces 58.6 mil apart over 39 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_B_5V",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "653696aca3ae50ed",
+     "a5cf5e857d6a6a3e"
+    ],
+    "message": "parallel traces 56.0 mil apart over 42 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "I2C_EXT_SCL",
+     "V5V_MODULE"
+    ],
+    "layer": 2,
+    "primitives": [
+     "0bb1c513c3fcb1cf",
+     "0cb8f74dccb9840c"
+    ],
+    "message": "parallel traces 85.3 mil apart over 118 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_A_5V",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "092ff23dde1c9c0d",
+     "a26a72f6de0bd2f6"
+    ],
+    "message": "parallel traces 41.9 mil apart over 129 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_C_5V",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "f85092701e9f4d21",
+     "8ef6590460a87d82"
+    ],
+    "message": "parallel traces 53.6 mil apart over 37 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_D_5V",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "0eeea60826dfd265",
+     "059c10abf60979ae"
+    ],
+    "message": "parallel traces 53.5 mil apart over 37 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_MCLK",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "9b7fe9bb55508f3a",
+     "fa35dc52a39cae96"
+    ],
+    "message": "parallel traces 29.8 mil apart over 47 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_BCLK",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "9b7fe9bb55508f3a",
+     "7dc7d09f159ba336"
+    ],
+    "message": "parallel traces 45.4 mil apart over 47 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_MCLK",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "482796ee2e2fd7ee",
+     "38cc59737cadf69b"
+    ],
+    "message": "parallel traces 48.7 mil apart over 108 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_TX_CPU",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "56d1ebda527e5b4d",
+     "2228113b4414b102"
+    ],
+    "message": "parallel traces 56.6 mil apart over 34 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_TX_CPU",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "56d1ebda527e5b4d",
+     "3e12740e2894b119"
+    ],
+    "message": "parallel traces 60.5 mil apart over 20 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_C_5V",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "48668cf7e44f27f9",
+     "6d5f3b701b08fcb1"
+    ],
+    "message": "parallel traces 41.9 mil apart over 129 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V5V_MODULE",
+     "VIN_FUSED"
+    ],
+    "layer": 1,
+    "primitives": [
+     "cc29f053ef04f0d3",
+     "3349f1696ddc7d0d"
+    ],
+    "message": "parallel traces 51.3 mil apart over 195 mil (< 150.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V5V_MODULE",
+     "VIN_FUSED"
+    ],
+    "layer": 1,
+    "primitives": [
+     "3f53b584b2a27dfc",
+     "3349f1696ddc7d0d"
+    ],
+    "message": "parallel traces 129.5 mil apart over 66 mil (< 150.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V5V_MODULE",
+     "VIN_FUSED"
+    ],
+    "layer": 1,
+    "primitives": [
+     "561958fe195745a4",
+     "3349f1696ddc7d0d"
+    ],
+    "message": "parallel traces 79.5 mil apart over 66 mil (< 150.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V5V_MODULE",
+     "VIN_FUSED"
+    ],
+    "layer": 1,
+    "primitives": [
+     "5ed6b9c32f319dbe",
+     "3349f1696ddc7d0d"
+    ],
+    "message": "parallel traces 129.5 mil apart over 28 mil (< 150.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "V5V_MODULE",
+     "VIN_FUSED"
+    ],
+    "layer": 1,
+    "primitives": [
+     "bf9dabb3c671d022",
+     "3349f1696ddc7d0d"
+    ],
+    "message": "parallel traces 129.5 mil apart over 22 mil (< 150.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_MCLK",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "ea5789810bff3261",
+     "be9ea08cf888d9d9"
+    ],
+    "message": "parallel traces 39.5 mil apart over 52 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_BCLK",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "ea5789810bff3261",
+     "150947e23fa6358f"
+    ],
+    "message": "parallel traces 55.1 mil apart over 52 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_EN",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "ea5789810bff3261",
+     "718c7216c80ad8e1"
+    ],
+    "message": "parallel traces 70.9 mil apart over 52 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_D_5V",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "f2cf0637ef7bcd11",
+     "edc09d9bb605f0f6"
+    ],
+    "message": "parallel traces 41.9 mil apart over 129 mil (< 108.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_A_5V",
+     "EXP_A_SCL"
+    ],
+    "layer": 2,
+    "primitives": [
+     "e8c15e54ebf27b90",
+     "a13f922f7015d70d"
+    ],
+    "message": "parallel traces 24.6 mil apart over 200 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_A_5V",
+     "EXP_A_SCL"
+    ],
+    "layer": 2,
+    "primitives": [
+     "e8c15e54ebf27b90",
+     "a1b181e3ba3656a9"
+    ],
+    "message": "parallel traces 24.6 mil apart over 123 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_B_5V",
+     "POWER_FAULT_N"
+    ],
+    "layer": 1,
+    "primitives": [
+     "7088cbd7c746331a",
+     "6d0f6a5f929f9d9f"
+    ],
+    "message": "parallel traces 30.6 mil apart over 39 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_B_5V",
+     "RESET_A_CPU"
+    ],
+    "layer": 1,
+    "primitives": [
+     "6a2d807e904e5fb9",
+     "dee961518553078e"
+    ],
+    "message": "parallel traces 32.8 mil apart over 271 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_5V",
+     "ILIM_3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "9bf18d89afb26049",
+     "be60064d4a591c05"
+    ],
+    "message": "parallel traces 37.9 mil apart over 41 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_5V",
+     "ILIM_3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "30cbeabcd9540388",
+     "01be702431026737"
+    ],
+    "message": "parallel traces 39.2 mil apart over 37 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_5V",
+     "ILIM_3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "fa6c9d95e57fceab",
+     "a67c1968cd35a839"
+    ],
+    "message": "parallel traces 37.4 mil apart over 33 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_5V",
+     "AUDIO_MCLK"
+    ],
+    "layer": 1,
+    "primitives": [
+     "09d79aa3941e353b",
+     "be9ea08cf888d9d9"
+    ],
+    "message": "parallel traces 39.5 mil apart over 42 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "ILIM_4",
+     "UART_5V"
+    ],
+    "layer": 1,
+    "primitives": [
+     "ee5695b922d33a06",
+     "f1b49654b271662c"
+    ],
+    "message": "parallel traces 37.4 mil apart over 31 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "CAM_5V",
+     "CAM_ILIM"
+    ],
+    "layer": 1,
+    "primitives": [
+     "de229074b5bfaaef",
+     "ba51c1c6f2043b35"
+    ],
+    "message": "parallel traces 19.7 mil apart over 46 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "CAM_5V",
+     "CAM_EN"
+    ],
+    "layer": 1,
+    "primitives": [
+     "f302ef8e27045a88",
+     "07771bfa77e48610"
+    ],
+    "message": "parallel traces 41.4 mil apart over 72 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "CAM_5V",
+     "CAM_ILIM"
+    ],
+    "layer": 1,
+    "primitives": [
+     "b0989357cefa5439",
+     "80b961e25a9e591b"
+    ],
+    "message": "parallel traces 23.7 mil apart over 37 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "CAM_5V",
+     "CAM_EN"
+    ],
+    "layer": 1,
+    "primitives": [
+     "a9b12eb2e43cb274",
+     "1af1bcd32e0d3369"
+    ],
+    "message": "parallel traces 42.0 mil apart over 29 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "CAM_5V",
+     "CAM_EN"
+    ],
+    "layer": 1,
+    "primitives": [
+     "a72293612e35d2f9",
+     "1af1bcd32e0d3369"
+    ],
+    "message": "parallel traces 42.0 mil apart over 223 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_C_5V",
+     "I2C_EXT_SDA"
+    ],
+    "layer": 2,
+    "primitives": [
+     "aed170c9ba492ef4",
+     "ff09781a1a5aede2"
+    ],
+    "message": "parallel traces 36.1 mil apart over 333 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_C_5V",
+     "I2C_EXT_SDA"
+    ],
+    "layer": 2,
+    "primitives": [
+     "aed170c9ba492ef4",
+     "57e336ed191e7a4c"
+    ],
+    "message": "parallel traces 27.5 mil apart over 34 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_C_5V",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "6d5f3b701b08fcb1",
+     "39721a13f4d06a7f"
+    ],
+    "message": "parallel traces 41.9 mil apart over 47 mil (< 70.8 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_D_5V",
+     "V5V_MODULE"
+    ],
+    "layer": 1,
+    "primitives": [
+     "edc09d9bb605f0f6",
+     "d3f33ab364519352"
+    ],
+    "message": "parallel traces 41.9 mil apart over 47 mil (< 70.8 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_D_5V",
+     "RESET_D_IO"
+    ],
+    "layer": 2,
+    "primitives": [
+     "efbc1aae3dc7e2e6",
+     "9d9bd3cb7199469f"
+    ],
+    "message": "parallel traces 45.3 mil apart over 60 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "VIN5",
+     "VIN_FUSED"
+    ],
+    "layer": 1,
+    "primitives": [
+     "9049b74caada3e19",
+     "3349f1696ddc7d0d"
+    ],
+    "message": "parallel traces 113.8 mil apart over 165 mil (< 150.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "ILIM_D",
+     "VIN_FUSED"
+    ],
+    "layer": 1,
+    "primitives": [
+     "74be81fdc400e618",
+     "847ef9f76bf2d97e"
+    ],
+    "message": "parallel traces 78.2 mil apart over 23 mil (< 150.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_BCLK",
+     "AUDIO_MCLK"
+    ],
+    "layer": 1,
+    "primitives": [
+     "928b64cabc8fff30",
+     "f3f4b5c33102eda4"
+    ],
+    "message": "parallel traces 15.6 mil apart over 133 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_BCLK",
+     "AUDIO_MCLK"
+    ],
+    "layer": 1,
+    "primitives": [
+     "cb0b6b38c678d226",
+     "888ae85693564ceb"
+    ],
+    "message": "parallel traces 15.6 mil apart over 70 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_BCLK",
+     "AUDIO_MCLK"
+    ],
+    "layer": 1,
+    "primitives": [
+     "be9ea08cf888d9d9",
+     "150947e23fa6358f"
+    ],
+    "message": "parallel traces 15.6 mil apart over 549 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_BCLK",
+     "AUDIO_MCLK"
+    ],
+    "layer": 1,
+    "primitives": [
+     "fa35dc52a39cae96",
+     "7dc7d09f159ba336"
+    ],
+    "message": "parallel traces 15.6 mil apart over 112 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_MCLK",
+     "POWER_FAULT_N"
+    ],
+    "layer": 1,
+    "primitives": [
+     "2c4822ed799ac097",
+     "bad4f7c0e74565b4"
+    ],
+    "message": "parallel traces 23.6 mil apart over 452 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_BCLK",
+     "AUDIO_MCLK"
+    ],
+    "layer": 1,
+    "primitives": [
+     "868fc9f4121778de",
+     "3861a03a631ed1bf"
+    ],
+    "message": "parallel traces 15.9 mil apart over 26 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_MCLK",
+     "B_BCLK"
+    ],
+    "layer": 1,
+    "primitives": [
+     "c9e5bcfa1f4809e6",
+     "835ff694a93b5e9e"
+    ],
+    "message": "parallel traces 23.3 mil apart over 40 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_BCLK",
+     "AUDIO_EN"
+    ],
+    "layer": 1,
+    "primitives": [
+     "f3f4b5c33102eda4",
+     "38f38cbf03fde8a0"
+    ],
+    "message": "parallel traces 16.1 mil apart over 132 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_BCLK",
+     "AUDIO_EN"
+    ],
+    "layer": 1,
+    "primitives": [
+     "150947e23fa6358f",
+     "718c7216c80ad8e1"
+    ],
+    "message": "parallel traces 15.9 mil apart over 562 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_BCLK",
+     "AUDIO_EN"
+    ],
+    "layer": 1,
+    "primitives": [
+     "3fe453480464c8d7",
+     "9a947fed9a24e879"
+    ],
+    "message": "parallel traces 15.6 mil apart over 144 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_BCLK",
+     "AUDIO_EN"
+    ],
+    "layer": 1,
+    "primitives": [
+     "0bde9192bf8937ae",
+     "35a3fdfe25df1d68"
+    ],
+    "message": "parallel traces 15.6 mil apart over 226 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DIN",
+     "AUDIO_WS"
+    ],
+    "layer": 2,
+    "primitives": [
+     "8b503fe30d5c7dd7",
+     "4ec8f0ccea99a13a"
+    ],
+    "message": "parallel traces 23.7 mil apart over 117 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DOUT",
+     "IMU_INT"
+    ],
+    "layer": 2,
+    "primitives": [
+     "6ce5cf0bd57fc4a3",
+     "78c5772f4478434c"
+    ],
+    "message": "parallel traces 15.6 mil apart over 171 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DOUT",
+     "SPI_CS_N"
+    ],
+    "layer": 2,
+    "primitives": [
+     "6ce5cf0bd57fc4a3",
+     "a15a07d1d79a0b51"
+    ],
+    "message": "parallel traces 15.6 mil apart over 196 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DOUT",
+     "IMU_INT"
+    ],
+    "layer": 2,
+    "primitives": [
+     "9c2d4b263f4725a3",
+     "fd8087570182af11"
+    ],
+    "message": "parallel traces 15.6 mil apart over 25 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DOUT",
+     "SPI_CS_N"
+    ],
+    "layer": 2,
+    "primitives": [
+     "74bf7a01c02ae93d",
+     "ccefb55a8329de98"
+    ],
+    "message": "parallel traces 23.6 mil apart over 31 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DIN",
+     "IMU_SDA"
+    ],
+    "layer": 2,
+    "primitives": [
+     "3d991b865b6219f4",
+     "fbac888a535e6ac3"
+    ],
+    "message": "parallel traces 17.3 mil apart over 266 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DIN",
+     "AUDIO_EN_CPU"
+    ],
+    "layer": 2,
+    "primitives": [
+     "3d991b865b6219f4",
+     "8542a0389b6b26a7"
+    ],
+    "message": "parallel traces 23.7 mil apart over 56 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DIN",
+     "AUDIO_DIN_CPU"
+    ],
+    "layer": 1,
+    "primitives": [
+     "25ea19955236923c",
+     "730c09950d378ffc"
+    ],
+    "message": "parallel traces 23.3 mil apart over 50 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DIN",
+     "AUDIO_DIN_CPU"
+    ],
+    "layer": 1,
+    "primitives": [
+     "b24bfe86dbf100de",
+     "9efe7162b7b04688"
+    ],
+    "message": "parallel traces 15.7 mil apart over 80 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DIN",
+     "AUDIO_DIN_CPU"
+    ],
+    "layer": 1,
+    "primitives": [
+     "b61d5f6ccbe8f821",
+     "7a10ffc039755995"
+    ],
+    "message": "parallel traces 23.6 mil apart over 25 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DIN",
+     "AUDIO_DIN_CPU"
+    ],
+    "layer": 1,
+    "primitives": [
+     "3f33c8f7646c9d53",
+     "c5aca0d6edbcb77a"
+    ],
+    "message": "parallel traces 23.3 mil apart over 40 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_EN",
+     "UART_TX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "a5bd3b9fc4af812b",
+     "1a3a2b0029780054"
+    ],
+    "message": "parallel traces 23.6 mil apart over 111 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_FAULT_N",
+     "UART_TX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "1cbcf880c277ec21",
+     "1d81e75c1d93992c"
+    ],
+    "message": "parallel traces 15.7 mil apart over 69 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_FAULT_N",
+     "UART_TX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "f52156701f182e6c",
+     "a17ec7bb05baee0c"
+    ],
+    "message": "parallel traces 15.6 mil apart over 102 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "POWER_FAULT_N",
+     "UART_TX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "f52156701f182e6c",
+     "d0a996ddaf066e98"
+    ],
+    "message": "parallel traces 15.6 mil apart over 134 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_FAULT_N",
+     "UART_TX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "a31dc1f3661c6a84",
+     "7971c90bac5c8429"
+    ],
+    "message": "parallel traces 15.9 mil apart over 168 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_FAULT_N",
+     "UART_TX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "001d2ad0038875e4",
+     "297d772aaa16bb8b"
+    ],
+    "message": "parallel traces 15.6 mil apart over 187 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_TX",
+     "UART_TX_CPU"
+    ],
+    "layer": 1,
+    "primitives": [
+     "cce9c2b27adea749",
+     "a1c44236d0cf6acc"
+    ],
+    "message": "parallel traces 22.3 mil apart over 46 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_EN",
+     "UART_RX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "a09794fa576b08b3",
+     "4d6cf5a20119a6f5"
+    ],
+    "message": "parallel traces 16.5 mil apart over 33 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_EN",
+     "UART_RX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "f39dd18c614a1ce5",
+     "b3aae1e8fc6dcfef"
+    ],
+    "message": "parallel traces 15.6 mil apart over 32 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_EN",
+     "UART_RX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "47027049e20edb23",
+     "39d626c9aec5797d"
+    ],
+    "message": "parallel traces 15.6 mil apart over 32 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_EN",
+     "UART_RX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "69a355d88a17d5a8",
+     "6ee7c4c0ed2343d2"
+    ],
+    "message": "parallel traces 15.6 mil apart over 111 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_FAULT_N",
+     "UART_RX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "0d9d76e5ae49f923",
+     "297d772aaa16bb8b"
+    ],
+    "message": "parallel traces 15.6 mil apart over 479 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_EN",
+     "UART_RX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "2040e4cc92988012",
+     "7c72d05ca21b5391"
+    ],
+    "message": "parallel traces 20.4 mil apart over 81 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "UART_EN",
+     "UART_RX"
+    ],
+    "layer": 2,
+    "primitives": [
+     "176c6a1208af22a5",
+     "22f07ebf7538b0b3"
+    ],
+    "message": "parallel traces 15.6 mil apart over 397 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "I2C_EXT_SCL",
+     "I2C_EXT_SDA"
+    ],
+    "layer": 1,
+    "primitives": [
+     "724d3c71bb3b6796",
+     "24a233d118672b8b"
+    ],
+    "message": "parallel traces 23.5 mil apart over 24 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "I2C_EXT_SDA",
+     "RESET_A_CPU"
+    ],
+    "layer": 2,
+    "primitives": [
+     "6c566d021f88ce99",
+     "c62bd72359e137fc"
+    ],
+    "message": "parallel traces 17.5 mil apart over 348 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "B_UEN",
+     "UART_EN_CPU"
+    ],
+    "layer": 1,
+    "primitives": [
+     "43296723cb0c2a47",
+     "2426679d695e96a7"
+    ],
+    "message": "parallel traces 22.6 mil apart over 63 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "POWER_FAULT_N",
+     "RESET_A_CPU"
+    ],
+    "layer": 2,
+    "primitives": [
+     "525e04d41d718a76",
+     "2d8c3d603380abf9"
+    ],
+    "message": "parallel traces 22.8 mil apart over 290 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "B_TX",
+     "UART_TX_CPU"
+    ],
+    "layer": 1,
+    "primitives": [
+     "bc8c3a0c1a8c7e0e",
+     "0c640875402435d9"
+    ],
+    "message": "parallel traces 23.3 mil apart over 50 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DOUT_CPU",
+     "IMU_SDA"
+    ],
+    "layer": 2,
+    "primitives": [
+     "fbac888a535e6ac3",
+     "b60781cbebfa44ea"
+    ],
+    "message": "parallel traces 15.6 mil apart over 157 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DOUT_CPU",
+     "IMU_SDA"
+    ],
+    "layer": 2,
+    "primitives": [
+     "b2460e88b63089b5",
+     "9437d15c3e328710"
+    ],
+    "message": "parallel traces 15.6 mil apart over 21 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SCL",
+     "IMU_SDA"
+    ],
+    "layer": 1,
+    "primitives": [
+     "ee3d1c32c3662a64",
+     "faa232f538ef1005"
+    ],
+    "message": "parallel traces 19.7 mil apart over 23 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SDA",
+     "RESET_C_IO"
+    ],
+    "layer": 2,
+    "primitives": [
+     "0c778529e835dde2",
+     "9c6ca4b43ebbf03f"
+    ],
+    "message": "parallel traces 15.6 mil apart over 45 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SCL",
+     "IMU_SDA"
+    ],
+    "layer": 2,
+    "primitives": [
+     "919582c5240b0edc",
+     "1e2cb59108386c09"
+    ],
+    "message": "parallel traces 16.0 mil apart over 374 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SCL",
+     "IMU_SDA"
+    ],
+    "layer": 1,
+    "primitives": [
+     "79b0ce500e72d433",
+     "b55292c1acc9d99f"
+    ],
+    "message": "parallel traces 16.8 mil apart over 25 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SCL",
+     "IMU_SDA"
+    ],
+    "layer": 1,
+    "primitives": [
+     "7d5a3666413a499b",
+     "19339d4dbd8f2819"
+    ],
+    "message": "parallel traces 15.6 mil apart over 229 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_INT",
+     "IMU_SCL"
+    ],
+    "layer": 2,
+    "primitives": [
+     "53fbf037fe0babd6",
+     "fd8087570182af11"
+    ],
+    "message": "parallel traces 18.8 mil apart over 72 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_WS_CPU",
+     "IMU_SCL"
+    ],
+    "layer": 1,
+    "primitives": [
+     "a34a4ac31beea0a4",
+     "df3b90ab782dc51d"
+    ],
+    "message": "parallel traces 22.7 mil apart over 25 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_WS_CPU",
+     "IMU_SCL"
+    ],
+    "layer": 1,
+    "primitives": [
+     "e263bb0ebcc32966",
+     "362ff1ce9c7db5c7"
+    ],
+    "message": "parallel traces 23.3 mil apart over 42 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_WS_CPU",
+     "IMU_SCL"
+    ],
+    "layer": 2,
+    "primitives": [
+     "db9245edf25d7c25",
+     "e3a8b75a9f642dcc"
+    ],
+    "message": "parallel traces 17.6 mil apart over 76 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DOUT_CPU",
+     "IMU_SCL"
+    ],
+    "layer": 2,
+    "primitives": [
+     "db9245edf25d7c25",
+     "4f21c1f29675840f"
+    ],
+    "message": "parallel traces 17.4 mil apart over 81 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_WS_CPU",
+     "IMU_SCL"
+    ],
+    "layer": 2,
+    "primitives": [
+     "574f6e1f98f54ecd",
+     "8c0e8bab5d6a75ea"
+    ],
+    "message": "parallel traces 15.6 mil apart over 195 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_DOUT_CPU",
+     "IMU_SCL"
+    ],
+    "layer": 2,
+    "primitives": [
+     "574f6e1f98f54ecd",
+     "b60781cbebfa44ea"
+    ],
+    "message": "parallel traces 15.6 mil apart over 140 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IMU_SCL",
+     "RESET_D_IO"
+    ],
+    "layer": 1,
+    "primitives": [
+     "19339d4dbd8f2819",
+     "f929b01205c558ea"
+    ],
+    "message": "parallel traces 15.6 mil apart over 377 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_MCLK_CPU",
+     "POWER_FAULT_N"
+    ],
+    "layer": 2,
+    "primitives": [
+     "1c3e4d2505602c8d",
+     "a8f7a75d8f2b55aa"
+    ],
+    "message": "parallel traces 23.8 mil apart over 89 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "CAM_EN",
+     "SPI_SCK"
+    ],
+    "layer": 1,
+    "primitives": [
+     "9b7f14b03c5e2df5",
+     "71d4f54128264f62"
+    ],
+    "message": "parallel traces 15.8 mil apart over 134 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "SPI_MISO",
+     "SPI_SCK"
+    ],
+    "layer": 2,
+    "primitives": [
+     "44820d7852530686",
+     "6b13e304436ad587"
+    ],
+    "message": "parallel traces 15.6 mil apart over 324 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IO0",
+     "IO4"
+    ],
+    "layer": 1,
+    "primitives": [
+     "259f662cc84fb7ee",
+     "d26cf8beff1a5579"
+    ],
+    "message": "parallel traces 16.0 mil apart over 55 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IO0",
+     "IO4"
+    ],
+    "layer": 1,
+    "primitives": [
+     "8a5af9a8ff7046be",
+     "ddb136564edab26d"
+    ],
+    "message": "parallel traces 15.6 mil apart over 182 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IO1",
+     "IO4"
+    ],
+    "layer": 1,
+    "primitives": [
+     "8b405b94aa86ca90",
+     "1895ebdf979c4cca"
+    ],
+    "message": "parallel traces 16.4 mil apart over 33 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "IO1",
+     "IO4"
+    ],
+    "layer": 1,
+    "primitives": [
+     "7b1972edee8dcf69",
+     "ddb136564edab26d"
+    ],
+    "message": "parallel traces 15.7 mil apart over 134 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "EXP_D_5V",
+     "ILIM_D"
+    ],
+    "layer": 1,
+    "primitives": [
+     "d252ed77295a2d44",
+     "7d84bef03b9694a5"
+    ],
+    "message": "parallel traces 44.1 mil apart over 37 mil (< 48.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "X2",
+     "X3"
+    ],
+    "layer": 1,
+    "primitives": [
+     "46abd098015cfd0f",
+     "005aefce52b5b130"
+    ],
+    "message": "parallel traces 18.1 mil apart over 26 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_EN",
+     "CAM_EN"
+    ],
+    "layer": 1,
+    "primitives": [
+     "cf8f1f6c9bf4fd26",
+     "a0603b181ce4d818"
+    ],
+    "message": "parallel traces 19.7 mil apart over 75 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_EN",
+     "CAM_EN"
+    ],
+    "layer": 1,
+    "primitives": [
+     "581c833a623c8111",
+     "6c63c9a995f46867"
+    ],
+    "message": "parallel traces 19.5 mil apart over 28 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "parallel-coupling",
+    "level": "WARN",
+    "nets": [
+     "AUDIO_EN",
+     "CAM_EN"
+    ],
+    "layer": 1,
+    "primitives": [
+     "2324e5f1e3e1f003",
+     "25f1c6229f1716c9"
+    ],
+    "message": "parallel traces 21.1 mil apart over 85 mil (< 24.0 mil = 3×W) — crosstalk/3W risk [规范 §4.2 减少串扰 — pcb-design-rules.md]"
+   },
+   {
+    "type": "fiducial-missing",
+    "level": "INFO",
+    "message": "board has 310 top-layer pads (SMT-scale) but only 0 fiducial(s) (FID*/MARK*) — SMT wants ≥3 non-collinear 1mm marks (JLC panel rails add their own; local marks needed for fine-pitch) [规范 §9 Mark点设计 — pcb-design-rules.md]"
+   },
+   {
+    "type": "connector-plug-clearance",
+    "level": "WARN",
+    "designator": "J1",
+    "primitives": [
+     "083ca8b83c6b4592",
+     "eb815a903b7f223f"
+    ],
+    "message": "J1 ↔ J6 center distance 31.13mm (1226mil) < 34.32mm required by their plug envelopes (J1 10.28mm[fallback], J6 58.37mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+    "at": {
+     "x": 332.09,
+     "y": 900.59
+    }
+   },
+   {
+    "type": "connector-plug-clearance",
+    "level": "WARN",
+    "designator": "J10",
+    "primitives": [
+     "7f4610e61f5cc171",
+     "eb815a903b7f223f"
+    ],
+    "message": "J10 ↔ J6 center distance 23.17mm (912mil) < 36.31mm required by their plug envelopes (J10 14.25mm[fallback], J6 58.37mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+    "at": {
+     "x": 332.38,
+     "y": 1201.77
+    }
+   },
+   {
+    "type": "connector-plug-clearance",
+    "level": "WARN",
+    "designator": "J11",
+    "primitives": [
+     "6dee3c20290756ea",
+     "a80e3c5204eead34"
+    ],
+    "message": "J11 ↔ J7 center distance 30.85mm (1215mil) < 40.31mm required by their plug envelopes (J11 22.25mm[fallback], J7 58.37mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+    "at": {
+     "x": 2108.85,
+     "y": 908.47
+    }
+   },
+   {
+    "type": "connector-plug-clearance",
+    "level": "WARN",
+    "designator": "J3",
+    "primitives": [
+     "f5507eaaf5dcb70b",
+     "eb815a903b7f223f"
+    ],
+    "message": "J3 ↔ J6 center distance 32.26mm (1270mil) < 36.31mm required by their plug envelopes (J3 14.25mm[fallback], J6 58.37mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+    "at": {
+     "x": 332.38,
+     "y": 1788.39
+    }
+   },
+   {
+    "type": "connector-plug-clearance",
+    "level": "WARN",
+    "designator": "J4",
+    "primitives": [
+     "debfe8b0af5b0715",
+     "a80e3c5204eead34"
+    ],
+    "message": "J4 ↔ J7 center distance 22.29mm (878mil) < 39.64mm required by their plug envelopes (J4 20.90mm[fallback], J7 58.37mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+    "at": {
+     "x": 2109.21,
+     "y": 1337.23
+    }
+   },
+   {
+    "type": "connector-plug-clearance",
+    "level": "WARN",
+    "designator": "J4",
+    "primitives": [
+     "debfe8b0af5b0715",
+     "1935007bc70d0d18"
+    ],
+    "message": "J4 ↔ J8 center distance 19.60mm (772mil) < 19.95mm required by their plug envelopes (J4 20.90mm[fallback], J8 19.00mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+    "at": {
+     "x": 2548.51,
+     "y": 1731.55
+    }
+   },
+   {
+    "type": "connector-plug-clearance",
+    "level": "WARN",
+    "designator": "J5",
+    "primitives": [
+     "2bd375f71ce80e8d",
+     "1935007bc70d0d18"
+    ],
+    "message": "J5 ↔ J8 center distance 17.47mm (688mil) < 17.82mm required by their plug envelopes (J5 16.65mm[fallback], J8 19.00mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+    "at": {
+     "x": 2547.24,
+     "y": 2461.34
+    }
+   },
+   {
+    "type": "connector-plug-clearance",
+    "level": "WARN",
+    "designator": "J6",
+    "primitives": [
+     "eb815a903b7f223f",
+     "375a6ddf7db92eaa"
+    ],
+    "message": "J6 ↔ J9 center distance 23.81mm (937mil) < 36.31mm required by their plug envelopes (J6 58.37mm[fallback], J9 14.25mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+    "at": {
+     "x": 332.38,
+     "y": 1495.08
+    }
+   },
+   {
+    "type": "connector-plug-clearance",
+    "level": "WARN",
+    "designator": "J7",
+    "primitives": [
+     "a80e3c5204eead34",
+     "1935007bc70d0d18"
+    ],
+    "message": "J7 ↔ J8 center distance 29.99mm (1181mil) < 38.69mm required by their plug envelopes (J7 58.37mm[fallback], J8 19.00mm[fallback]) — the receptacle footprints may clear, but the plugs/overmolds will collide [plug-width=fallback — no envelope table entry, estimated from the rendered bbox] [规范 §3.5 插头护套包络 ≠ 母座本体宽 — pcb-design-rules.md]",
+    "at": {
+     "x": 2109.77,
+     "y": 1723.06
+    }
+   },
+   {
+    "type": "width-under-spec",
+    "level": "WARN",
+    "net": "GND",
+    "primitives": [
+     "7d664c521e77aa15"
+    ],
+    "widths": [
+     10,
+     19.69
+    ],
+    "message": "power net GND: 346 track(s) below the gnd spec width 19.7 mil (thinnest 10 mil) — widen for current capacity (route-short sizes by role; pour it instead, or --width-power to override) [规范 §1.2 推荐线宽 — pcb-design-rules.md]",
+    "at": {
+     "x": 1948.09,
+     "y": 1531.02
+    }
+   }
+  ]
+ },
+ "装配": {
+  "首装板上件": 101,
+  "另备开发板": 1,
+  "开发板孔位": [
+   "J6",
+   "J7"
+  ],
+  "首装留空": [
+   "U6",
+   "U16",
+   "R37"
+  ],
+  "背面0欧": [
+   "R38",
+   "R39",
+   "R40",
+   "R41"
+  ],
+  "U8至U10采购料号": "C6057",
+  "U8至U10工程料号": "C548083",
+  "实物针序已核": false
+ }
+}

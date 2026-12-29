@@ -19,6 +19,8 @@ board = (SOURCE / "gen2_board.h").read_text(encoding="utf-8")
 driver = (SOURCE / "gen2_board.cpp").read_text(encoding="utf-8")
 program = r"""
 #include <cassert>
+#include <cstring>
+#include "pose_tracker.h"
 #include <string>
 #include <vector>
 #include "imu_readings.h"
@@ -81,6 +83,22 @@ int main(){
     assert(fabs(imu.inclination()-180)<0.01);
     data.acc.z=0;imu.update(data,540);
     assert(isnan(imu.inclination()));
+    Gen2::PoseTracker pose;
+    data.acc.z=8192;
+    start=0xffffff00U;
+    const auto feed=[&](uint32_t t){imu.update(data,t);pose.update(imu,t);};
+    for(unsigned i=0;i<30;i++) feed(start+i*20);
+    assert(!pose.stable(start+580));
+    feed(start+600);
+    assert(pose.stable(start+600) && !strcmp(pose.orientation(),"+Z"));
+    const auto reference=pose.gravity();
+    assert(reference.plausible() && !pose.stable(start+820));
+    data.acc.z=0;data.acc.y=-8192;
+    for(unsigned i=0;i<=30;i++) feed(1000+i*20);
+    assert(pose.stable(1600) && !strcmp(pose.orientation(),"-Y"));
+    assert(fabs(reference.angleTo(pose.gravity())-90)<0.01);
+    data.gyr.x=1200;feed(1620);assert(!pose.stable(1620));
+    data.gyr.x=0;data.acc.y=0;feed(1640);assert(!pose.stable(1640));
 
     for(int i=0;i<8;i++){
         channels[i].present=true;
@@ -153,7 +171,12 @@ if __name__ == "__main__":
         bus_driver = section(board, "struct PressureSample", "void begin")
         bus_driver += section(driver, "constexpr int HubResetA", "constexpr int PowerFault")
         bus_driver += section(driver, "constexpr uint16_t AdsSingleShot", "TwoWire imuBus")
-        bus_driver += section(driver, "PressureRoute routes", "BMI2_INTF_RETURN_TYPE imuRead")
-        run_cpp(path, bus.replace('#include "pressure_driver.inc"', bus_driver), "pressure_bus")
-    print("PASS: BMI270 inclination; eight pressure slots via TCA9548A and same-address ADS1115 models; "
-          "event attribution, release, branch isolation, recovery and calibration")
+        bus_driver += section(driver, "PressureRoute routes", "#ifdef GEN2_REVE")
+        bus_driver += section(driver, "void inspect(uint8_t mask)", "bool savePoseReference")
+        model = bus.replace('#include "pressure_driver.inc"', bus_driver)
+        run_cpp(path, model, "pressure_bus")
+        run_cpp(path, "#define GEN2_HEARTBEAT_BENCH\n" + model, "heartbeat_bus")
+        run_cpp(path, (TESTS / "test_reve_expander.cpp").read_text(encoding="utf-8"), "expander")
+    print("PASS: BMI270 inclination and pose; U17; timed inspection; direct and multiplexed ADS1115; "
+          "event attribution, release, branch isolation, recovery and calibration; "
+          "local DRV2605L bench sequences, shared bus and fault stops")

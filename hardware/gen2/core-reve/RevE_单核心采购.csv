@@ -1,0 +1,33 @@
+﻿渠道建议,立创编号,品名型号,规格,封装,首装用量,净备料量,首装位号,备注,参考单价元,净备料小计元,价格参考链接
+立创,C49678,CC0805KRX7R9BB104,100 nF 50 V X7R,0805,11,11,C1 C2 C5 C14 C15 C16 C17 C18 C24 C27 C28,按一块净用量,0.0237,0.2607,https://item.szlcsc.com/50686.html
+立创,C28323,CL21B105KBFNNNE,1 µF 50 V X7R,0805,9,9,C3 C6 C8 C10 C12 C20 C22 C25 C29,按一块净用量,0.0857,0.7713,https://item.szlcsc.com/29074.html
+立创,C15850,CL21A106KAYNNNE,10 µF 25 V X5R,0805,9,9,C4 C7 C9 C11 C13 C21 C23 C26 C30,按一块净用量,0.068,0.612,https://item.szlcsc.com/16532.html
+立创,C357965,SMBJ5.0A,单向 5 V TVS,SMB,1,1,D1,按一块净用量,0.1323,0.1323,https://item.szlcsc.com/333049.html
+立创,C41348560,1206L300/12NR,Ihold 3 A,1206,1,1,F1,按一块净用量,0.2579,0.2579,https://item.szlcsc.com/43079592.html
+立创,C28326709,1206L005/30NRT,Ihold 0.05 A,1206,1,1,F2,按一块净用量,0.7181,0.7181,https://item.szlcsc.com/30063185.html
+立创,C265095,S03B-PASK-2(LF)(SN),,通孔,1,1,J1,按一块净用量,0.6383,0.6383,https://item.szlcsc.com/255466.html
+立创,C489718,S05B-PASK-2(LF)(SN),,通孔,4,4,J2 J3 J9 J10,按一块净用量,0.8664,3.4656,https://item.szlcsc.com/500108.html
+立创,C495701,S08B-PASK-2(LF)(SN),,通孔,1,1,J4,按一块净用量,1.3397,1.3397,https://item.szlcsc.com/506932.html
+立创,C495643,S06B-PASK-2(LF)(SN),,通孔,1,1,J5,按一块净用量,0.8154,0.8154,https://item.szlcsc.com/506874.html
+散买,C265397,S07B-PASK-2(LF)(SN),JST PA 2.0 mm 7P 卧式通孔,通孔,1,1,J8,得捷 455-S07B-PASK-2-ND 单只价，立创原料号页面显示 45 只起购,4.38,4.38,https://www.digikey.cn/zh/products/detail/jst-sales-america-inc/S07B-PASK-2/926758
+立创,C491712,S09B-PASK-2(LF)(SN),,通孔,1,1,J11,按一块净用量,0.9173,0.9173,https://item.szlcsc.com/502114.html
+立创,C8545,2N7002,,SOT23,4,4,Q1 Q2 Q3 Q4,按一块净用量,0.0471,0.1884,https://item.szlcsc.com/9040.html
+立创,C3011194,AO4407A,P 沟道 MOS,SOP8,1,1,Q5,按一块净用量,0.6089,0.6089,https://item.szlcsc.com/3514180.html
+立创,C17673,0805W8F4701T5E,4.7 kΩ,0805,4,4,R1 R2 R10 R11,按一块净用量,0.0064,0.0256,https://item.szlcsc.com/18361.html
+立创,C17866,0805W8F9102T5E,91 kΩ,0805,5,5,R3 R4 R25 R27 R29,按一块净用量,0.0093,0.0465,https://item.szlcsc.com/18554.html
+立创,C17697,0805W8F4422T5E,44.2 kΩ,0805,1,1,R5,按一块净用量,0.0158,0.0158,https://item.szlcsc.com/18385.html
+立创,C17547,0805W8F2103T5E,210 kΩ,0805,1,1,R6,按一块净用量,0.0162,0.0162,https://item.szlcsc.com/18235.html
+立创,C17414,0805W8F1002T5E,10 kΩ,0805,1,1,R7,按一块净用量,0.0072,0.0072,https://item.szlcsc.com/18102.html
+立创,C149504,0805W8F1003T5E,100 kΩ,0805,11,11,R8 R9 R19 R20 R21 R22 R23 R24 R26 R28 R30,按一块净用量,0.0117,0.1287,https://item.szlcsc.com/160838.html
+立创,C17634,0805W8F330JT5E,33 Ω,0805,7,7,R12 R13 R14 R15 R16 R17 R18,按一块净用量,0.0154,0.1078,https://item.szlcsc.com/18322.html
+立创,C17513,0805W8F1001T5E,1 kΩ 1%,0805,6,7,R31 R32 R33 R34 R35 R36,另备 1 颗给 R37，先不焊,0.007,0.049,https://item.szlcsc.com/18201.html
+立创,C2836813,BMI270,6 轴 LGA-14,LGA14,1,1,U1,按一块净用量,7.53,7.53,https://item.szlcsc.com/3005172.html
+立创,C55266,TPS2553DBVR,,SOT23-6,7,7,U2 U3 U4 U5 U12 U13 U14,按一块净用量,3.7667,26.3669,https://jlcpcb.com/partdetail/TexasInstruments-TPS2553DBVR/C55266
+立创,C880333,TCA4307DGKR,,VSSOP8,2,2,U7 U15,U6、U16 留空，改装背面两组 0 Ω,10.3,20.6,https://item.szlcsc.com/942700.html
+立创,C6057,"74LVC125AD,118",Nexperia，SO-14,SO14,3,3,U8 U9 U10,工程 C548083 管装，采购用同芯片 C6057 编带，二者只买一种,0.4785,1.4355,https://item.szlcsc.com/6523.html
+立创,C783615,TCA9534PWR,I²C 0x20,TSSOP16,1,1,U17,按一块净用量,2.19,2.19,https://item.szlcsc.com/838593.html
+立创,C2869734,LM66100DCKR,理想二极管，主控支路,SC70-6,1,1,U18,按一块净用量,1.386,1.386,https://jlcpcb.com/partdetail/TexasInstruments-LM66100DCKR/C2869734
+立创,C17477,0805W8F0000T5E,0 Ω,0805,4,4,R38 R39 R40 R41,背面旁路，U6 和 U16 留空,0.0079,0.0316,https://item.szlcsc.com/18165.html
+另购,,ESP32-S3-DevKitC-N16R8,CH343，双 Type-C，焊针向下,2 × 22 针,1,1,J6 J7,备料估值。购前核对针序与尺寸，免买排母,34,34,
+另购,,JST PAP-03V-S 成品电源线,PA 2.0 mm 3P，1 地 2 空 3 正,与 J1 匹配,1,1,J1,稳压 5 V，核对极性，费用另计,,,
+自备,,稳压 5 V 电源,台架电源或成品升压模块,二选一,1,1,J1,不接裸电芯，USB 维护先断开 J1 和模块线，费用另计,,,
