@@ -2,7 +2,7 @@
 
 现版 J3 为 PA 2P 侧插座 S02B-PASK-2(LF)(SN)，线端 PAP-02V-S。1 脚 OUT+，2 脚 OUT−，板端与线端标 `MOTOR`。使用 DRV2605LDGSR 和 3 V 两线 ERM 纽扣马达，首轮样件为 VCLP1020B002L。嘉立创原理图和 PCB 已保存重开复核。[RevB 九板工程](../二代模块工程_RevB_九板_统一接口.epro2) · [BOM](BOM.csv) · [电路定义](circuit.json) · [外壳](../enclosures/外壳预览.html#heartbeat)
 
-现版选九板工程 PCB2，接 RevE 核心 J3。同步使用八路压力时，两块压力板经一扩八接核心 J2。先检查 [马达安装与双拍](ERM_PROTOTYPE.md)，再按 [共感 OS 操作说明](../../../../firmware/共感OS.md) 验证互动和持续模式。振感、温升和误触待实测。
+现版选九板工程 PCB2，接 RevE 核心 J3。同步使用八路压力时，两块压力板经一扩八接核心 J2。**v0.7.0 标准包禁止驱动马达。** 独立关断和供电验收通过后再按 [马达安装与双拍](ERM_PROTOTYPE.md) 和 [Thymos OS 操作说明](https://github.com/SunRichardSKT/ThymosOS/blob/main/ThymosOS.md) 验证互动和持续模式。振感、温升和误触待实测。
 
 ## RevA.1 归档
 

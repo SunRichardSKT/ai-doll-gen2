@@ -39,7 +39,7 @@
 
 RevE 默认 J2 由背面 R38、R39 直通，J3 由 U7 缓冲。上游 J1 从 1 脚起为 GND、5 V、SDA、SCL、空脚。压力板的 5 脚悬空，核心侧是复位线。J2～J5 各自上针 1 是采样端，下针 2 是地。两线压力片跨接两针。JP1 的 1 脚接地、2 脚为地址、3 脚接 3.3 V，每板只连接一对相邻脚。
 
-首次接 A，测 J1.2 对 J1.1 约 5 V、C3.1 对地约 3.3 V。再接 B。在「体感」的「两块体感板的接线配置」选择直连，地址依次填 72、73。首次配置从 CH0 开始，逐个启用实际已接通道。常用配置为 `{"banks":[{"address":72},{"address":73}]}`。[固件操作说明](../../../../firmware/README.md) · [采集实现](../../../../firmware/src/gen2_board.cpp)
+首次接 A，测 J1.2 对 J1.1 约 5 V、C3.1 对地约 3.3 V。再接 B。在「体感」的「两块体感板的接线配置」选择直连，地址依次填 72、73。首次配置从 CH0 开始，逐个启用实际已接通道。常用配置为 `{"banks":[{"address":72},{"address":73}]}`。[固件操作说明](https://github.com/SunRichardSKT/ThymosOS/blob/main/BUILD.md) · [采集实现](https://github.com/SunRichardSKT/ThymosOS/blob/main/src/gen2_board.cpp)
 
 ## 首板验收
 

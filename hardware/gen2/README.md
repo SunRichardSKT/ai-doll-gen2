@@ -1,6 +1,6 @@
 # 二代硬件索引
 
-当前核心为 **RevE**。先看 [核对和装配](core-reve/README.md)，再对照 [固件首次上手](../../firmware/RevE_首次上手.md)。实装前请核对所购开发板针序、排距、USB 方向和背面净空。
+当前核心为 **RevE**。先看 [核对和装配](core-reve/README.md)，再对照 [固件首次上手](https://github.com/SunRichardSKT/ThymosOS/blob/main/RevE_首次上手.md)。实装前请核对所购开发板针序、排距、USB 方向和背面净空。
 
 | 设计 | 工程与装配资料 |
 | --- | --- |
@@ -10,6 +10,8 @@
 | 本批心跳板 | [PCB2 接线](modules/heartbeat-reva/README.md) · [两线马达试验](modules/heartbeat-reva/ERM_PROTOTYPE.md) |
 
 核心已打样。压力板计划用同一板型装两块，先从单路验证。八路与心跳同时工作时，两块压力板经 J2 的一扩八接入，J3 留给心跳。原生检查与台架模拟不代表实机验收。
+
+[设备 MCP 部署](../../mcp/README.md) · [Thymos OS 源码和下载](https://github.com/SunRichardSKT/ThymosOS)
 
 ## 旧版资料
 

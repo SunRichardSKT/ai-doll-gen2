@@ -1,8 +1,10 @@
 # 胸口心跳试验 · RevB 两线马达
 
+> 试验记录。Thymos OS v0.7.0 标准包未开放实物马达，以下操作仅供已验收保护并完成配置的台架版本使用。
+
 **首批采用一颗 3 V 两线有刷 ERM 纽扣马达，样件选 Vybronics VCLP1020B002L。** 直接接到现有 RevB 心跳板的 DRV2605L 输出，靠近胸口贴装。目标是隔着实际外皮能摸到“咚、嗒……咚、嗒”，同时八路压力不误触。
 
-[整套接线](../../首批打样与联调.md) · [台架版操作](../../../../firmware/README.md#心跳与本机试跳) · [RevB 板卡与针序](README.md) · [心跳电路板 BOM](BOM.csv)
+[整套接线](../../首批打样与联调.md) · [台架版操作](https://github.com/SunRichardSKT/ThymosOS/blob/main/BUILD.md#心跳与本机试跳) · [RevB 板卡与针序](README.md) · [心跳电路板 BOM](BOM.csv)
 
 ## 两线马达规格
 

@@ -1,9 +1,6 @@
-# Keep PCB archives and verified vendor assets byte-identical on Windows.
+# Keep PCB archives byte-identical on Windows.
 hardware/** -text
 *.epro2 binary
 *.pdf binary
 *.png binary
 *.docx binary
-firmware/tools/vendor/rjsmin.py -text
-firmware/clients/operit/vendor/* -text
-firmware/src/os_page.html -text
